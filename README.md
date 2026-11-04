@@ -53,6 +53,32 @@ python -m src.data.build_splits   # holdout_ids.txt + data/processed/mt/ bebas k
 
 Pembersihan teks: `from src.data.clean import clean_text`, level `raw` / `encoding` / `full` (lihat docstring).
 
+## Baseline (tahap 2)
+
+```bash
+python -m src.task1_lid.build_dataset        # data/processed/lid/{split}.csv, 12 kelas
+python -m src.task1_lid.baselines            # A1: majority, char TF-IDF + LinearSVC / NB
+python -m src.task2_mt.baselines             # B1: copy-input, kamus NusaX
+python -m src.task3_sentiment.prepare_data   # triplet NusaWrites (2 kelas) + NusaX (3 kelas)
+python -m src.task3_sentiment.baselines      # C1-C3: majority, TF-IDF + LogReg
+python -m src.common.results task3           # tabel hasil siap tempel ke slide
+```
+
+Versi notebook dengan keluaran tersimpan: [00_data_exploration](notebooks/00_data_exploration.ipynb), [01_data_pipeline](notebooks/01_data_pipeline.ipynb), [02_baselines](notebooks/02_baselines.ipynb).
+
+### Butuh GPU: NLLB-600M zero-shot di Kaggle
+
+Repo GitHub private, jadi notebook Kaggle membawa modul yang dibutuhkan di dalamnya (tidak `git clone`). Butuh Kaggle CLI yang sudah login.
+
+```bash
+python -m src.task2_mt.make_kaggle_notebook                               # buat ulang notebook dari src/
+kaggle kernels push -p kaggle/nllb_zeroshot --accelerator NvidiaTeslaT4  # jalankan di GPU T4
+kaggle kernels status rakadaffa/gado-nllb-zero-shot
+kaggle kernels output rakadaffa/gado-nllb-zero-shot -p kaggle/nllb_zeroshot/output
+python -m src.common.results task2 --merge kaggle/nllb_zeroshot/output/kaggle_out/task2_results.csv
+cp kaggle/nllb_zeroshot/output/kaggle_out/task2_preds/nllb-* results/task2_preds/
+```
+
 ## Kontrak modul
 
 Jangan ubah nama fungsi atau key keluaran tanpa sepakat bersama. `demo.py` dan `src/pipeline/` bergantung padanya.
