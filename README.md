@@ -29,6 +29,30 @@ python demo.py --file contoh.txt --out hasil.csv
 
 Selama modul masih stub (`IS_STUB = True`), demo mencetak peringatan `[stub]` dan hasilnya belum bermakna.
 
+## Menyiapkan data
+
+Jalankan sekali setelah clone, berurutan:
+
+```bash
+python -m src.data.download       # 94 file ke data/raw/ (~34 MB)
+python -m src.data.verify         # cek ulang 28 angka di spec, harus 28/28 PASS
+python -m src.data.clean          # codemix, identifikasi_bahasa, NusaX-MT -> data/processed/
+python -m src.data.build_splits   # holdout_ids.txt + data/processed/mt/ bebas kebocoran
+```
+
+| Keluaran | Isi |
+|---|---|
+| `data/processed/holdout_ids.txt` | 1.648 id senti valid+test (jav/sun/min/mad/btk). **Di-commit.** |
+| `data/processed/mt/{lang}-{split}.csv` | NusaWrites MT 11 bahasa. Train sudah dibuang id holdout (jav: 6.600 → 5.452) |
+| `data/processed/codemix_jv_id.csv` | `jav_text, ind_text, label` (negative/neutral/positive) + kolom `_raw` untuk A9 |
+| `data/processed/identifikasi_bahasa.csv` | label dipetakan ke `jav/ind/abs` (Ambon = abs), duplikat dibuang |
+| `data/processed/nusax-mt-{split}.csv` | 2 sel `#ERROR!` dikosongkan |
+| `data/processed/*_report.csv` | jumlah baris dibuang per tahap, untuk slide. **Di-commit.** |
+
+**Aturan:** model yang belajar dari teks NusaWrites MT (MT **dan** LID) wajib memakai `data/processed/mt/`, bukan `data/raw/`. Eksperimen B5 (dengan kebocoran) satu-satunya pengecualian.
+
+Pembersihan teks: `from src.data.clean import clean_text`, level `raw` / `encoding` / `full` (lihat docstring).
+
 ## Kontrak modul
 
 Jangan ubah nama fungsi atau key keluaran tanpa sepakat bersama. `demo.py` dan `src/pipeline/` bergantung padanya.
