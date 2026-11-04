@@ -1,0 +1,12 @@
+torch>=2.0
+transformers>=4.40
+sentencepiece
+scikit-learn>=1.3
+sacrebleu>=2.4
+pandas
+numpy
+matplotlib
+seaborn
+openpyxl
+fasttext-wheel
+tqdm
