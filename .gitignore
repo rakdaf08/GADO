@@ -15,3 +15,6 @@ data/processed/**/*.csv
 !data/processed/codemix_token_annotated.csv
 models/*
 !models/.gitkeep
+
+# raw Kaggle downloads; merged copies live in results/
+kaggle/*/output/
