@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "run_id": "b3-jav",
+  "experiment": "B3",
+  "rows": {
+    "train": {
+      "jav": 5452
+    },
+    "valid": {
+      "jav": 849
+    },
+    "test": {
+      "jav": 2000
+    }
+  },
+  "model_sha256": "9f76cc8feb63cd54769db6d0fad0050ee457236f4d3703aac3579f258cbe0d9a",
+  "selected_epoch": 7.0,
+  "best_valid_macro_chrf": 53.48986295870519,
+  "test_predictions": 2000,
+  "data_regime": "clean"
+}

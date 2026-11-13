@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "run_id": "b3-sun",
+  "experiment": "B3",
+  "rows": {
+    "train": {
+      "sun": 5452
+    },
+    "valid": {
+      "sun": 849
+    },
+    "test": {
+      "sun": 2000
+    }
+  },
+  "model_sha256": "8c40a1d6f4ae0815998af194183856a113a46a5ab661979b9df8322167e4447f",
+  "selected_epoch": 10.0,
+  "best_valid_macro_chrf": 56.866898207896,
+  "test_predictions": 2000,
+  "data_regime": "clean"
+}

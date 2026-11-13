@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
 .env
 
 # downloaded data and trained weights stay out of git
@@ -13,8 +14,20 @@ data/raw/*
 data/processed/**/*.csv
 !data/processed/*_report.csv
 !data/processed/codemix_token_annotated.csv
+data/processed/mt/task2_data_report.json
 models/*
 !models/.gitkeep
 
 # raw Kaggle downloads; merged copies live in results/
 kaggle/*/output/
+kaggle/*/*.log
+
+# Local completion markers; per-model verification receipts stay versioned
+results/ablations/*-status.json
+results/task2_local_inference_verification.json
+
+# Detailed analysis tables regenerated with src.task2_mt.analyze_errors
+results/task2_sentence_analysis.csv
+results/task2_reference_vocabulary.csv
+results/task2_oov_tokens.csv
+results/task2_worst_lowercase.csv

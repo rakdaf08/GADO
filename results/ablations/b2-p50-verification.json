@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "run_id": "b2-p50",
+  "experiment": "B2",
+  "rows": {
+    "train": {
+      "jav": 2726,
+      "min": 2726,
+      "sun": 2726
+    },
+    "valid": {
+      "jav": 849,
+      "min": 849,
+      "sun": 849
+    },
+    "test": {
+      "jav": 2000,
+      "min": 2000,
+      "sun": 2000
+    }
+  },
+  "model_sha256": "2484f4084c5a4c10d950fa6191177aa53aaadba177a14bbed2825ad0f946246f",
+  "selected_epoch": 8.0,
+  "best_valid_macro_chrf": 53.80264711661593,
+  "test_predictions": 6000,
+  "data_regime": "clean"
+}

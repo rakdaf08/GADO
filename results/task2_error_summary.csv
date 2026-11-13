@@ -1,0 +1,4 @@
+lang,sentences,mean_sentence_chrfpp,mean_sentence_chrfpp_lowercase,nllb_better_sentences,copy_better_sentences,nllb_better_lowercase,copy_better_lowercase,copy_exact_reference_sentences,copy_normalized_reference_sentences,copy_already_correct_changed,output_tokens,oov_tokens,oov_token_percent
+jav,2000,53.66173331127609,64.75981458141378,701,453,257,47,11,13,1,42355,2470,5.831660960925511
+sun,2000,56.392311000879666,67.76837018585658,618,451,207,45,7,10,3,42470,2339,5.507417000235461
+min,2000,60.97215910934961,73.00591038531564,770,507,267,63,12,13,3,42715,2547,5.962776542198291

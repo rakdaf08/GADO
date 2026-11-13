@@ -1,0 +1,109 @@
+{
+  "model_dir": "/kaggle/working/gado-ablations/models/task2/b3-sun/best",
+  "beam": 5,
+  "dataset": "nusawrites",
+  "split": "test",
+  "count": 2000,
+  "elapsed_seconds": 209.02028728499954,
+  "sentences_per_second": 9.568449196861913,
+  "metrics": {
+    "bleu": 34.45190315453406,
+    "chrf++": 57.28128679663109
+  },
+  "batch_size": 4,
+  "warmup_sentences": 4,
+  "device": "cuda:0",
+  "device_name": "Tesla T4",
+  "dtype": "torch.float32",
+  "max_length": 128,
+  "signatures": {
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  "training": {
+    "langs": [
+      "sun"
+    ],
+    "model": "indobenchmark/indobart-v2",
+    "revision": "7192ee75ba70ca247c7abfb8e7268588145c0bde",
+    "output_dir": "/kaggle/working/gado-ablations/models/task2/b3-sun",
+    "train_fraction": 1.0,
+    "data_regime": "clean",
+    "epochs": 10.0,
+    "batch_size": 4,
+    "eval_batch_size": 4,
+    "grad_accum": 8,
+    "learning_rate": 5e-05,
+    "max_length": 128,
+    "beam": 5,
+    "patience": 3,
+    "precision": "auto",
+    "gradient_checkpointing": true,
+    "resume_from_checkpoint": null,
+    "dry_run": false,
+    "smoke_test": false,
+    "tiny_model": false,
+    "seed": 42,
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "accelerate": "1.15.0",
+      "tokenizers": "0.22.2",
+      "sentencepiece": "0.2.1",
+      "sacrebleu": "2.6.0",
+      "pandas": "2.3.3"
+    },
+    "source_column": "tgt_text",
+    "target_column": "ind_text",
+    "rows": {
+      "train": {
+        "sun": 5452
+      },
+      "valid": {
+        "sun": 849
+      },
+      "test": {
+        "sun": 2000
+      }
+    },
+    "data": {
+      "seed": 42,
+      "train_fraction": 1.0,
+      "holdout_count": 1648,
+      "files": [
+        {
+          "lang": "sun",
+          "split": "train",
+          "path": "/kaggle/working/gado-ablations/data/processed/mt/sun-train.csv",
+          "rows_available": 5452,
+          "rows_used": 5452,
+          "sha256": "9d39709c346bd607b7cdf0fa97cd38af20a9f85c49f698a84ca585c1195473ff",
+          "text_sha256": "9d39709c346bd607b7cdf0fa97cd38af20a9f85c49f698a84ca585c1195473ff"
+        },
+        {
+          "lang": "sun",
+          "split": "valid",
+          "path": "/kaggle/working/gado-ablations/data/processed/mt/sun-valid.csv",
+          "rows_available": 849,
+          "rows_used": 849,
+          "sha256": "85bbd71baa6dce6ed241356b42b119a68d316a420aefc7b388d5d55a0ecc7cf7",
+          "text_sha256": "85bbd71baa6dce6ed241356b42b119a68d316a420aefc7b388d5d55a0ecc7cf7"
+        },
+        {
+          "lang": "sun",
+          "split": "test",
+          "path": "/kaggle/working/gado-ablations/data/processed/mt/sun-test.csv",
+          "rows_available": 2000,
+          "rows_used": 2000,
+          "sha256": "35e421985907368f97e8169df25008ad625ba01bd3389e064ae5234250246c70",
+          "text_sha256": "35e421985907368f97e8169df25008ad625ba01bd3389e064ae5234250246c70"
+        }
+      ],
+      "holdout_sha256": "b04f743532aa11c0eb86d9a38e2b4c1522e4106265666cbc28ecb3a8b6d69123",
+      "holdout_text_sha256": "b04f743532aa11c0eb86d9a38e2b4c1522e4106265666cbc28ecb3a8b6d69123"
+    },
+    "resolved_precision": "fp16",
+    "device": "cuda",
+    "resolved_model_revision": "7192ee75ba70ca247c7abfb8e7268588145c0bde"
+  }
+}

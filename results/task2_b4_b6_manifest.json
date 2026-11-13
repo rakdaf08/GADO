@@ -1,0 +1,9 @@
+{
+  "source_kernel": "tkanigara/gado-indobart-timur",
+  "source_version": 2,
+  "model_sha256": "452ac46263150a6bd97728cae0dfdbfa902a5ae69d14b3fd19568905e5346fde",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "batch_size": 4,
+  "warmup_sentences": 4
+}

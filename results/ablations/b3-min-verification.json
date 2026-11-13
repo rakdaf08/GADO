@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "run_id": "b3-min",
+  "experiment": "B3",
+  "rows": {
+    "train": {
+      "min": 5452
+    },
+    "valid": {
+      "min": 849
+    },
+    "test": {
+      "min": 2000
+    }
+  },
+  "model_sha256": "691a15e7454c5089e85ed6dae038fb3b34928d06dfbcccc5f9211a9f88cbb812",
+  "selected_epoch": 10.0,
+  "best_valid_macro_chrf": 62.66455118882628,
+  "test_predictions": 2000,
+  "data_regime": "clean"
+}

@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "sentences": 6000,
+  "metric_spot_checks": 108,
+  "worst_cases": 50,
+  "ai_suggestions": 50,
+  "manually_categorized": 0,
+  "human_samples": 150,
+  "raters": 3,
+  "filled_human_scores": 0,
+  "manual_work_remaining": true
+}

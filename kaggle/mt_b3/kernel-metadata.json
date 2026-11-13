@@ -1,0 +1,17 @@
+{
+  "id": "tkanigara/gado-mt-b3",
+  "title": "GADO MT B3",
+  "code_file": "gado-mt-b3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "tkanigara/gado-indobart-timur"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}
