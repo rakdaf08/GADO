@@ -1,16 +1,16 @@
-"""GADO end-to-end pipeline: LID -> MT -> Sentiment. Owner: Orang C (13523018).
+"""GADO end-to-end pipeline: LID -> MT -> Sentiment. Owner: Orang C (13523018)."""
 
-Routing follows project-spec.md section 7.3.
-"""
-
+import json
 import time
 
+from src.data.config import ROOT
 from src.task1_lid.predict import predict as identify
 from src.task2_mt.predict import SUPPORTED_LANGS, translate
 from src.task3_sentiment.predict import classify
 
-# placeholder until experiment A8 (calibration) sets it from data
-LID_CONF_THRESHOLD = 0.5
+_THRESHOLDS = ROOT / "results" / "task1_thresholds.json"
+# calibrated in experiment A8
+LID_CONF_THRESHOLD = json.loads(_THRESHOLDS.read_text(encoding="utf-8"))["confidence"] if _THRESHOLDS.exists() else 0.65
 
 
 def run(text: str, lang: str | None = None) -> dict:
