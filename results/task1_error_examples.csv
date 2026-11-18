@@ -1,0 +1,23 @@
+kind,id,text,label,pred,confidence
+confused bew->ind,emot-validation-127-bew,"Pohon plastik, tong sampah ndak ada yg menarik perhatianku. Hanya satu perhatianku, SAMPAH! Nyari konten status nyinyir tapi gak ada sumbangsih thdp kebersihan. Semudah jari membuat status nyinyir berbanding terbalik dgn niat pada hal yang nyata. Hidup hanya sebatas kuota!",bew,ind,1.0
+confused bew->ind,indolem-train-1886-bew,"Jadwal Padat Hingga Tak Sempat Istirahat, Syahrini: Aku Jadi Wanita Udara: Sosok Syahrini bisa dibilang menjad... http://bit.ly/1vQMAEc ",bew,ind,1.0
+confused bew->ind,indolem-train-1864-bew,"Masuk kelas terlambat, kelas awal.  Minggat kelas lebih awal, kelas dimulain lelet. Semangat masuk kelas, kelas dibatalin.  Bolos kelas, tes kejutan.",bew,ind,0.995
+confused ind->bew,indolem-train-375-ind,"Baru dateng di kasih baju duh bager haha, nuhun #voil udah ngasih buat #matalayu [pic] ? https://path.com/p/4umLN6 ",ind,bew,0.918
+confused ind->bew,indolem-train-1583-ind,"tambahi guling, water heater mati, tapi dikasih kue makasih",ind,bew,0.892
+confused ind->bew,emot-validation-209-ind,"jangan sok akrab ye mention mention gue , maling dulu aje yg bener nanti kalo udah sukses jadi malingnye baru gue bales mentionan lu lu pada .. #SalamSatuNyaliLari #BonekJancuk [URL]",ind,bew,0.822
+short sentence,indolem-train-1733-abs,AC tar dingin,abs,ind,0.572
+short sentence,indolem-train-3071-abs,Aer angatkadan-kadang mati,abs,bew,0.862
+short sentence,indolem-test-375-abs,ac tar dinging,abs,mak,0.585
+short sentence,indolem-train-1537-abs,"kamar tarbae, tembok bajamur",abs,btk,0.89
+short sentence,indolem-train-2919-bew,"kurang resik, tapi okehlah",bew,jav,0.466
+short sentence,indolem-train-1553-bew,bau. kotor banyak semut,bew,ind,0.993
+short sentence,indolem-train-2477-bew,Spre kurang resik,bew,jav,0.968
+short sentence,indolem-validation-200-bew,Tipi ora nyala,bew,jav,0.958
+codemix predicted ind,codemix-32,Kita kembalikan ke masing masing pihak mau bener bener tau semuanya atau gimana,jav,ind,1.0
+codemix predicted ind,codemix-40,Yang pasti tanya hatimu mas kamu bisa enggak menerima anak itu dan ibunya Kalau ga bisa menerima lahir batin,jav,ind,1.0
+codemix predicted ind,codemix-47,Kita Hanya sebuah Moments yang tidak pernah jadi Komitmen,jav,ind,1.0
+codemix predicted ind,codemix-126,Ya allah udah kek gitu tapi masih disia2in juga,jav,ind,1.0
+codemix predicted ind,codemix-189,Bersyukur bgi cwe yg twiternya sepi gak rame wlau sdh menarik sdmikian rupa lihatlah twitter cwe diluar sna rame dan menarik,jav,ind,1.0
+codemix predicted ind,codemix-192,Udah semua yang,jav,ind,1.0
+codemix predicted ind,codemix-221,Buat kamu yg masih galau in mantan dan susah move on Bahagialah Bahagia ga harus sama pacar ga pacaran ga mati nikmati ke,jav,ind,1.0
+codemix predicted ind,codemix-220,Kamu akan kehilangan uang kalau kamu mengejar wanita Tetapi kamu tidak akan kehilangan wanita kalau kamu mengejar uang,jav,ind,1.0
