@@ -1,0 +1,194 @@
+{
+  "run": {
+    "name": "nx-nusabert-mad-ep20-lr5e-05",
+    "model": "nusabert",
+    "classes": 3,
+    "train": [
+      "nx-mad-train"
+    ],
+    "valid": [
+      "nx-mad-valid"
+    ],
+    "evals": [
+      [
+        "nx-mad-test",
+        "C2",
+        "3class-nusax-ep20-lr5e-05"
+      ]
+    ],
+    "phase": 3,
+    "cfg": {
+      "lr": 5e-05,
+      "batch_size": 32,
+      "epochs": 20,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 500,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0455620193481445,
+      "seconds": 3.2668221850000236,
+      "valid_accuracy": 0.51,
+      "valid_macro_f1": 0.45029970029970023
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.934844744682312,
+      "seconds": 3.3323129510000626,
+      "valid_accuracy": 0.48,
+      "valid_macro_f1": 0.4233847529622177
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8356976537704468,
+      "seconds": 3.4048703660000683,
+      "valid_accuracy": 0.6,
+      "valid_macro_f1": 0.5725878366327805
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6857600088119506,
+      "seconds": 3.381761001999962,
+      "valid_accuracy": 0.59,
+      "valid_macro_f1": 0.5839582952259009
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6121632838249207,
+      "seconds": 3.3608596340000076,
+      "valid_accuracy": 0.63,
+      "valid_macro_f1": 0.6049669508573619
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.484417516708374,
+      "seconds": 3.3787095049999607,
+      "valid_accuracy": 0.73,
+      "valid_macro_f1": 0.7261731978713111
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.35611116337776183,
+      "seconds": 3.405747242000075,
+      "valid_accuracy": 0.7,
+      "valid_macro_f1": 0.6931875695920638
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2685954200029373,
+      "seconds": 3.3640445759999693,
+      "valid_accuracy": 0.7,
+      "valid_macro_f1": 0.6857814336075206
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.14414319610595702,
+      "seconds": 3.396447835999993,
+      "valid_accuracy": 0.75,
+      "valid_macro_f1": 0.7447839781303857
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.07971867316961288,
+      "seconds": 3.3067105940000374,
+      "valid_accuracy": 0.74,
+      "valid_macro_f1": 0.7359634076615209
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.050263006187975405,
+      "seconds": 3.3667541239999537,
+      "valid_accuracy": 0.75,
+      "valid_macro_f1": 0.7372222222222223
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.01806183608993888,
+      "seconds": 3.375410977999991,
+      "valid_accuracy": 0.71,
+      "valid_macro_f1": 0.7061244250786735
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0065191360581666235,
+      "seconds": 3.329280211999958,
+      "valid_accuracy": 0.72,
+      "valid_macro_f1": 0.717039253652526
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.012207638793624938,
+      "seconds": 3.362505830000032,
+      "valid_accuracy": 0.7,
+      "valid_macro_f1": 0.6817253267469384
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.006290209634229541,
+      "seconds": 3.3163791160000073,
+      "valid_accuracy": 0.73,
+      "valid_macro_f1": 0.7233330309142131
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.010027181721292437,
+      "seconds": 3.3660103419999814,
+      "valid_accuracy": 0.72,
+      "valid_macro_f1": 0.7155031799476244
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.002087511604651809,
+      "seconds": 3.3112743729999465,
+      "valid_accuracy": 0.75,
+      "valid_macro_f1": 0.7428600795853338
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.003050396017730236,
+      "seconds": 3.3383494600000176,
+      "valid_accuracy": 0.76,
+      "valid_macro_f1": 0.7574074074074074
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0012750899833627045,
+      "seconds": 3.3315782109999645,
+      "valid_accuracy": 0.75,
+      "valid_macro_f1": 0.7445093795093795
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.001580545347649604,
+      "seconds": 3.328411029999984,
+      "valid_accuracy": 0.76,
+      "valid_macro_f1": 0.7546390252773231
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C2",
+      "model": "nusabert",
+      "lang": "mad",
+      "config": "3class-nusax-ep20-lr5e-05",
+      "dataset": "nx-mad-test",
+      "seed": 42,
+      "accuracy": 0.775,
+      "macro_f1": 0.7630211406975566
+    }
+  ],
+  "seconds": 71.54480763200002
+}

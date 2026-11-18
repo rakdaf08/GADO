@@ -1,0 +1,89 @@
+{
+  "run": {
+    "name": "nx-indobert-min",
+    "model": "indobert",
+    "classes": 3,
+    "train": [
+      "nx-min-train"
+    ],
+    "valid": [
+      "nx-min-valid"
+    ],
+    "evals": [
+      [
+        "nx-min-test",
+        "C2",
+        "3class-nusax"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 500,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0345444393157959,
+      "seconds": 2.9416578739999295,
+      "valid_accuracy": 0.64,
+      "valid_macro_f1": 0.6276493563193978
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.699703948020935,
+      "seconds": 3.008785185999841,
+      "valid_accuracy": 0.61,
+      "valid_macro_f1": 0.5722180230116738
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5485773820877076,
+      "seconds": 2.9343520580000586,
+      "valid_accuracy": 0.78,
+      "valid_macro_f1": 0.7719875061647213
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4039935736656189,
+      "seconds": 2.9552673660000437,
+      "valid_accuracy": 0.81,
+      "valid_macro_f1": 0.8064814814814815
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3056835422515869,
+      "seconds": 2.972457512999881,
+      "valid_accuracy": 0.81,
+      "valid_macro_f1": 0.8054641598119859
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C2",
+      "model": "indobert",
+      "lang": "min",
+      "config": "3class-nusax",
+      "dataset": "nx-min-test",
+      "seed": 42,
+      "accuracy": 0.8025,
+      "macro_f1": 0.7933076749803613
+    }
+  ],
+  "seconds": 17.37753500200006
+}

@@ -1,0 +1,102 @@
+{
+  "run": {
+    "name": "c9-none-min-n500-s43",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-min-train"
+    ],
+    "valid": null,
+    "evals": [
+      [
+        "nw-min-test",
+        "C9",
+        "src=none-n=500-seed=43"
+      ]
+    ],
+    "phase": 2,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 43,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": 500,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": false
+  },
+  "train_rows": 500,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6358490343093872,
+      "seconds": 3.302950267000142
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5197850606441498,
+      "seconds": 3.4723632870000074
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.45706911277770995,
+      "seconds": 3.465362193999681
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.39590950751304627,
+      "seconds": 3.3474781999998413
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3419895305633545,
+      "seconds": 3.445255680000173
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2629755357503891,
+      "seconds": 3.4569020250000904
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2099314684867859,
+      "seconds": 3.448266861999855
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.15246610856056214,
+      "seconds": 3.43199034700001
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.12822783471643925,
+      "seconds": 3.416744338999706
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1034050022661686,
+      "seconds": 3.378733989000011
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C9",
+      "model": "nusabert",
+      "lang": "min",
+      "config": "src=none-n=500-seed=43",
+      "dataset": "nw-min-test",
+      "seed": 43,
+      "accuracy": 0.8125,
+      "macro_f1": 0.7747971297477144
+    }
+  ],
+  "seconds": 35.72750407400008
+}

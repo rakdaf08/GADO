@@ -1,0 +1,153 @@
+{
+  "run": {
+    "name": "multi3-nusabert",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-jav-train",
+      "nw-sun-train",
+      "nw-min-train"
+    ],
+    "valid": [
+      "nw-jav-valid",
+      "nw-sun-valid",
+      "nw-min-valid"
+    ],
+    "evals": [
+      [
+        "nw-jav-test",
+        "C8",
+        "multi-3"
+      ],
+      [
+        "nw-sun-test",
+        "C8",
+        "multi-3"
+      ],
+      [
+        "nw-min-test",
+        "C8",
+        "multi-3"
+      ],
+      [
+        "nw-mad-test",
+        "C8",
+        "multi-3"
+      ],
+      [
+        "nw-btk-test",
+        "C8",
+        "multi-3"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 10200,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4694095537475511,
+      "seconds": 52.40898090499991,
+      "valid_accuracy": 0.8422619047619048,
+      "valid_macro_f1": 0.789263790068488
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.269523857960514,
+      "seconds": 52.50933997600009,
+      "valid_accuracy": 0.8474702380952381,
+      "valid_macro_f1": 0.8118175466204407
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.16986111711637647,
+      "seconds": 52.616728228000056,
+      "valid_accuracy": 0.8690476190476191,
+      "valid_macro_f1": 0.8297043959050265
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11365303592062465,
+      "seconds": 53.058178489000056,
+      "valid_accuracy": 0.8705357142857143,
+      "valid_macro_f1": 0.8355369018014875
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.07746415737432008,
+      "seconds": 53.11075030300003,
+      "valid_accuracy": 0.8764880952380952,
+      "valid_macro_f1": 0.8417068955241671
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C8",
+      "model": "nusabert",
+      "lang": "jav",
+      "config": "multi-3",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8808333333333334,
+      "macro_f1": 0.857566765578635
+    },
+    {
+      "exp_id": "C8",
+      "model": "nusabert",
+      "lang": "sun",
+      "config": "multi-3",
+      "dataset": "nw-sun-test",
+      "seed": 42,
+      "accuracy": 0.8841666666666667,
+      "macro_f1": 0.8617730343056457
+    },
+    {
+      "exp_id": "C8",
+      "model": "nusabert",
+      "lang": "min",
+      "config": "multi-3",
+      "dataset": "nw-min-test",
+      "seed": 42,
+      "accuracy": 0.88,
+      "macro_f1": 0.855751893256401
+    },
+    {
+      "exp_id": "C8",
+      "model": "nusabert",
+      "lang": "mad",
+      "config": "multi-3",
+      "dataset": "nw-mad-test",
+      "seed": 42,
+      "accuracy": 0.8008333333333333,
+      "macro_f1": 0.761174939356921
+    },
+    {
+      "exp_id": "C8",
+      "model": "nusabert",
+      "lang": "btk",
+      "config": "multi-3",
+      "dataset": "nw-btk-test",
+      "seed": 42,
+      "accuracy": 0.8241666666666667,
+      "macro_f1": 0.772234770898944
+    }
+  ],
+  "seconds": 274.50033045299983
+}

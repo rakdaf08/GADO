@@ -1,0 +1,90 @@
+{
+  "run": {
+    "name": "cmix-nusabert-jav",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-jav-train",
+      "nw-ind-train"
+    ],
+    "valid": [
+      "nw-jav-valid"
+    ],
+    "evals": [
+      [
+        "nw-jav-test",
+        "C3",
+        "C-mix"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 6800,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4588992731711444,
+      "seconds": 33.46756666800002,
+      "valid_accuracy": 0.8348214285714286,
+      "valid_macro_f1": 0.7985954168792981
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2320794959804591,
+      "seconds": 33.71987836099993,
+      "valid_accuracy": 0.9040178571428571,
+      "valid_macro_f1": 0.866717404088975
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1426496802664855,
+      "seconds": 33.07876125500002,
+      "valid_accuracy": 0.8660714285714286,
+      "valid_macro_f1": 0.834368530020704
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09350068401873989,
+      "seconds": 33.52956025699996,
+      "valid_accuracy": 0.8861607142857143,
+      "valid_macro_f1": 0.854492653942416
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.07052085502401871,
+      "seconds": 33.66110731399999,
+      "valid_accuracy": 0.8839285714285714,
+      "valid_macro_f1": 0.8512426247094582
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C3",
+      "model": "nusabert",
+      "lang": "jav",
+      "config": "C-mix",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8791666666666667,
+      "macro_f1": 0.846586686016729
+    }
+  ],
+  "seconds": 171.13562114499996
+}

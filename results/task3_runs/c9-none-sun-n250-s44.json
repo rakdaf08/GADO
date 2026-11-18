@@ -1,0 +1,102 @@
+{
+  "run": {
+    "name": "c9-none-sun-n250-s44",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-sun-train"
+    ],
+    "valid": null,
+    "evals": [
+      [
+        "nw-sun-test",
+        "C9",
+        "src=none-n=250-seed=44"
+      ]
+    ],
+    "phase": 2,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 44,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": 250,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": false
+  },
+  "train_rows": 250,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6520035057067871,
+      "seconds": 1.5580228479998368
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5805949778556824,
+      "seconds": 1.5840301370003544
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5375880575180054,
+      "seconds": 1.6796994540000014
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.49920534253120424,
+      "seconds": 1.6487031380002009
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4589095344543457,
+      "seconds": 1.656526544999906
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4192833390235901,
+      "seconds": 1.6281600930001332
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.38392794847488404,
+      "seconds": 1.6910349240001779
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3361895279884338,
+      "seconds": 1.6805481299998064
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.3230831592082977,
+      "seconds": 1.6474445009998817
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.3041605484485626,
+      "seconds": 1.6375790199999756
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C9",
+      "model": "nusabert",
+      "lang": "sun",
+      "config": "src=none-n=250-seed=44",
+      "dataset": "nw-sun-test",
+      "seed": 44,
+      "accuracy": 0.7908333333333334,
+      "macro_f1": 0.7232510467670816
+    }
+  ],
+  "seconds": 18.01445892499987
+}

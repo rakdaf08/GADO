@@ -1,0 +1,119 @@
+{
+  "run": {
+    "name": "nx-nusabert-ind",
+    "model": "nusabert",
+    "classes": 3,
+    "train": [
+      "nx-ind-train"
+    ],
+    "valid": [
+      "nx-ind-valid"
+    ],
+    "evals": [
+      [
+        "nx-ind-test",
+        "C2",
+        "3class-nusax"
+      ],
+      [
+        "cm-mix",
+        "C6",
+        "3class-nusax-ind"
+      ],
+      [
+        "cm-ind",
+        "C6",
+        "3class-nusax-ind"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": true,
+    "save_preds": true
+  },
+  "train_rows": 500,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.054703209400177,
+      "seconds": 2.3311804689999462,
+      "valid_accuracy": 0.53,
+      "valid_macro_f1": 0.4261701261701261
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9076886153221131,
+      "seconds": 2.462222152000095,
+      "valid_accuracy": 0.59,
+      "valid_macro_f1": 0.5521929296577184
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8370023159980774,
+      "seconds": 2.4148347949999334,
+      "valid_accuracy": 0.66,
+      "valid_macro_f1": 0.6370354795501978
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7774545130729675,
+      "seconds": 2.501513269000043,
+      "valid_accuracy": 0.62,
+      "valid_macro_f1": 0.5872512046930651
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7381967968940735,
+      "seconds": 2.5062827100000504,
+      "valid_accuracy": 0.63,
+      "valid_macro_f1": 0.5826260256640003
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C2",
+      "model": "nusabert",
+      "lang": "ind",
+      "config": "3class-nusax",
+      "dataset": "nx-ind-test",
+      "seed": 42,
+      "accuracy": 0.655,
+      "macro_f1": 0.6267656395115121
+    },
+    {
+      "exp_id": "C6",
+      "model": "nusabert",
+      "lang": "mix",
+      "config": "3class-nusax-ind",
+      "dataset": "cm-mix",
+      "seed": 42,
+      "accuracy": 0.5117707267144319,
+      "macro_f1": 0.3052828757054109
+    },
+    {
+      "exp_id": "C6",
+      "model": "nusabert",
+      "lang": "ind",
+      "config": "3class-nusax-ind",
+      "dataset": "cm-ind",
+      "seed": 42,
+      "accuracy": 0.5148413510747185,
+      "macro_f1": 0.3014171760366585
+    }
+  ],
+  "seconds": 14.855168698999933
+}

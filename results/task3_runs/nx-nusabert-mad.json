@@ -1,0 +1,89 @@
+{
+  "run": {
+    "name": "nx-nusabert-mad",
+    "model": "nusabert",
+    "classes": 3,
+    "train": [
+      "nx-mad-train"
+    ],
+    "valid": [
+      "nx-mad-valid"
+    ],
+    "evals": [
+      [
+        "nx-mad-test",
+        "C2",
+        "3class-nusax"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 500,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0365198640823363,
+      "seconds": 3.1148067680001077,
+      "valid_accuracy": 0.54,
+      "valid_macro_f1": 0.50323289796974
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9260785551071167,
+      "seconds": 3.0744114930000705,
+      "valid_accuracy": 0.55,
+      "valid_macro_f1": 0.49567099567099565
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8675569877624512,
+      "seconds": 3.17763684800002,
+      "valid_accuracy": 0.53,
+      "valid_macro_f1": 0.4973169503033488
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8491375856399536,
+      "seconds": 3.102437135999935,
+      "valid_accuracy": 0.51,
+      "valid_macro_f1": 0.46765432098765425
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.8258828802108764,
+      "seconds": 3.2176171650000924,
+      "valid_accuracy": 0.52,
+      "valid_macro_f1": 0.48136412459720734
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C2",
+      "model": "nusabert",
+      "lang": "mad",
+      "config": "3class-nusax",
+      "dataset": "nx-mad-test",
+      "seed": 42,
+      "accuracy": 0.5125,
+      "macro_f1": 0.4950335485322667
+    }
+  ],
+  "seconds": 17.58706549600015
+}

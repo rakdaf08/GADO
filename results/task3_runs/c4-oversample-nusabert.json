@@ -1,0 +1,89 @@
+{
+  "run": {
+    "name": "c4-oversample-nusabert",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-ind-train"
+    ],
+    "valid": [
+      "nw-ind-valid"
+    ],
+    "evals": [
+      [
+        "nw-ind-test",
+        "C4",
+        "C-ind-oversample"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "oversample",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 3400,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5114289941555507,
+      "seconds": 21.909804080999947,
+      "valid_accuracy": 0.8683035714285714,
+      "valid_macro_f1": 0.8432851307044225
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.20661829961862613,
+      "seconds": 21.987168709000116,
+      "valid_accuracy": 0.9196428571428571,
+      "valid_macro_f1": 0.8991369606003752
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1205469245837077,
+      "seconds": 22.10651333099986,
+      "valid_accuracy": 0.9174107142857143,
+      "valid_macro_f1": 0.8971093027442072
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07253536493865434,
+      "seconds": 21.910726365000073,
+      "valid_accuracy": 0.921875,
+      "valid_macro_f1": 0.9016897081413211
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.052001559234198455,
+      "seconds": 22.118311863000145,
+      "valid_accuracy": 0.9285714285714286,
+      "valid_macro_f1": 0.9074547473339014
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C4",
+      "model": "nusabert",
+      "lang": "ind",
+      "config": "C-ind-oversample",
+      "dataset": "nw-ind-test",
+      "seed": 42,
+      "accuracy": 0.9125,
+      "macro_f1": 0.8962429233144622
+    }
+  ],
+  "seconds": 113.83504815499987
+}

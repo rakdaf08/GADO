@@ -1,0 +1,224 @@
+{
+  "run": {
+    "name": "clocal-indobert-jav",
+    "model": "indobert",
+    "classes": 2,
+    "train": [
+      "nw-jav-train"
+    ],
+    "valid": [
+      "nw-jav-valid"
+    ],
+    "evals": [
+      [
+        "nw-jav-test",
+        "C1",
+        "2class-C-local"
+      ],
+      [
+        "nw-jav-test",
+        "C3",
+        "C-local"
+      ],
+      [
+        "nx-jav-test",
+        "C5",
+        "2class-C-local-nusax-noneutral"
+      ],
+      [
+        "nw-jav-test",
+        "C7",
+        "src=jav"
+      ],
+      [
+        "nw-sun-test",
+        "C7",
+        "src=jav"
+      ],
+      [
+        "nw-min-test",
+        "C7",
+        "src=jav"
+      ],
+      [
+        "nw-mad-test",
+        "C7",
+        "src=jav"
+      ],
+      [
+        "nw-btk-test",
+        "C7",
+        "src=jav"
+      ],
+      [
+        "nw-jav-test",
+        "C8",
+        "per-lang"
+      ],
+      [
+        "cm-mix",
+        "C6",
+        "2class-C-local-jav-noneutral"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 3400,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.48778289240949296,
+      "seconds": 18.450971282000012,
+      "valid_accuracy": 0.8303571428571429,
+      "valid_macro_f1": 0.7554022988505746
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.26367544642266105,
+      "seconds": 18.593380384,
+      "valid_accuracy": 0.8504464285714286,
+      "valid_macro_f1": 0.8023481690734412
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.14000739413149216,
+      "seconds": 18.476866895,
+      "valid_accuracy": 0.8482142857142857,
+      "valid_macro_f1": 0.8174146528576909
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07649348023950177,
+      "seconds": 18.306076227000005,
+      "valid_accuracy": 0.8549107142857143,
+      "valid_macro_f1": 0.8155269076050806
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.030196742404471424,
+      "seconds": 18.284289846999968,
+      "valid_accuracy": 0.8526785714285714,
+      "valid_macro_f1": 0.8141406014281405
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C1",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "2class-C-local",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8783333333333333,
+      "macro_f1": 0.8558409115593866
+    },
+    {
+      "exp_id": "C3",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "C-local",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8783333333333333,
+      "macro_f1": 0.8558409115593866
+    },
+    {
+      "exp_id": "C5",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "2class-C-local-nusax-noneutral",
+      "dataset": "nx-jav-test",
+      "seed": 42,
+      "accuracy": 0.868421052631579,
+      "macro_f1": 0.8682157100745622
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "src=jav",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8783333333333333,
+      "macro_f1": 0.8558409115593866
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "sun",
+      "config": "src=jav",
+      "dataset": "nw-sun-test",
+      "seed": 42,
+      "accuracy": 0.835,
+      "macro_f1": 0.7968536251709987
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "min",
+      "config": "src=jav",
+      "dataset": "nw-min-test",
+      "seed": 42,
+      "accuracy": 0.8416666666666667,
+      "macro_f1": 0.8070961541064829
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "mad",
+      "config": "src=jav",
+      "dataset": "nw-mad-test",
+      "seed": 42,
+      "accuracy": 0.7716666666666666,
+      "macro_f1": 0.7428026996329775
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "btk",
+      "config": "src=jav",
+      "dataset": "nw-btk-test",
+      "seed": 42,
+      "accuracy": 0.7966666666666666,
+      "macro_f1": 0.755979664972081
+    },
+    {
+      "exp_id": "C8",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "per-lang",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8783333333333333,
+      "macro_f1": 0.8558409115593866
+    },
+    {
+      "exp_id": "C6",
+      "model": "indobert",
+      "lang": "mix",
+      "config": "2class-C-local-jav-noneutral",
+      "dataset": "cm-mix",
+      "seed": 42,
+      "accuracy": 0.6548042704626335,
+      "macro_f1": 0.6319655419181486
+    }
+  ],
+  "seconds": 100.81462328599997
+}

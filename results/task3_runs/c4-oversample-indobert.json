@@ -1,0 +1,89 @@
+{
+  "run": {
+    "name": "c4-oversample-indobert",
+    "model": "indobert",
+    "classes": 2,
+    "train": [
+      "nw-ind-train"
+    ],
+    "valid": [
+      "nw-ind-valid"
+    ],
+    "evals": [
+      [
+        "nw-ind-test",
+        "C4",
+        "C-ind-oversample"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "oversample",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 3400,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3743047966089297,
+      "seconds": 25.71595393199999,
+      "valid_accuracy": 0.9263392857142857,
+      "valid_macro_f1": 0.9020765027322404
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.12289707811500825,
+      "seconds": 21.768736176000004,
+      "valid_accuracy": 0.9129464285714286,
+      "valid_macro_f1": 0.8910064066174681
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.04451195246013746,
+      "seconds": 22.339885056000014,
+      "valid_accuracy": 0.9308035714285714,
+      "valid_macro_f1": 0.9069012904307022
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.013122288541066618,
+      "seconds": 22.442424292999988,
+      "valid_accuracy": 0.921875,
+      "valid_macro_f1": 0.8973439044669804
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.005821167353359242,
+      "seconds": 22.275049744,
+      "valid_accuracy": 0.9330357142857143,
+      "valid_macro_f1": 0.9122600861731296
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C4",
+      "model": "indobert",
+      "lang": "ind",
+      "config": "C-ind-oversample",
+      "dataset": "nw-ind-test",
+      "seed": 42,
+      "accuracy": 0.9133333333333333,
+      "macro_f1": 0.8958208117962896
+    }
+  ],
+  "seconds": 151.88609494800002
+}

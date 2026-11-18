@@ -1,0 +1,194 @@
+{
+  "run": {
+    "name": "clocal-indobert-btk",
+    "model": "indobert",
+    "classes": 2,
+    "train": [
+      "nw-btk-train"
+    ],
+    "valid": [
+      "nw-btk-valid"
+    ],
+    "evals": [
+      [
+        "nw-btk-test",
+        "C1",
+        "2class-C-local"
+      ],
+      [
+        "nw-btk-test",
+        "C3",
+        "C-local"
+      ],
+      [
+        "nx-btk-test",
+        "C5",
+        "2class-C-local-nusax-noneutral"
+      ],
+      [
+        "nw-jav-test",
+        "C7",
+        "src=btk"
+      ],
+      [
+        "nw-sun-test",
+        "C7",
+        "src=btk"
+      ],
+      [
+        "nw-min-test",
+        "C7",
+        "src=btk"
+      ],
+      [
+        "nw-mad-test",
+        "C7",
+        "src=btk"
+      ],
+      [
+        "nw-btk-test",
+        "C7",
+        "src=btk"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 3400,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.529316179892596,
+      "seconds": 19.346239405000006,
+      "valid_accuracy": 0.78125,
+      "valid_macro_f1": 0.6776221106118013
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3333609336965224,
+      "seconds": 19.361078195999994,
+      "valid_accuracy": 0.8325892857142857,
+      "valid_macro_f1": 0.7705153160536831
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1887376245155054,
+      "seconds": 19.247772134,
+      "valid_accuracy": 0.8058035714285714,
+      "valid_macro_f1": 0.766910863259875
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09427105725688092,
+      "seconds": 19.076735693000046,
+      "valid_accuracy": 0.8258928571428571,
+      "valid_macro_f1": 0.7692246730947034
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.04579994059003451,
+      "seconds": 19.130791054999918,
+      "valid_accuracy": 0.8303571428571429,
+      "valid_macro_f1": 0.7777255516385951
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C1",
+      "model": "indobert",
+      "lang": "btk",
+      "config": "2class-C-local",
+      "dataset": "nw-btk-test",
+      "seed": 42,
+      "accuracy": 0.835,
+      "macro_f1": 0.7950133724441377
+    },
+    {
+      "exp_id": "C3",
+      "model": "indobert",
+      "lang": "btk",
+      "config": "C-local",
+      "dataset": "nw-btk-test",
+      "seed": 42,
+      "accuracy": 0.835,
+      "macro_f1": 0.7950133724441377
+    },
+    {
+      "exp_id": "C5",
+      "model": "indobert",
+      "lang": "btk",
+      "config": "2class-C-local-nusax-noneutral",
+      "dataset": "nx-btk-test",
+      "seed": 42,
+      "accuracy": 0.6611842105263158,
+      "macro_f1": 0.6416366237482117
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "jav",
+      "config": "src=btk",
+      "dataset": "nw-jav-test",
+      "seed": 42,
+      "accuracy": 0.8116666666666666,
+      "macro_f1": 0.7361446767772291
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "sun",
+      "config": "src=btk",
+      "dataset": "nw-sun-test",
+      "seed": 42,
+      "accuracy": 0.8325,
+      "macro_f1": 0.7632506510116324
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "min",
+      "config": "src=btk",
+      "dataset": "nw-min-test",
+      "seed": 42,
+      "accuracy": 0.8433333333333334,
+      "macro_f1": 0.8001127024124696
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "mad",
+      "config": "src=btk",
+      "dataset": "nw-mad-test",
+      "seed": 42,
+      "accuracy": 0.7941666666666667,
+      "macro_f1": 0.739176116839244
+    },
+    {
+      "exp_id": "C7",
+      "model": "indobert",
+      "lang": "btk",
+      "config": "src=btk",
+      "dataset": "nw-btk-test",
+      "seed": 42,
+      "accuracy": 0.835,
+      "macro_f1": 0.7950133724441377
+    }
+  ],
+  "seconds": 104.44544349099999
+}

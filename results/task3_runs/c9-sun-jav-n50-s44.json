@@ -1,0 +1,102 @@
+{
+  "run": {
+    "name": "c9-sun-jav-n50-s44",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-jav-train"
+    ],
+    "valid": null,
+    "evals": [
+      [
+        "nw-jav-test",
+        "C9",
+        "src=sun-n=50-seed=44"
+      ]
+    ],
+    "phase": 2,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "none",
+      "seed": 44,
+      "extra": {}
+    },
+    "init": "clocal-nusabert-sun",
+    "few_shot": 50,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": false
+  },
+  "train_rows": 50,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32357697665691376,
+      "seconds": 0.4051622169999973
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3096762689948082,
+      "seconds": 0.3971499029998995
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.17208412885665894,
+      "seconds": 0.4348393089999263
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07522381544113159,
+      "seconds": 0.39344029699987004
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.044360782206058505,
+      "seconds": 0.43974901199999294
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.06432437866926194,
+      "seconds": 0.4458027709997623
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.024586351588368416,
+      "seconds": 0.4387222959999235
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.008558958880603313,
+      "seconds": 0.40064005400017777
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0060747540742158886,
+      "seconds": 0.44431906199997684
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.007938434602692723,
+      "seconds": 0.4355393269997876
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C9",
+      "model": "nusabert",
+      "lang": "jav",
+      "config": "src=sun-n=50-seed=44",
+      "dataset": "nw-jav-test",
+      "seed": 44,
+      "accuracy": 0.8416666666666667,
+      "macro_f1": 0.7929674305078835
+    }
+  ],
+  "seconds": 5.566829011000209
+}

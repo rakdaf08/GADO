@@ -1,0 +1,89 @@
+{
+  "run": {
+    "name": "c4-weight-nusabert",
+    "model": "nusabert",
+    "classes": 2,
+    "train": [
+      "nw-ind-train"
+    ],
+    "valid": [
+      "nw-ind-valid"
+    ],
+    "evals": [
+      [
+        "nw-ind-test",
+        "C4",
+        "C-ind-weight"
+      ]
+    ],
+    "phase": 1,
+    "cfg": {
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 5,
+      "max_len": 128,
+      "warmup": 0.1,
+      "weight_decay": 0.01,
+      "imbalance": "weight",
+      "seed": 42,
+      "extra": {}
+    },
+    "init": null,
+    "few_shot": null,
+    "keep_ckpt": false,
+    "export": false,
+    "save_preds": true
+  },
+  "train_rows": 3400,
+  "lowercase": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5920825944928562,
+      "seconds": 15.808163952000086,
+      "valid_accuracy": 0.7321428571428571,
+      "valid_macro_f1": 0.7114393679148059
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34012523770332337,
+      "seconds": 16.074808953,
+      "valid_accuracy": 0.8459821428571429,
+      "valid_macro_f1": 0.8204283647897388
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.23951586428810567,
+      "seconds": 15.943322949000049,
+      "valid_accuracy": 0.8660714285714286,
+      "valid_macro_f1": 0.8435426416148635
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18503094160381486,
+      "seconds": 15.847768470999881,
+      "valid_accuracy": 0.9174107142857143,
+      "valid_macro_f1": 0.8965958216627262
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.14297920738949496,
+      "seconds": 15.907003738999947,
+      "valid_accuracy": 0.9174107142857143,
+      "valid_macro_f1": 0.8960719771779679
+    }
+  ],
+  "results": [
+    {
+      "exp_id": "C4",
+      "model": "nusabert",
+      "lang": "ind",
+      "config": "C-ind-weight",
+      "dataset": "nw-ind-test",
+      "seed": 42,
+      "accuracy": 0.8916666666666667,
+      "macro_f1": 0.874839537869063
+    }
+  ],
+  "seconds": 83.39229655199995
+}
