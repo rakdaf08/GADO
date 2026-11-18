@@ -1,26 +1,4 @@
-"""Token-level LID data (project-spec.md section 4.3b, experiment A7).
-
-Usage:
-    python -m src.task1_lid.build_token_dataset sample      # pick the 150 code-mix sentences
-    python -m src.task1_lid.build_token_dataset synthetic   # spliced ind/jav sentences
-    python -m src.task1_lid.build_token_dataset review      # correction sheets from prelabel.csv
-    python -m src.task1_lid.build_token_dataset compile     # -> codemix_token_annotated.csv
-
-sample: 150 random rows of codemix_jv_id.csv (seed 42), 80 train / 20 valid / 50 test.
-
-synthetic: for each jav parallel pair in data/processed/mt/, cut the Indonesian
-and Javanese sentences at the same relative positions and alternate the pieces
-(1 or 2 switches; 15% stay pure jav, 10% pure ind). Each split comes from the
-matching MT split.
-
-review: data/annotation/prelabel.csv holds automatic first-pass labels. The 150
-sentences are dealt to review_{name}.csv, 50 each; the annotator fixes labels
-and writes 1 in `dicek` on the first row of each sentence. `cek` marks tokens
-that are often wrong (shared words, names, disagreement with the lexicon).
-
-compile: corrected labels, with `source` = who checked the sentence (`prelabel`
-if nobody has). Logs the share of labels changed per annotator.
-"""
+"""Token-level LID data (project-spec.md section 4.3b, experiment A7)."""
 
 import argparse
 import random
@@ -48,7 +26,7 @@ def sample() -> None:
     s = cm.sample(150, random_state=SEED).rename(columns={"jav_text": "text"})
     s = s.assign(split=["train"] * 80 + ["valid"] * 20 + ["test"] * 50)[["id", "split", "text"]]
     s.to_csv(ANN / "sample.csv", index=False)
-    print(f"{len(s)} sentences -> data/annotation/sample.csv")
+    print(f"{len(s)} sentences saved to data/annotation/sample.csv")
 
 
 def _splice(ind: list, jav: list, rng: random.Random):
@@ -179,7 +157,7 @@ def compile_() -> None:
     split = pd.read_csv(ANN / "sample.csv").set_index("id")["split"]
     out.insert(1, "split", out.sent_id.map(split))
     out.to_csv(ANNOTATED, index=False)
-    print(f"{out.sent_id.nunique()} sentences, {len(out)} tokens -> {ANNOTATED.relative_to(ROOT)}")
+    print(f"{out.sent_id.nunique()} sentences, {len(out)} tokens saved to {ANNOTATED.relative_to(ROOT)}")
     print(out.groupby("split").label.value_counts().unstack(fill_value=0).to_string())
 
 

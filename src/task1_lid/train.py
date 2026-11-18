@@ -1,18 +1,4 @@
-"""Train the sentence-level LID models (project-spec.md section 4.4, experiment A1).
-
-Usage:
-    python -m src.task1_lid.train --model fasttext      # or svm, nb, all
-    python -m src.task1_lid.train --select              # pick best by valid macro-F1
-    python -m src.task1_lid.train --model fasttext --smoke
-
-Each model is fitted on data/processed/lid/train.csv, its softmax temperature on
-valid.csv, and scored on test.csv. Saved to models/task1/sentence/<name>/ with
-config.json, valid_probs.csv and test_probs.csv (evaluate.py reuses those).
-NusaBERT is trained by nusabert.py (GPU) into the same folder layout.
-
---select compares valid macro-F1 only, never test, and writes
-models/task1/sentence/best.json, which predict.py loads.
-"""
+"""Train the sentence-level LID models (project-spec.md section 4.4, experiment A1)."""
 
 import argparse
 import json
@@ -96,7 +82,7 @@ def train_one(kind: str, data: dict, smoke: bool) -> None:
     save_probs(out / "valid_probs.csv", data["valid"], pv)
     save_probs(out / "test_probs.csv", data["test"], pt)
     print(f"{m.name:<22} valid macroF1 {valid_res['macro_f1']:.4f} | test acc {res['accuracy']:.4f}  "
-          f"macroF1 {res['macro_f1']:.4f} | T={t:.3f} | fit {fit_s:.0f}s -> {out.relative_to(MODELS_DIR.parents[2])}")
+          f"macroF1 {res['macro_f1']:.4f} | T={t:.3f} | fit {fit_s:.0f}s, saved to {out.relative_to(MODELS_DIR.parents[2])}")
 
 
 def select() -> None:
@@ -113,7 +99,7 @@ def select() -> None:
         print(f"  {name:<22} valid macroF1 {f:.4f}")
     best = max(rows)[1]
     (MODELS_DIR / "best.json").write_text(json.dumps({"name": best}) + "\n", encoding="utf-8")
-    print(f"best.json -> {best}")
+    print(f"best model: {best}")
 
 
 def main() -> None:

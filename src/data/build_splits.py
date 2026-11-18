@@ -1,21 +1,4 @@
-"""Build the shared leak-free splits (project-spec.md section 3).
-
-Usage: python -m src.data.build_splits
-
-Writes:
-    data/processed/holdout_ids.txt        senti valid+test ids of the end-to-end languages
-    data/processed/mt/{lang}-{split}.csv  NusaWrites MT, train with holdout ids removed
-    data/processed/split_report.csv       rows kept / dropped per language and split
-
-Every model that sees NusaWrites MT text (MT, and LID which is built from the
-same parallel corpus) must train on data/processed/mt/, never on data/raw/.
-
-Why the holdout covers only jav/sun/min/mad/btk: ids are shared across all
-NusaWrites languages, and these five have identical senti splits (1,648
-valid+test ids). End-to-end evaluation only runs on them. Adding the four
-small languages' holdouts would cut every large language's train set from
-5,452 to 4,334 rows to protect test sentences that are never evaluated.
-"""
+"""Build the shared leak-free splits (project-spec.md section 3)."""
 
 import pandas as pd
 
@@ -57,7 +40,7 @@ def main() -> None:
     print(f"holdout_ids.txt: {len(holdout)} ids")
     print(rep.pivot(index="lang", columns="split", values="rows_out")[SPLITS].to_string())
     train = rep[rep.split == "train"]
-    print(f"\nmt train: {train.rows_raw.sum()} -> {train.rows_out.sum()} rows ({train.dropped.sum()} holdout ids dropped)")
+    print(f"\nmt train: {train.rows_raw.sum()} to {train.rows_out.sum()} rows ({train.dropped.sum()} holdout ids dropped)")
 
 
 if __name__ == "__main__":

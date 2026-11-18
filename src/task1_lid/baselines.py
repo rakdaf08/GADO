@@ -1,11 +1,4 @@
-"""Task 1 sentence-level LID baselines (project-spec.md section 4.4, experiment A1).
-
-Usage: python -m src.task1_lid.baselines
-
-Models: majority class, TF-IDF char_wb 2-5 + LinearSVC, TF-IDF char_wb 2-5 + Multinomial NB.
-Scores on data/processed/lid/test.csv are logged to results/task1_results.csv,
-overall and per class (F1). fastText is in train.py, NusaBERT in nusabert.py.
-"""
+"""Task 1 sentence-level LID baselines (project-spec.md section 4.4, experiment A1)."""
 
 import time
 

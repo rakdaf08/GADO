@@ -1,14 +1,4 @@
-"""Token-level LID helpers (project-spec.md sections 4.3b and 4.4).
-
-One tokenizer for annotation sheets, synthetic data and every token model, so
-token indices always line up. Labels are jav / ind / other.
-
-    tokenize(text)          words, numbers, URLs, mentions, hashtags, emoji;
-                            plain punctuation is dropped
-    rule_other(tok)         tokens that are `other` by rule (docs/annotation_guideline.md)
-    token_metrics(g, p)     accuracy, macro-F1 and switch-point F1
-    Lexicon                 dictionary baseline (NusaX lexicon + corpus word lists)
-"""
+"""Token-level LID helpers (project-spec.md sections 4.3b and 4.4)."""
 
 import json
 import re
@@ -78,10 +68,7 @@ def _words(texts) -> Counter:
 
 
 class Lexicon:
-    """Dictionary lookup. A word found in only one list gets that language; a word in
-    both (or neither) is ambiguous and takes the majority label of the unambiguous
-    words in its sentence, falling back to `default`. Capitalised unknown words that
-    are not sentence-initial are treated as names (other)."""
+    """Dictionary lookup. A word found in only one list gets that language; a word in"""
 
     def __init__(self, jav: set, ind: set, default: str = "jav", name: str = "lexicon"):
         self.jav, self.ind, self.default, self.name = jav, ind, default, name

@@ -1,9 +1,4 @@
-"""Leakage guards and offline train/inference compatibility checks.
-
-Run: python -m unittest discover -s tests -p test_task2_mt.py
-For real-tokenizer integration, set GADO_TEST_TOKENIZER to a local tokenizer
-directory (never downloads from inside a test).
-"""
+"""Leakage guards and offline train/inference compatibility checks."""
 
 import json
 import os

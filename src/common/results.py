@@ -1,9 +1,4 @@
-"""Shared experiment log (project-spec.md section 9).
-
-Every experiment writes rows to results/{task}_results.csv with columns
-exp_id, model, lang, config, metric_name, value, timestamp, seed.
-Re-running an experiment replaces its old rows instead of appending duplicates.
-"""
+"""Shared experiment log (project-spec.md section 9)."""
 
 from datetime import datetime, timezone
 from pathlib import Path

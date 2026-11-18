@@ -1,16 +1,4 @@
-"""Build the 12-class sentence-level LID dataset (project-spec.md section 4.3).
-
-Usage: python -m src.task1_lid.build_dataset
-
-Reads the leak-free MT splits in data/processed/mt/ and writes
-data/processed/lid/{split}.csv with columns id, text, label:
-    tgt_text -> label = its language
-    ind_text -> label = ind, kept once per id
-
-The same id can sit in different MT splits for different languages (2,617 ids
-do). Its Indonesian sentence goes to the most held-out of those splits
-(test > valid > train) so no ind test sentence is also seen in training.
-"""
+"""Build the 12-class sentence-level LID dataset (project-spec.md section 4.3)."""
 
 import pandas as pd
 

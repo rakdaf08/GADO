@@ -1,19 +1,4 @@
-"""Task 1 - Language Identification. Owner: Orang A (13523113).
-
-Contract: project-spec.md section 4.2.
-
-    from src.task1_lid.predict import predict
-    predict("tapi ujunge ngilang yo podo wae min")
-
-Sentence model: whatever models/task1/sentence/best.json names (picked on valid
-macro-F1 by `python -m src.task1_lid.train --select`). Token model:
-models/task1/token/best.json (`python -m src.task1_lid.train_token --select`).
-Override with GADO_LID_MODEL_DIR / GADO_LID_TOKEN_DIR.
-
-The token model only knows jav / ind / other, so token_langs and is_mixed are
-meaningful for Javanese-Indonesian text; for the other ten languages the local
-words still come out as "jav".
-"""
+"""Task 1 - Language Identification. Owner: Orang A (13523113)."""
 
 import json
 import os
@@ -52,7 +37,7 @@ def sentence_model():
 
 
 @lru_cache(maxsize=1)
-def token_model():
+def token_model():  # knows jav/ind/other only, so is_mixed is meaningful for jav-ind text
     d = _resolve("GADO_LID_TOKEN_DIR", TOKEN_MODELS_DIR, "lexicon-nusax+corpus")
     if not (d / "config.json").exists() and not (d / "lid_config.json").exists():
         raise FileNotFoundError(f"No LID token model in {d}; train it first: "

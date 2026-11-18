@@ -1,9 +1,4 @@
-"""Shared IndoBART tokenization and generation for train/evaluate/predict.
-
-The upstream tokenizer uses SentencePiece ids directly, unlike mBART's
-standard tokenizer. Do not replace it with AutoTokenizer or MBartTokenizer.
-Source: indobenchmark/indobenchmark-toolkit, src/indobenchmark/tokenization_indonlg.py.
-"""
+"""Shared IndoBART tokenization and generation for train/evaluate/predict."""
 
 import os
 import shutil
@@ -19,15 +14,9 @@ MODEL = "indobenchmark/indobart-v2"
 LANG_TOKENS = {"jav": "[javanese]", "sun": "[sundanese]", "min": "[minangkabau]"}
 
 
+# uses SentencePiece ids directly; do not swap in AutoTokenizer or MBartTokenizer
 class MTTokenizer(PreTrainedTokenizer):
-    """Modern HF adapter preserving IndoNLG's native SentencePiece ids.
-
-    Pretraining provides tags only for jav/sun/ind. Minang receives id 40004,
-    immediately after the original vocabulary; its embedding is initialized
-    when model.resize_token_embeddings() runs, and learned during fine-tuning.
-    The old toolkit depends on removed HF private APIs; this small adapter
-    uses public interfaces so Python 3.13/modern tokenizers wheels work.
-    """
+    """Modern HF adapter preserving IndoNLG's native SentencePiece ids."""
 
     vocab_files_names = {"vocab_file": "sentencepiece.bpe.model"}
     model_input_names = ["input_ids", "attention_mask"]
@@ -113,8 +102,7 @@ def configure_model(model, tokenizer, beam=5, max_length=128):
     start = tokenizer.indonesian_token_id
     model.config.decoder_start_token_id = start
     model.config.pad_token_id = tokenizer.pad_token_id
-    # Store decoding settings in GenerationConfig, not legacy architecture fields.
-    # This prevents HF from reconstructing old summarization constraints on reload.
+    # decoding settings go in GenerationConfig so HF does not restore the summarization defaults on reload
     model.config.forced_bos_token_id = None
     model.config.forced_eos_token_id = None
     model.config.num_beams = 1

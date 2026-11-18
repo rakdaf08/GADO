@@ -1,14 +1,4 @@
-"""Build the self-contained Kaggle notebook for NLLB zero-shot.
-
-Usage:
-    python -m src.task2_mt.make_kaggle_notebook
-    kaggle kernels push -p kaggle/nllb_zeroshot --accelerator NvidiaTeslaT4
-    kaggle kernels output rakadaffa/gado-nllb-zero-shot -p kaggle/nllb_zeroshot/output
-
-The GitHub repo is private, so instead of cloning it the notebook carries the
-modules it needs (embedded with %%writefile). Re-run this script after
-changing any of them.
-"""
+"""Build the self-contained Kaggle notebook for NLLB zero-shot."""
 
 import json
 from pathlib import Path

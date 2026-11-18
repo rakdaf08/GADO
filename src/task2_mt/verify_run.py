@@ -1,8 +1,4 @@
-"""Audit a downloaded NusaWrites MT run without rerunning GPU training or inference.
-
-Checks checkpoint selection, prediction/reference alignment, and recomputed
-test scores against the result log. Run after importing the Kaggle artifacts.
-"""
+"""Audit a downloaded NusaWrites MT run without rerunning GPU training or inference."""
 
 import argparse
 import json

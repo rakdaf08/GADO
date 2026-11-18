@@ -1,7 +1,4 @@
-"""Read and audit the shared MT splits. Never rebuild another member's splits.
-
-Run: python -m src.task2_mt.prepare_data --check-only
-"""
+"""Read and audit the shared MT splits. Never rebuild another member's splits."""
 
 import argparse
 import hashlib
@@ -30,11 +27,7 @@ def read_pairs(path: Path) -> pd.DataFrame:
 def load_splits(langs=CORE_LANGS, data_dir: Path = PROCESSED / "mt",
                 holdout_path: Path = PROCESSED / "holdout_ids.txt",
                 train_fraction: float = 1.0, seed: int = SEED):
-    """Return split frames with id/lang/source/target; audit BEFORE subsampling.
-
-    Fractions use a fixed shuffled order per language, so 25% is a subset of
-    50%. The entire validation and test sets are left unchanged.
-    """
+    """Return split frames with id/lang/source/target; audit BEFORE subsampling."""
     if not 0 < train_fraction <= 1:
         raise ValueError("train_fraction must be in (0, 1]")
     if not langs or len(set(langs)) != len(langs) or set(langs) - set(CORE_LANGS):

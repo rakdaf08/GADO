@@ -1,8 +1,4 @@
-"""Task 2 inference: translate(text, src_lang) -> translation/model.
-
-Set GADO_MT_MODEL_DIR to a trained .../best directory, or use the default
-models/task2/indobart-multi/best. Never silently return copy-input.
-"""
+"""Task 2 inference: translate(text, src_lang) -> translation/model."""
 
 import json
 import os

@@ -1,9 +1,4 @@
-"""Fine-tune IndoBART on the leak-free NusaWrites splits (B1/B2/B3).
-
-Audit/config only: python -m src.task2_mt.train --dry-run
-Full training:     python -m src.task2_mt.train --output-dir models/task2/indobart-multi
-No test-set scoring happens during model selection. Use evaluate afterwards.
-"""
+"""Fine-tune IndoBART on the leak-free NusaWrites splits (B1/B2/B3)."""
 
 import argparse
 import json

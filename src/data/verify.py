@@ -1,8 +1,4 @@
-"""Re-check every dataset number quoted in project-spec.md (section 2.2, 3 and Lampiran A).
-
-Usage: python -m src.data.verify
-Exits non-zero if any number does not match.
-"""
+"""Re-check every dataset number quoted in project-spec.md (section 2.2, 3 and Lampiran A)."""
 
 import collections
 

@@ -76,8 +76,7 @@ def load_language(lang):
     if detail.copy_prediction.tolist() != detail.tgt_text.map(lambda s: s.replace("\n", " ")).tolist():
         raise ValueError(f"Copy baseline order mismatch for {lang}")
     detail["copy_prediction"] = detail.tgt_text
-    # Positional NLLB predictions have no saved IDs: verify their corpus scores
-    # against the original B1 log and disclose this remaining provenance limit.
+    # NLLB predictions have no saved ids, so check their scores against the B1 log instead
     from src.task2_mt.evaluate import score
     log = pd.read_csv(RESULTS / "task2_results.csv")
     metrics, _ = score(detail.nllb_prediction.tolist(), detail.ind_text.tolist())

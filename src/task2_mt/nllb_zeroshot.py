@@ -1,11 +1,4 @@
-"""NLLB-200-distilled-600M zero-shot baseline (project-spec.md section 5.4, experiment B1).
-
-Usage (GPU, e.g. Kaggle):  python -m src.task2_mt.nllb_zeroshot
-Smoke test on CPU:         python -m src.task2_mt.nllb_zeroshot --limit 4 --langs jav
-
-NLLB has no Madurese or Toba Batak, so only jav, sun, min are translated.
-Scores go to results/task2_results.csv and outputs to results/task2_preds/.
-"""
+"""NLLB-200-distilled-600M zero-shot baseline (project-spec.md section 5.4, experiment B1)."""
 
 import argparse
 import time

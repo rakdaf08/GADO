@@ -1,18 +1,4 @@
-"""Fine-tune NusaBERT-base for 12-class sentence LID (project-spec.md section 4.4, A1).
-
-Usage:
-    python -m src.task1_lid.nusabert                 # full run, needs a GPU
-    python -m src.task1_lid.nusabert --smoke         # 30 rows per class, 1 epoch, CPU is fine
-
-Config from the spec: LazarusNLP/NusaBERT-base, lr 2e-5, batch 32, 4 epochs,
-max_len 128. The epoch with the best valid macro-F1 is kept, its softmax
-temperature is fitted on valid, then it is scored on test.
-
-Writes models/task1/sentence/nusabert-base/ (HF weights + lid_config.json +
-history.json) and {key}_probs.csv for every set in eval_sets.py, so A3, A5,
-A6, A8 and A9 can be computed later on a CPU without re-running the model.
-Smoke runs go to models/task1/sentence/_smoke/ and are not logged.
-"""
+"""Fine-tune NusaBERT-base for 12-class sentence LID (project-spec.md section 4.4, A1)."""
 
 import argparse
 import json

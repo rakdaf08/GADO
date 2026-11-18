@@ -1,16 +1,4 @@
-"""Sentence-level LID models behind one interface (project-spec.md section 4.4).
-
-Every model returns predict_proba(texts) -> (n, 12) array with columns in
-LABELS order, and saves to a directory holding the weights plus config.json.
-
-Backends:
-    sklearn    char TF-IDF + LinearSVC / Multinomial NB
-    fasttext   fastText supervised
-    nusabert   fine-tuned LazarusNLP/NusaBERT-base (GPU, see nusabert.py)
-
-Raw scores are turned into probabilities with a softmax over score / T, where
-T is fitted on the valid split (temperature scaling, experiment A8).
-"""
+"""Sentence-level LID models behind one interface (project-spec.md section 4.4)."""
 
 import json
 import os

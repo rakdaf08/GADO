@@ -1,15 +1,4 @@
-"""Text cleaning and cleaned copies of the non-NusaWrites datasets (project-spec.md section 3).
-
-Usage: python -m src.data.clean
-
-clean_text() has three levels so experiment A9 can compare them:
-    raw       untouched
-    encoding  fix mojibake, HTML entities, superscript reduplication, whitespace
-    full      encoding + drop URLs and emoji
-
-NusaWrites is not cleaned: its URLs and [USERNAME] placeholders appear on both
-sides of each parallel pair, so they are left as they are.
-"""
+"""Text cleaning and cleaned copies of the non-NusaWrites datasets (project-spec.md section 3)."""
 
 import html
 import re

@@ -1,25 +1,4 @@
-"""Token-level LID models, experiment A7 (project-spec.md sections 4.4 and 4.5).
-
-Usage:
-    python -m src.task1_lid.train_token --model lexicon
-    python -m src.task1_lid.train_token --model crf            # real, synthetic, both
-    python -m src.task1_lid.train_token --model nusabert       # needs a GPU
-    python -m src.task1_lid.train_token --model nusabert --smoke
-    python -m src.task1_lid.train_token --select
-
-Training regimes (A7): real = the 80 train sentences of
-data/processed/codemix_token_annotated.csv, synthetic = data/processed/lid_token/,
-both = the two together.
-
-Every model is scored on the synthetic valid/test splits and on the real
-annotated valid (20) and test (50) sentences: token accuracy, macro-F1 over
-jav/ind/other, and switch-point F1. Logged as exp A7 with config
-"<regime>|eval=<set>". Token predictions go to models/task1/token/<name>/preds-<set>.csv.
-
---select picks the lexicon or CRF model with the best switch-point F1 on the real
-valid split and writes models/task1/token/best.json for predict.py. NusaBERT is
-left out because predict.py runs on CPU.
-"""
+"""Token-level LID models, experiment A7 (project-spec.md sections 4.4 and 4.5)."""
 
 import argparse
 import json
@@ -251,7 +230,7 @@ def select() -> None:
             print(f"  {name:<32} real-valid switchF1 {s:.3f} macroF1 {m:.3f}")
         best = max(rows)[2]
     (TOKEN_MODELS_DIR / "best.json").write_text(json.dumps({"name": best}) + "\n", encoding="utf-8")
-    print(f"best.json -> {best}")
+    print(f"best model: {best}")
 
 
 def main() -> None:

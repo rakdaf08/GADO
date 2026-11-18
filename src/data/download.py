@@ -1,10 +1,4 @@
-"""Download every raw dataset into data/raw/ (project-spec.md section 2.3).
-
-Usage: python -m src.data.download [--force]
-
-Files are fetched straight from GitHub / Google Sheets; HuggingFace
-`load_dataset` is deliberately not used (the loaders need trust_remote_code).
-"""
+"""Download every raw dataset into data/raw/ (project-spec.md section 2.3)."""
 
 import argparse
 import urllib.request

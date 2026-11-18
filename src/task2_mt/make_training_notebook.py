@@ -1,7 +1,4 @@
-"""Build a self-contained local Kaggle notebook, without uploading/executing it.
-
-Regenerate after editing src/: python -m src.task2_mt.make_training_notebook
-"""
+"""Build a self-contained local Kaggle notebook, without uploading/executing it."""
 
 import argparse
 import json

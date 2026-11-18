@@ -1,13 +1,4 @@
-"""Evaluation sets shared by evaluate.py and nusabert.py.
-
-Each set is a DataFrame with id, text, label. Keys:
-    valid, test          data/processed/lid/
-    idb-{level}          identifikasi_bahasa, Jawa and Indo rows only (A5, A9)
-    codemix-{level}      code_mixed_jv_id, every row labelled jav (A6, A9)
-
-{level} is a clean_text level (raw / encoding / full). The row set is fixed
-across levels so A9 compares the same sentences.
-"""
+"""Evaluation sets shared by evaluate.py and nusabert.py."""
 
 import pandas as pd
 

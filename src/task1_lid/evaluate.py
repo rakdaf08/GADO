@@ -1,24 +1,4 @@
-"""Task 1 experiments A2-A6, A8, A9 and error analysis (project-spec.md 4.5, 4.6).
-
-Usage:
-    python -m src.task1_lid.evaluate a2        # char n-gram range, LinearSVC and NB
-    python -m src.task1_lid.evaluate a3        # accuracy by sentence length
-    python -m src.task1_lid.evaluate a4        # class imbalance: as-is / subsample / class weight
-    python -m src.task1_lid.evaluate a5        # out-of-domain identifikasi_bahasa (jav, ind)
-    python -m src.task1_lid.evaluate a5b       # same, after adding N tweets to training
-    python -m src.task1_lid.evaluate a6        # code_mixed_jv_id prediction distribution
-    python -m src.task1_lid.evaluate a8        # calibration, ECE, confidence and is_mixed thresholds
-    python -m src.task1_lid.evaluate a9        # raw vs encoding vs full cleaning
-    python -m src.task1_lid.evaluate errors    # confusion matrix, short sentences, ambiguity
-    python -m src.task1_lid.evaluate all
-
-A3, A5, A6, A8 and A9 run for every model under models/task1/sentence/
-(including nusabert-base). Probabilities
-are cached as {set}_probs.csv in each model folder, see eval_sets.py.
-
-Figures: results/task1_confusion_matrix.png, results/task1_calibration.png.
-A8 writes results/task1_thresholds.json, which predict.py reads for is_mixed.
-"""
+"""Task 1 experiments A2-A6, A8, A9 and error analysis (project-spec.md 4.5, 4.6)."""
 
 import argparse
 import json
@@ -197,8 +177,7 @@ def a5() -> None:
 
 
 def a5b() -> None:
-    """A5 follow-up: add N identifikasi_bahasa tweets to the LinearSVC training data.
-    The tweets come from a fixed pool of 5,000; the remaining tweets are the test set."""
+    """A5 follow-up: add N identifikasi_bahasa tweets to the LinearSVC training data."""
     idb = get_set("idb-full").sample(frac=1, random_state=SEED).reset_index(drop=True)
     pool, rest = idb.iloc[:5000], idb.iloc[5000:]
     data = load_splits()
@@ -243,7 +222,7 @@ def a5b() -> None:
     ax.legend(fontsize=8, frameon=False, loc="lower right", labelcolor=INK)
     fig.tight_layout()
     fig.savefig(RESULTS / "task1_adaptation.png", dpi=200, facecolor="white")
-    print("-> results/task1_adaptation.png")
+    print("saved results/task1_adaptation.png")
 
 
 def a6() -> None:
@@ -324,8 +303,7 @@ def _thresholds() -> dict:
 
 
 def confidence_threshold(p: np.ndarray, y: np.ndarray) -> tuple[float, pd.DataFrame]:
-    """Flag a prediction when confidence < t. Pick t that best separates wrong from right
-    predictions (F1 of 'flagged' vs 'wrong'), on valid."""
+    """Flag a prediction when confidence < t. Pick t that best separates wrong from right"""
     conf, wrong = p.max(1), p.argmax(1) != y
     rows = []
     for t in np.round(np.arange(0.3, 0.96, 0.05), 2):
@@ -342,8 +320,7 @@ def confidence_threshold(p: np.ndarray, y: np.ndarray) -> tuple[float, pd.DataFr
 
 
 def mix_threshold() -> tuple[float, pd.DataFrame, dict]:
-    """Pick the is_mixed cut-off on synthetic valid with the token model predict.py uses.
-    Gold 'mixed' = the sentence has both jav and ind gold tokens."""
+    """Pick the is_mixed cut-off on synthetic valid with the token model predict.py uses."""
     from src.task1_lid.predict import token_model
     from src.task1_lid.train_token import as_sents
     from src.task1_lid.build_token_dataset import ANNOTATED, SYN
@@ -427,7 +404,7 @@ def a8() -> None:
                  fontsize=10, color=INK, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(RESULTS / "task1_calibration.png", dpi=200, facecolor="white")
-    print("-> results/task1_calibration.png")
+    print("saved results/task1_calibration.png")
 
     best = best_model()
     conf_t, table = confidence_threshold(probs_for(best, "valid"), yv)
@@ -451,7 +428,7 @@ def a8() -> None:
            "is_mixed": mix_t, "is_mixed_token_model": _token_model_name(), "is_mixed_report": mreport}
     THRESHOLDS.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     log_results(TASK, "A8", best, "all", "thresholds", {"confidence_threshold": conf_t, "is_mixed_threshold": mix_t})
-    print(f"-> {THRESHOLDS.relative_to(RESULTS.parent)}")
+    print(f"saved {THRESHOLDS.relative_to(RESULTS.parent)}")
 
 
 def _token_model_name() -> str:
@@ -493,7 +470,7 @@ def errors() -> None:
                  "cell = count, shade = share of the true class", fontsize=9.5, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(RESULTS / "task1_confusion_matrix.png", dpi=200, facecolor="white")
-    print(f"-> results/task1_confusion_matrix.png ({model})")
+    print(f"saved results/task1_confusion_matrix.png ({model})")
 
     pairs = Counter(frozenset((a, b)) for a, b in zip(y, pred) if a != b)
     directed = Counter((a, b) for a, b in zip(y, pred) if a != b)
@@ -536,7 +513,7 @@ def errors() -> None:
         ex.append({"kind": "codemix predicted ind", "id": cmx.id.iloc[i], "text": cmx.text.iloc[i],
                    "label": "jav", "pred": "ind", "confidence": round(float(pc[i].max()), 3)})
     pd.DataFrame(ex).to_csv(RESULTS / "task1_error_examples.csv", index=False)
-    print("-> results/task1_error_examples.csv")
+    print("saved results/task1_error_examples.csv")
     _ambiguity()
 
 
@@ -576,7 +553,7 @@ def main() -> None:
     step = ap.parse_args().step
     # a8 first: a6 uses its confidence threshold
     for name in (["a8", "a2", "a3", "a4", "a5", "a5b", "a6", "a9", "errors"] if step == "all" else [step]):
-        print(f"\n===== {name} =====")
+        print(f"\n{name}")
         steps[name]()
 
 

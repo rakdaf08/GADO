@@ -1,13 +1,4 @@
-"""Task 2 CPU baselines (project-spec.md section 5.4, experiment B1).
-
-Usage: python -m src.task2_mt.baselines
-
-    copy-input   output the source sentence unchanged
-    lexicon      word-by-word with the NusaX lexicon, longest match first (up to 3 words)
-
-Both run on data/processed/mt/{lang}-test.csv for jav, sun, min, mad, btk.
-NLLB zero-shot needs a GPU: see src/task2_mt/nllb_zeroshot.py.
-"""
+"""Task 2 CPU baselines (project-spec.md section 5.4, experiment B1)."""
 
 import re
 

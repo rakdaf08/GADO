@@ -1,14 +1,4 @@
-"""Build the Task 3 datasets (project-spec.md section 6.3).
-
-Usage: python -m src.task3_sentiment.prepare_data
-
-Writes data/processed/sentiment/:
-    nusawrites-{lang}-{split}.csv  id, ind_text, tgt_text, label   (2 classes)
-    nusax-{lang}-{split}.csv       id, text, label                 (3 classes)
-
-The C-ind / C-local / C-mix variants are views of the NusaWrites triplets,
-picked by variant_frame(). Splits follow nusa_kalimat-senti, never the MT split.
-"""
+"""Build the Task 3 datasets (project-spec.md section 6.3)."""
 
 import pandas as pd
 

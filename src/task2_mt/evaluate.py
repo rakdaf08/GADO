@@ -1,9 +1,4 @@
-"""MT scoring shared by every Task 2 model (project-spec.md section 5.5).
-
-BLEU and chrF++ come from sacrebleu; the signatures are written to
-results/task2_sacrebleu_signature.txt because BLEU numbers are only
-comparable under the same signature.
-"""
+"""MT scoring shared by every Task 2 model (project-spec.md section 5.5)."""
 
 from pathlib import Path
 import re
@@ -35,8 +30,7 @@ def score(hyps: list[str], refs: list[str]) -> tuple[dict, dict]:
 def evaluate_and_log(exp_id: str, model: str, lang: str, config: str, hyps: list[str], refs: list[str], *, qualified_path: bool = False) -> dict:
     metrics, sigs = score(hyps, refs)
     log_results(TASK, exp_id, model, lang, config, metrics)
-    # Include experiment/config in new runs to keep B2/B3/B4 from overwriting B1.
-    # Existing baseline scripts retain their historical filenames.
+    # experiment/config in the file name keeps B2-B4 from overwriting B1
     out = PREDS / re.sub(r"[^A-Za-z0-9_.-]", "_", f"{exp_id}-{model}-{config}") if qualified_path else PREDS
     out.mkdir(parents=True, exist_ok=True)
     Path(out / f"{model}-{lang}.txt").write_text("\n".join(h.replace("\n", " ") for h in hyps) + "\n", encoding="utf-8")

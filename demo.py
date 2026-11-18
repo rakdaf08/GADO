@@ -1,12 +1,4 @@
-"""GADO command-line demo. Owner: Orang A (13523113).
-
-Modes (project-spec.md section 8):
-    python demo.py --text "tapi ujunge ngilang yo podo wae min"
-    python demo.py --file contoh.txt --out hasil.csv
-    python demo.py --text "..." --compare
-
-Without the MT weights only the LID result is shown (exit code 2).
-"""
+"""GADO command-line demo. Owner: Orang A (13523113)."""
 
 import argparse
 import csv
@@ -45,7 +37,7 @@ def print_result(r: dict) -> None:
     print(f"    Label    : {s['label']}   confidence {s['confidence']:.2f}")
     print(f"    Probs    : {_probs(s['probs'])}")
     for w in r["warnings"]:
-        print(f"\n[!] {w}")
+        print(f"\nPeringatan: {w}")
     print(f"\nRoute: {r['route']}   Total waktu: {r['elapsed_s']} detik")
 
 
@@ -67,11 +59,11 @@ def run_safe(text: str) -> tuple[dict | None, str | None]:
 
 
 def print_lid_only(text: str, err: str) -> None:
-    print(f"[!] {err}\n")
+    print(f"Peringatan: {err}\n")
     try:
         lid = lid_mod.predict(text)
     except FileNotFoundError as e:
-        print(f"[!] {e}")
+        print(f"Peringatan: {e}")
         return
     print("[1] Language Identification (MT dan sentimen dilewati)")
     print(f"    Detected : {LANG_NAMES.get(lid['lang'], lid['lang'])} ({lid['lang']})   confidence {lid['confidence']:.2f}")
@@ -100,7 +92,7 @@ def main() -> None:
         print_result(r)
         if args.compare:
             d = run_direct(args.text, r["lang"])
-            print("\n--- Compare ---")
+            print("\nPerbandingan")
             print(f"    Via terjemahan : {r['sentiment']['label']} ({r['sentiment']['confidence']:.2f})")
             print(f"    Langsung       : {d['label']} ({d['confidence']:.2f})")
         return
@@ -111,7 +103,7 @@ def main() -> None:
     for line in lines:
         r, err = run_safe(line)
         if err:
-            print(f"[!] {err}")
+            print(f"Peringatan: {err}")
             sys.exit(2)
         rows.append({"text": line, "lang": r["lang"],
                      "lid_confidence": r["lid"]["confidence"] if r["lid"] else "",
