@@ -4,7 +4,7 @@ Usage: python -m src.task1_lid.baselines
 
 Models: majority class, TF-IDF char_wb 2-5 + LinearSVC, TF-IDF char_wb 2-5 + Multinomial NB.
 Scores on data/processed/lid/test.csv are logged to results/task1_results.csv,
-overall and per class (F1). fastText and NusaBERT come in stage 3.
+overall and per class (F1). fastText is in train.py, NusaBERT in nusabert.py.
 """
 
 import time
@@ -23,8 +23,8 @@ from src.data.config import PROCESSED
 TASK = "task1"
 
 
-def char_tfidf() -> TfidfVectorizer:
-    return TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, lowercase=True, sublinear_tf=True)
+def char_tfidf(ngram: tuple = (2, 5)) -> TfidfVectorizer:
+    return TfidfVectorizer(analyzer="char_wb", ngram_range=tuple(ngram), min_df=2, lowercase=True, sublinear_tf=True)
 
 
 def models() -> dict:
