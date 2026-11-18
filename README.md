@@ -66,6 +66,22 @@ python -m src.common.results task3           # tabel hasil siap tempel ke slide
 
 Versi notebook dengan keluaran tersimpan: [00_data_exploration](notebooks/00_data_exploration.ipynb), [01_data_pipeline](notebooks/01_data_pipeline.ipynb), [02_baselines](notebooks/02_baselines.ipynb).
 
+## Task 1: LID
+
+```bash
+python -m src.task1_lid.train --model all --select             # A1: LinearSVC, NB, fastText
+python -m src.task1_lid.build_token_dataset synthetic
+python -m src.task1_lid.train_token --model all-cpu --select   # A7: kamus, CRF
+python -m src.task1_lid.evaluate all                           # A2-A9, error analysis
+python -m src.task1_lid.predict "tapi ujunge ngilang yo podo wae min"
+```
+
+`predict.py` butuh `models/task1/` (tidak di-commit), jadi jalankan dua perintah `train` dulu (sekitar 3 menit di CPU). Ambang `is_mixed` dan confidence ada di `results/task1_thresholds.json`.
+
+NusaBERT butuh GPU: `python -m src.task1_lid.nusabert` (kalimat) dan `python -m src.task1_lid.train_token --model nusabert` (token).
+
+Label token 150 kalimat ada di `data/processed/codemix_token_annotated.csv`, dibangun dari `data/annotation/` dengan `build_token_dataset compile`. Panduan anotasi: [docs/annotation_guideline.md](docs/annotation_guideline.md).
+
 ### Butuh GPU: NLLB-600M zero-shot di Kaggle
 
 Repo GitHub private, jadi notebook Kaggle membawa modul yang dibutuhkan di dalamnya (tidak `git clone`). Butuh Kaggle CLI yang sudah login.
