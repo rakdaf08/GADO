@@ -95,6 +95,33 @@ python -m src.common.results task2 --merge kaggle/nllb_zeroshot/output/kaggle_ou
 cp kaggle/nllb_zeroshot/output/kaggle_out/task2_preds/nllb-* results/task2_preds/
 ```
 
+### Task 3: IndoBERT / NusaBERT, eksperimen C1–C9 di Kaggle
+
+Satu notebook menjalankan 145 run: fase 1 berisi 37 model dengan data penuh, dan fase 2 berisi 108 run few-shot C9. Kalau ada 2 GPU T4, run dibagi ke keduanya. Waktunya sekitar 2 jam.
+
+```bash
+python -m src.task3_sentiment.experiments --list                         # daftar run
+python -m src.task3_sentiment.make_kaggle_notebook
+kaggle kernels push -p kaggle/sentiment --accelerator NvidiaTeslaT4
+kaggle kernels output rakadaffa/gado-sentiment -p kaggle/sentiment/output
+cp -r kaggle/sentiment/output/kaggle_out/{task3_runs,task3_preds} results/
+cp -r kaggle/sentiment/output/kaggle_out/models/task3 models/            # ~1,1 GB, bobot fp16
+python -m src.task3_sentiment.experiments --collect                      # task3_runs -> task3_results.csv
+python -m src.task3_sentiment.evaluate                                   # grafik dan tabel analisis
+```
+
+Uji sensitivitas C2 (fase 3) melatih ulang NusaX 3 kelas selama 20 epoch dengan lr 2e-5 dan 5e-5 untuk kedua encoder. Alasannya, 5 epoch belum cukup bagi NusaBERT untuk konvergen. Fase ini tidak bergantung pada fase 1–2:
+
+```bash
+python -m src.task3_sentiment.make_kaggle_notebook --phases 3
+kaggle kernels push -p kaggle/sentiment --accelerator NvidiaTeslaT4
+```
+
+`predict.classify()` memilih model dengan macro-F1 validasi tertinggi:
+- C-ind (`cind-*`): untuk teks Indonesia, termasuk keluaran MT.
+- C-local (`multi5-nusabert`): untuk teks jav/sun/min/mad/btk tanpa terjemahan.
+- 3 kelas (`nx-*-ind`): dipakai dengan `classes=3`.
+
 ## Kontrak modul
 
 Jangan ubah nama fungsi atau key keluaran tanpa sepakat bersama. `demo.py` dan `src/pipeline/` bergantung padanya.
