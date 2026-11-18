@@ -1,14 +1,4 @@
-"""Task 3 baselines: majority class and TF-IDF + Logistic Regression (spec 6.4).
-
-Usage: python -m src.task3_sentiment.baselines
-
-Experiments logged to results/task3_results.csv:
-    C1  2 classes, NusaWrites, per language, variant C-local (C-ind for lang=ind)
-    C2  3 classes, NusaX, per language
-    C3  C-ind vs C-local vs C-mix, per language (2 classes)
-
-All scores are on the test split; models are fit on train only.
-"""
+"""Task 3 baselines: majority class and TF-IDF + Logistic Regression (spec 6.4)."""
 
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -17,10 +7,12 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.pipeline import make_pipeline
 
 from src.common.results import SEED, log_results
-from src.data.config import CORE_LANGS
+from src.data.config import CORE_LANGS, EXTRA_LANGS
 from src.task3_sentiment.prepare_data import VARIANTS, load, variant_frame
+from src.task3_sentiment.train import oversample
 
 TASK = "task3"
+NW_LANGS = CORE_LANGS + EXTRA_LANGS
 
 
 def models() -> dict:
@@ -42,9 +34,7 @@ def score(model, train, test) -> dict:
 def main() -> None:
     lines = []
 
-    # C1 + C3: NusaWrites 2 classes. Test text follows the variant (C-mix is tested on local text,
-    # the input it would see without translation). ind_text is identical across languages, so
-    # C-ind is one experiment, logged once as lang=ind.
+    # ind_text is the same for every language, so C-ind runs once and is logged as lang=ind
     for lang in CORE_LANGS:
         tr, te = load(lang, "train"), load(lang, "test")
         for variant in VARIANTS:
@@ -66,6 +56,26 @@ def main() -> None:
             res = score(m, tr, te)
             log_results(TASK, "C2", name, lang, "3class-nusax", res)
             lines.append(("3class", "nusax", lang, name, res))
+
+    # C4: imbalance handling for TF-IDF on C-ind (the transformers are in experiments.py)
+    tr, te = variant_frame(load("jav", "train"), "C-ind"), variant_frame(load("jav", "test"), "C-ind")
+    for imb in ("none", "weight", "oversample"):
+        fit = oversample(tr, SEED) if imb == "oversample" else tr
+        m = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, lowercase=True),
+                          LogisticRegression(class_weight="balanced" if imb == "weight" else None,
+                                             max_iter=2000, random_state=SEED))
+        res = score(m, fit, te)
+        log_results(TASK, "C4", "tfidf-logreg", "ind", f"C-ind-{imb}", res)
+        lines.append(("2class", f"C4-{imb}", "ind", "tfidf-logreg", res))
+
+    # C7: C-local model of one language tested on every language
+    for src in NW_LANGS:
+        m = models()["tfidf-logreg"].fit(variant_frame(load(src, "train"), "C-local").text, load(src, "train").label)
+        for tgt in NW_LANGS:
+            test = variant_frame(load(tgt, "test"), "C-local")
+            pred = m.predict(test.text)
+            res = {"accuracy": accuracy_score(test.label, pred), "macro_f1": f1_score(test.label, pred, average="macro")}
+            log_results(TASK, "C7", "tfidf-logreg", tgt, f"src={src}", res)
 
     print(f"{'config':<8}{'variant':<9}{'lang':<6}{'model':<14}{'acc':>7}{'macroF1':>9}")
     for cfg, variant, lang, name, r in lines:
