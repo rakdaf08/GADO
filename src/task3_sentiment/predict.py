@@ -1,18 +1,84 @@
-"""Task 3 - Sentiment Analysis. Owner: Orang C (13523018).
+"""Task 3 - Sentiment Analysis. Owner: Orang C (13523018)."""
 
-Contract: project-spec.md section 6.2.
+import json
+import os
+from functools import lru_cache
+from pathlib import Path
 
-STUB: returns a fixed uninformative prediction. Replace the body of
-classify() once models/task3/ is trained; keep the signature and output
-keys unchanged. lang="ind" uses the C-ind model, any other lang uses C-local.
-"""
+from src.data.config import ROOT
 
-IS_STUB = True
-
+IS_STUB = False
 LABELS = ["negative", "positive"]
+CANDIDATES = {
+    "C-ind": ["cind-indobert", "cind-nusabert"],
+    "C-local": ["multi5-nusabert"],
+    "3class": ["nx-indobert-ind", "nx-nusabert-ind",  # spec budget, 5 epochs
+               *(f"nx-{m}-ind-ep20-lr{lr}" for m in ("indobert", "nusabert") for lr in ("2e-05", "5e-05"))],
+}
 
 
-def classify(text: str, lang: str = "ind") -> dict:
-    probs = {"negative": 0.5, "positive": 0.5}
+def model_dir() -> Path:
+    return Path(os.environ.get("GADO_SENTI_MODEL_DIR", ROOT / "models" / "task3"))
+
+
+def _valid_f1(path: Path) -> float:
+    hist = json.loads((path / "run_config.json").read_text(encoding="utf-8")).get("history", [])
+    return max((h.get("valid_macro_f1", -1) for h in hist), default=-1)
+
+
+def pick(role: str) -> Path:
+    found = [model_dir() / n for n in CANDIDATES[role] if (model_dir() / n / "run_config.json").is_file()]
+    if not found:
+        raise FileNotFoundError(f"No {role} sentiment model in {model_dir()} (expected one of {CANDIDATES[role]}). "
+                                "Download the Kaggle output or set GADO_SENTI_MODEL_DIR.")
+    return max(found, key=_valid_f1)
+
+
+@lru_cache(maxsize=3)
+def load(role: str):
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    path = pick(role)
+    tok = AutoTokenizer.from_pretrained(path)
+    model = AutoModelForSequenceClassification.from_pretrained(path).float().eval()
+    if torch.cuda.is_available():
+        model.to("cuda")
+    labels = [model.config.id2label[i] for i in range(model.config.num_labels)]
+    return model, tok, labels, path.name
+
+
+def classify(text: str, lang: str = "ind", classes: int = 2) -> dict:
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("text must be a nonempty string")
+    if classes == 3 and lang != "ind":
+        raise ValueError("the 3-class model only reads Indonesian; translate first")
+    role = "3class" if classes == 3 else ("C-ind" if lang == "ind" else "C-local")
+    model, tok, labels, name = load(role)
+    from src.task3_sentiment.train import predict_proba
+    p = predict_proba(model, tok, [text])[0]
+    probs = {l: round(float(v), 4) for l, v in zip(labels, p)}
     label = max(probs, key=probs.get)
-    return {"label": label, "confidence": probs[label], "probs": probs}
+    return {"label": label, "confidence": probs[label], "probs": probs, "model": name}
+
+
+def classify_batch(texts: list[str], lang: str = "ind", classes: int = 2) -> list[dict]:
+    """Same as classify() for many texts at once; used by the end-to-end evaluation."""
+    role = "3class" if classes == 3 else ("C-ind" if lang == "ind" else "C-local")
+    model, tok, labels, name = load(role)
+    from src.task3_sentiment.train import predict_proba
+    out = []
+    for p in predict_proba(model, tok, list(texts)):
+        probs = {l: round(float(v), 4) for l, v in zip(labels, p)}
+        label = max(probs, key=probs.get)
+        out.append({"label": label, "confidence": probs[label], "probs": probs, "model": name})
+    return out
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Classify sentiment with the trained Task 3 models")
+    ap.add_argument("--text", required=True)
+    ap.add_argument("--lang", default="ind")
+    ap.add_argument("--classes", type=int, choices=[2, 3], default=2)
+    a = ap.parse_args()
+    print(json.dumps(classify(a.text, a.lang, a.classes), ensure_ascii=False, indent=2))
