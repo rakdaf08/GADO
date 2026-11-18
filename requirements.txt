@@ -10,4 +10,5 @@ matplotlib
 seaborn
 openpyxl
 fasttext-wheel
+sklearn-crfsuite
 tqdm
