@@ -4,10 +4,13 @@ Modes (project-spec.md section 8):
     python demo.py --text "tapi ujunge ngilang yo podo wae min"
     python demo.py --file contoh.txt --out hasil.csv
     python demo.py --text "..." --compare
+
+Without the MT weights only the LID result is shown (exit code 2).
 """
 
 import argparse
 import csv
+import os
 import sys
 
 from src.pipeline.run_pipeline import run, run_direct
@@ -46,6 +49,36 @@ def print_result(r: dict) -> None:
     print(f"\nRoute: {r['route']}   Total waktu: {r['elapsed_s']} detik")
 
 
+def _missing(e: FileNotFoundError) -> str:
+    msg = str(e)
+    if "MT model" in msg:
+        where = os.environ.get("GADO_MT_MODEL_DIR", "models/task2/indobart-multi/best")
+        return (f"Bobot MT tidak ditemukan di {where}.\n"
+                "    Bobot tidak di-commit. Minta link bobotnya ke Timur, ekstrak, lalu set\n"
+                "    GADO_MT_MODEL_DIR=<folder .../best> sebelum menjalankan demo.")
+    return msg
+
+
+def run_safe(text: str) -> tuple[dict | None, str | None]:
+    try:
+        return run(text), None
+    except FileNotFoundError as e:
+        return None, _missing(e)
+
+
+def print_lid_only(text: str, err: str) -> None:
+    print(f"[!] {err}\n")
+    try:
+        lid = lid_mod.predict(text)
+    except FileNotFoundError as e:
+        print(f"[!] {e}")
+        return
+    print("[1] Language Identification (MT dan sentimen dilewati)")
+    print(f"    Detected : {LANG_NAMES.get(lid['lang'], lid['lang'])} ({lid['lang']})   confidence {lid['confidence']:.2f}")
+    print(f"    Top-3    : {' | '.join(f'{l} {p:.2f}' for l, p in lid['top3'])}")
+    print(f"    Mixed    : {lid['is_mixed']}   {lid['mix_ratio']}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="GADO: Guess, trAnslate, Detect Opinion")
     src = ap.add_mutually_exclusive_group(required=True)
@@ -60,7 +93,10 @@ def main() -> None:
         print(f"[stub] modul berikut masih stub: {', '.join(stubs)}\n")
 
     if args.text:
-        r = run(args.text)
+        r, err = run_safe(args.text)
+        if err:
+            print_lid_only(args.text, err)
+            sys.exit(2)
         print_result(r)
         if args.compare:
             d = run_direct(args.text, r["lang"])
@@ -73,7 +109,10 @@ def main() -> None:
         lines = [l.strip() for l in f if l.strip()]
     rows = []
     for line in lines:
-        r = run(line)
+        r, err = run_safe(line)
+        if err:
+            print(f"[!] {err}")
+            sys.exit(2)
         rows.append({"text": line, "lang": r["lang"],
                      "lid_confidence": r["lid"]["confidence"] if r["lid"] else "",
                      "translation": r["mt"]["translation"] if r["mt"] else "",
