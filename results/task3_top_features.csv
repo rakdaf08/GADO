@@ -1,0 +1,76 @@
+setting,class,rank,feature,weight
+2class-C-ind,negative,1,kurang,4.4205
+2class-C-ind,negative,2,tidak,3.5474
+2class-C-ind,negative,3,kotor,2.5251
+2class-C-ind,negative,4,kurang bersih,2.4291
+2class-C-ind,negative,5,bau,2.3979
+2class-C-ind,negative,6,gak,1.9758
+2class-C-ind,negative,7,kamar,1.8912
+2class-C-ind,negative,8,ga,1.5329
+2class-C-ind,negative,9,wifi,1.5043
+2class-C-ind,negative,10,air,1.4572
+2class-C-ind,negative,11,syahrini,1.4068
+2class-C-ind,negative,12,tidak ada,1.3941
+2class-C-ind,negative,13,rusak,1.3124
+2class-C-ind,negative,14,tdk,1.2996
+2class-C-ind,negative,15,lagi,1.2632
+2class-C-ind,positive,1,bersih,3.2597
+2class-C-ind,positive,2,baju,2.5713
+2class-C-ind,positive,3,raffiahmadlagi,2.4762
+2class-C-ind,positive,4,makan,2.4096
+2class-C-ind,positive,5,ac dingin,2.2278
+2class-C-ind,positive,6,kamar bersih,2.1608
+2class-C-ind,positive,7,afgan,2.1514
+2class-C-ind,positive,8,http,2.079
+2class-C-ind,positive,9,diskon,1.8603
+2class-C-ind,positive,10,sekolah,1.6669
+2class-C-ind,positive,11,dia,1.6058
+2class-C-ind,positive,12,overall,1.5287
+2class-C-ind,positive,13,oke,1.4793
+2class-C-ind,positive,14,buat,1.4304
+2class-C-ind,positive,15,lady6igi,1.3827
+3class-nusax-ind,negative,1,tidak,2.2279
+3class-nusax-ind,negative,2,saja,1.1462
+3class-nusax-ind,negative,3,sekarang,1.1393
+3class-nusax-ind,negative,4,sudah,1.1295
+3class-nusax-ind,negative,5,ini,0.9807
+3class-nusax-ind,negative,6,tidak enak,0.9029
+3class-nusax-ind,negative,7,sekali,0.8596
+3class-nusax-ind,negative,8,indosat,0.8195
+3class-nusax-ind,negative,9,mahal,0.8095
+3class-nusax-ind,negative,10,kurang,0.8078
+3class-nusax-ind,negative,11,mengecewakan,0.8034
+3class-nusax-ind,negative,12,orang,0.7447
+3class-nusax-ind,negative,13,tidak bisa,0.7359
+3class-nusax-ind,negative,14,biasa saja,0.6667
+3class-nusax-ind,negative,15,kotor,0.6655
+3class-nusax-ind,neutral,1,tolong,0.6938
+3class-nusax-ind,neutral,2,bali,0.6493
+3class-nusax-ind,neutral,3,rekening,0.6254
+3class-nusax-ind,neutral,4,kembali,0.623
+3class-nusax-ind,neutral,5,bni,0.6107
+3class-nusax-ind,neutral,6,dia,0.6053
+3class-nusax-ind,neutral,7,cara,0.5868
+3class-nusax-ind,neutral,8,bekerja,0.5823
+3class-nusax-ind,neutral,9,bulan,0.5671
+3class-nusax-ind,neutral,10,kemarin,0.5626
+3class-nusax-ind,neutral,11,membuka,0.5593
+3class-nusax-ind,neutral,12,djarum,0.5489
+3class-nusax-ind,neutral,13,gojek,0.5486
+3class-nusax-ind,neutral,14,pt,0.544
+3class-nusax-ind,neutral,15,mandiri,0.5147
+3class-nusax-ind,positive,1,enak,2.0694
+3class-nusax-ind,positive,2,dan,1.5254
+3class-nusax-ind,positive,3,sangat,1.1839
+3class-nusax-ind,positive,4,makan,1.1244
+3class-nusax-ind,positive,5,tempatnya,1.0303
+3class-nusax-ind,positive,6,tempat,1.0093
+3class-nusax-ind,positive,7,nyaman,0.9637
+3class-nusax-ind,positive,8,cocok,0.9487
+3class-nusax-ind,positive,9,yang,0.929
+3class-nusax-ind,positive,10,pas,0.8903
+3class-nusax-ind,positive,11,juga,0.8871
+3class-nusax-ind,positive,12,dengan,0.8278
+3class-nusax-ind,positive,13,banget,0.8014
+3class-nusax-ind,positive,14,makanan,0.7929
+3class-nusax-ind,positive,15,bagus,0.7706

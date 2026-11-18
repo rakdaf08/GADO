@@ -1,0 +1,31 @@
+id,label,pred,p_negative,p_positive,text,has_negation
+indolem-train-1591,negative,positive,0.2031,0.7969,"kamarnya bagus,  fasilitas juga sprti hotel,  saya ga nyangka sprti itu..  cuma waktu mau check in lama,  yg jaga ga tau kalau adayg pesan kamar,  harus telpon sana sini,  klo bs list tamu sudah ada di penjaga,  jd lgsung tau,  dan tdk lama,",True
+indolem-test-884,negative,positive,0.0545,0.9455,Punya pacar satu kantor itu enak tapi ada ngga nya juga hahah ga bisa selingkuh sama yg lainnya wkwkwk gabisa? ? https://path.com/p/oJQK5,True
+indolem-train-421,positive,negative,0.9254,0.0746,"Kalau pacar pergi ninggalin kita? Ya lepas aja, berarti dia bukan jodoh kita. Tapi, kalo sahabat? Rangkul & tetap pertahankan.",True
+indolem-train-870,positive,negative,0.9976,0.0024,"ruangnya terkesan sempit, airy hanya dapat kamar di lt 1, tidak ada jendela, tidak ada hot shower. ruko yg dijadikan hotel jadi agak boring aja dikamar terus tidak bs melihat situasi luar kamar. pelayanannya baik, wifi kencang, air mineral dr air galon (isi sendiri). hotelnya harusnya masuk ke eco bukan standard.",True
+indolem-train-65,positive,negative,0.9772,0.0228,Tidak ada pembatasan untuk kode pakaian yang tepat di kantor Google.,True
+indolem-train-3529,negative,positive,0.0012,0.9988,"Pelayanannya baik, kamar oke sesuai harga, hanya saja kamar mandinya butuh pengharum karna ada bau pesing. Selain itu channel TV banyak yang tidak bisa ditonton karna poor signal. Overall, hotel ini letaknya strategis cocok buat yang ada urusan di daerah kuningan. Sisi plus lainnya adalah  cari makanan di sekitar hotel sangat mudah.",True
+indolem-train-1592,negative,positive,0.0588,0.9412,"Masih kurang Resepsionis aja yg agak lama harus menunggu lama baru datang tidak stanby dibtempat , all best lah harga murah pasilitas oke ",True
+indolem-validation-291,negative,positive,0.009,0.991,Suatu saat aku benar-benar akan pergi. Kapanpun itu bisa saja terjadi. Jaga diri.. Jangan nakal.. Aku sayang kamu({})  ?,True
+indolem-train-1159,negative,positive,0.0046,0.9954,"@s3cretpers0n Alhamdulillah. Syukurlah, Uni. Jangan sampai hilang lagi HP nya :))",True
+indolem-train-1171,negative,positive,0.157,0.843,"jhon mkan siang yuk | gak ah | kenapa ? lo kan belom makan dari pagi | iya masih kenyang | mkan kenangan ya ? upps | fak -,,-",True
+indolem-train-3135,negative,positive,0.0098,0.9902,"Saya suka, nyaman dan tenang, hanya saja kamar mandi sedikit berbau tapi buat saya tidak masalah ttp puas",True
+indolem-test-929,negative,positive,0.0192,0.9808,Jangan terus tangisi dia yang telah pergi. Patah hati hanya cara Tuhan menyadarkanmu bahwa dia bukan orang yang tepat bagimu.,True
+indolem-train-528,positive,negative,0.9966,0.0034,"Wah, Berat Badan Afgan Turun 19 Kilogram: Beberapa bulan tidak bertemu Afgan Syahreza (25), kami pangling. Dia... http://tinyurl.com/kftjjgw ",True
+indolem-train-198,positive,negative,0.9997,0.0003,Golkar: Tak Ada Deal Politik dengan Partai Koalisi http://dlvr.it/8fmKYx,True
+indolem-train-399,positive,negative,0.9955,0.0045,"Tuh kan, dulu banyak yang pas kecil pernah punya baju parma. Entah dulu itu tren apa bukan gak ngerti :') hahahaha",True
+indolem-train-571,positive,negative,0.9983,0.0017,"nyaman, bersih, wangi tapi sayang fasilitas seperti remot tv dan saklar lampu kamarnya tidak bisa di gunakan , mohon bisa di perbaiki lagi yaa agar lebih memuaskan pelanggan good deh airyroom",True
+indolem-train-2509,negative,positive,0.1709,0.8291,Aku cuma minta satu sama kamu; Jangan pergi tanpa alasan disaat aku sedang sayang-sayangnya sama kamu.,True
+indolem-train-259,positive,negative,0.9997,0.0003,"Jadi kalau kata kawan kantor, saya anaknya tidak mudah terdistraksi. Jadi orang atau keadaan mau kayak gimana juga saya tetap bodoamatan.",True
+indolem-train-585,positive,negative,0.9997,0.0003,AC tidak dingin dan pintu kamar mandi bocor but overall nice esp.  makanannya. dekat dari tempat makan di luar hotel dan supermarket,True
+indolem-train-1668,negative,positive,0.0601,0.9399,"kamar terlalu luas, sayang cuma bisa untuk 2 orang jadi lebih keliatan mubazir. + kamar bersih, bed bersih, toilet bersih. fasilitas ok lah. harga murah banget, pake kupon diskon. - wifi ga bisa connect. sarapan kurang sesuai (sambel lontong terlalu pedas). keep goin' airy!",True
+indolem-test-58,positive,negative,0.7769,0.2231,"Tuhan, ketika engkau letakkan hatiku, Kumohon jangan letakkan pada hati yang salah. Aku lelah bersama mereka yg datang lalu pergi lagi",True
+indolem-validation-130,negative,positive,0.3145,0.6855,"semangat nak kurus tiba tiba makan tak ingat dunia. bersabarlah, kita hanya mampu merancang hm :')",True
+indolem-train-590,positive,negative,0.6703,0.3297,"Terimakasih kunjungannya pak ARB dan pengurus Golkar lainnya,  maaf rombongannya sampe ada yg nggak? http://instagram.com/p/zVAuLrKCQL/ ",True
+indolem-test-229,positive,negative,0.9959,0.0041,"Bukan berarti gak boleh sama sekali liat HP/email/sosmed pasangan. Kalau kamu minta izin dan dibolehkan, ya silakan..",True
+indolem-test-315,negative,positive,0.0201,0.9799,Nyaman pelayanan sigap berasa di rumah.. Hanya saja soal privasi kurang krn penjaga rumah nya sering masuk kamar tanpa diminta di saat tamu tidak ada.,True
+indolem-train-2830,negative,positive,0.0349,0.9651,Kadang mencoba ikhlas itu ga gampang. Apa lagi mencoba ikhlas mantan yang kita sayang pergi dan berbahagia sama cewe lain :'),True
+indolem-train-348,positive,negative,0.9942,0.0058,good.. ada snack di stiap kamar. cm syg pas dpt kamar 305 ac nya gak dingin sm sekali. selebihnya keren. langganan dsini.,True
+indolem-train-1615,negative,positive,0.0103,0.9897,"gak usah main tebak lagi,malesin ? Lagi serius liat afgan. Please ngerti ya:( http://ask.fm/a/bndm3a6d ",True
+indolem-train-751,positive,negative,0.9973,0.0027,Gantengnya jangan sadis sadis lah mas afgan ?? ? Sadis by Afgan ? https://path.com/p/4cck7R,True
+indolem-train-721,positive,negative,0.9988,0.0012,bantalnya enak.. kamarnya dingin.. keset ga ada lagi nha..,True
