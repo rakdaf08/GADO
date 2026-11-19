@@ -122,6 +122,28 @@ kaggle kernels push -p kaggle/sentiment --accelerator NvidiaTeslaT4
 - C-local (`multi5-nusabert`): untuk teks jav/sun/min/mad/btk tanpa terjemahan.
 - 3 kelas (`nx-*-ind`): dipakai dengan `classes=3`.
 
+## Evaluasi end-to-end E1–E4
+
+Butuh ketiga model (LID, MT, sentimen). Evaluasi berjalan di senti-test jav/sun/min/mad/btk (1.200 kalimat per bahasa).
+
+```bash
+python -m src.pipeline.evaluate_e2e --limit 40   # smoke test
+python -m src.pipeline.evaluate_e2e              # sekitar 1,5 jam di CPU saat pertama kali, karena menerjemahkan 3.600 kalimat
+```
+
+Terjemahan disimpan di `results/e2e_translations.csv`, jadi run berikutnya cukup beberapa menit. Kalau terputus, run berikutnya melanjutkan dari kalimat terakhir yang sudah diterjemahkan.
+
+| Keluaran | Isi |
+|---|---|
+| `results/e2e_results.csv` | akurasi dan macro-F1 E1–E4 per bahasa |
+| `results/e2e_summary.csv` | macro-F1 per bahasa, biaya MT (E1−E2), biaya LID (E2−E4), untung pipeline (E2−E3) |
+| `results/e2e_preds.csv` | prediksi per kalimat untuk keempat konfigurasi, beserta tebakan LID dan chrF++ |
+| `results/e2e_error_cases.csv` | kalimat yang benar di E1 tapi salah di E2. Kolom `hint` diisi otomatis, kolom `category` diisi manual |
+| `results/e2e_lid_errors.csv` | jumlah error E4 yang disebabkan LID salah tebak |
+| `results/e2e_chrf_vs_prob.png` | chrF++ terjemahan vs probabilitas label benar |
+
+mad dan btk tidak didukung MT. Karena itu E2 dan E4 untuk kedua bahasa ini memakai C-local, sesuai spec 7.3.
+
 ## Kontrak modul
 
 Jangan ubah nama fungsi atau key keluaran tanpa sepakat bersama. `demo.py` dan `src/pipeline/` bergantung padanya.
