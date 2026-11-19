@@ -149,11 +149,19 @@ def error_cases(df: pd.DataFrame) -> pd.DataFrame:
         copied.append(len(a & b) / max(len(b), 1))
     d["hint"] = np.select([neg_ref & ~neg_mt, ~neg_ref & neg_mt, np.array(copied) > 0.5],
                           ["negation lost", "negation added", "mostly untranslated"], "")
-    d["category"] = ""
+    path = RESULTS / "e2e_error_cases.csv"
+    d["category"], d["note"] = "", ""
+    if path.exists():
+        # keep manual labels from earlier runs
+        old = pd.read_csv(path, keep_default_na=False).reindex(columns=["id", "lang", "category", "note"], fill_value="")
+        old = old.set_index(["id", "lang"])
+        key = pd.MultiIndex.from_arrays([d.id, d.lang])
+        d["category"] = old.category.reindex(key).fillna("").values
+        d["note"] = old.note.reindex(key).fillna("").values
     cols = ["id", "lang", "label", "pred_E2", "p_true_E1", "p_true_E2", "chrf", "local", "ind", "text_E2", "hint",
-            "category"]
+            "category", "note"]
     out = d.sort_values("p_true_E2")[cols].rename(columns={"text_E2": "translation"})
-    out.to_csv(RESULTS / "e2e_error_cases.csv", index=False)
+    out.to_csv(path, index=False)
     return out
 
 

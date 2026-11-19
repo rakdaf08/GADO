@@ -138,7 +138,7 @@ Terjemahan disimpan di `results/e2e_translations.csv`, jadi run berikutnya cukup
 | `results/e2e_results.csv` | akurasi dan macro-F1 E1–E4 per bahasa |
 | `results/e2e_summary.csv` | macro-F1 per bahasa, biaya MT (E1−E2), biaya LID (E2−E4), untung pipeline (E2−E3) |
 | `results/e2e_preds.csv` | prediksi per kalimat untuk keempat konfigurasi, beserta tebakan LID dan chrF++ |
-| `results/e2e_error_cases.csv` | kalimat yang benar di E1 tapi salah di E2. Kolom `hint` diisi otomatis, kolom `category` diisi manual |
+| `results/e2e_error_cases.csv` | kalimat yang benar di E1 tapi salah di E2. Kolom `hint` diisi otomatis, kolom `category` dan `note` diisi manual dan tetap dipertahankan saat skrip dijalankan ulang |
 | `results/e2e_lid_errors.csv` | jumlah error E4 yang disebabkan LID salah tebak |
 | `results/e2e_chrf_vs_prob.png` | chrF++ terjemahan vs probabilitas label benar |
 
