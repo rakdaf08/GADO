@@ -1,4 +1,3 @@
-"""Guard against lost manual work and misleading lexical/metric treatment."""
 from pathlib import Path
 import tempfile
 import unittest

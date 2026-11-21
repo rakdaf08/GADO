@@ -1,5 +1,3 @@
-"""Task 1 - Language Identification. Owner: Orang A (13523113)."""
-
 import json
 import os
 from functools import lru_cache
@@ -13,7 +11,7 @@ IS_STUB = False
 
 LANGS = ["abs", "bew", "bhp", "btk", "jav", "mad", "mak", "min", "mui", "rej", "sun", "ind"]
 
-# is_mixed when the dominant language has less than this share of jav/ind tokens (A8)
+# Campuran jika proporsi bahasa dominan berada di bawah ambang ini.
 _THRESHOLDS = ROOT / "results" / "task1_thresholds.json"
 MIX_THRESHOLD = json.loads(_THRESHOLDS.read_text(encoding="utf-8"))["is_mixed"] if _THRESHOLDS.exists() else 0.8
 
@@ -37,7 +35,7 @@ def sentence_model():
 
 
 @lru_cache(maxsize=1)
-def token_model():  # knows jav/ind/other only, so is_mixed is meaningful for jav-ind text
+def token_model():  # Model token hanya mengenali jav, ind, dan other.
     d = _resolve("GADO_LID_TOKEN_DIR", TOKEN_MODELS_DIR, "lexicon-nusax+corpus")
     if not (d / "config.json").exists() and not (d / "lid_config.json").exists():
         raise FileNotFoundError(f"No LID token model in {d}; train it first: "

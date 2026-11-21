@@ -1,5 +1,3 @@
-"""Task 1 experiments A2-A6, A8, A9 and error analysis (project-spec.md 4.5, 4.6)."""
-
 import argparse
 import json
 from collections import Counter
@@ -16,7 +14,7 @@ from src.task1_lid.train import build, load_splits, scores
 
 TASK = "task1"
 THRESHOLDS = RESULTS / "task1_thresholds.json"
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]  # fixed categorical order
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
 INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e4e3dd"
 NICE = {"char-tfidf-linearsvc": "TF-IDF + LinearSVC", "char-tfidf-nb": "TF-IDF + NB",
         "fasttext": "fastText", "nusabert-base": "NusaBERT-base"}
@@ -42,12 +40,12 @@ def get_set(key: str) -> pd.DataFrame:
 
 
 def probs_for(model: str, key: str) -> np.ndarray:
-    """(n, 12) probabilities of `model` on eval set `key`, cached next to the model."""
+    """Probabilitas berukuran (n, 12), dicocokkan berdasarkan ID dan disimpan di folder model."""
     df = get_set(key)
     path = MODELS_DIR / model / f"{key}_probs.csv"
     if path.exists():
         cached = pd.read_csv(path)
-        # match on id: row order can differ between machines
+        # Cocokkan berdasarkan ID karena urutan baris bisa berbeda.
         if len(cached) == len(df) and cached["id"].is_unique and set(cached["id"]) == set(df["id"]):
             cached = cached.set_index("id").loc[df["id"]]
             assert (cached["label"].values == df["label"].values).all(), f"labels differ in {path}"
@@ -177,7 +175,6 @@ def a5() -> None:
 
 
 def a5b() -> None:
-    """A5 follow-up: add N identifikasi_bahasa tweets to the LinearSVC training data."""
     idb = get_set("idb-full").sample(frac=1, random_state=SEED).reset_index(drop=True)
     pool, rest = idb.iloc[:5000], idb.iloc[5000:]
     data = load_splits()
@@ -249,7 +246,6 @@ def a6() -> None:
 
 
 def _a6_mixed(df: pd.DataFrame) -> None:
-    """is_mixed and mix_ratio from predict.py on the same 977 sentences."""
     from src.task1_lid.predict import predict
     out = [predict(t) for t in df["text"] if str(t).strip()]
     mixed = np.mean([r["is_mixed"] for r in out])
@@ -294,7 +290,7 @@ def ece(p: np.ndarray, y: np.ndarray, bins: int = 15) -> tuple[float, list]:
 
 
 def uncalibrated(p: np.ndarray, t: float) -> np.ndarray:
-    """softmax(z) from softmax(z / T): z / T = log p + const."""
+    """Mengembalikan probabilitas sebelum kalibrasi: z / T = log p + konstanta."""
     return softmax(t * np.log(np.clip(p, 1e-6, 1)), 1.0)
 
 
@@ -303,7 +299,7 @@ def _thresholds() -> dict:
 
 
 def confidence_threshold(p: np.ndarray, y: np.ndarray) -> tuple[float, pd.DataFrame]:
-    """Flag a prediction when confidence < t. Pick t that best separates wrong from right"""
+    """Memilih ambang confidence yang paling baik menandai prediksi salah."""
     conf, wrong = p.max(1), p.argmax(1) != y
     rows = []
     for t in np.round(np.arange(0.3, 0.96, 0.05), 2):
@@ -320,7 +316,7 @@ def confidence_threshold(p: np.ndarray, y: np.ndarray) -> tuple[float, pd.DataFr
 
 
 def mix_threshold() -> tuple[float, pd.DataFrame, dict]:
-    """Pick the is_mixed cut-off on synthetic valid with the token model predict.py uses."""
+    """Memilih ambang campuran pada data validasi dengan model token yang dipakai saat prediksi."""
     from src.task1_lid.predict import token_model
     from src.task1_lid.train_token import as_sents
     from src.task1_lid.build_token_dataset import ANNOTATED, SYN
@@ -518,7 +514,6 @@ def errors() -> None:
 
 
 def _ambiguity() -> None:
-    """4.6 point 4: sentences identical across NusaWrites languages."""
     frames = []
     for lang in NUSAWRITES_LANGS:
         for s in ("train", "valid", "test"):
@@ -551,7 +546,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=list(steps) + ["all"])
     step = ap.parse_args().step
-    # a8 first: a6 uses its confidence threshold
+    # Jalankan kalibrasi lebih dulu karena evaluasi berikutnya memakai ambangnya.
     for name in (["a8", "a2", "a3", "a4", "a5", "a5b", "a6", "a9", "errors"] if step == "all" else [step]):
         print(f"\n{name}")
         steps[name]()

@@ -1,5 +1,3 @@
-"""Download every raw dataset into data/raw/ (project-spec.md section 2.3)."""
-
 import argparse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +11,6 @@ IDENTIFIKASI = "https://github.com/joanitolopo/identifikasi-bahasa/raw/main/Data
 
 
 def targets() -> list[tuple[str, str]]:
-    """(url, local filename) for every file the project needs."""
     out = []
     for task in ("mt", "senti"):
         for lang in NUSAWRITES_LANGS:

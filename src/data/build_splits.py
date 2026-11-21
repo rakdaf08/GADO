@@ -1,5 +1,3 @@
-"""Build the shared leak-free splits (project-spec.md section 3)."""
-
 import pandas as pd
 
 from src.data.config import CORE_LANGS, EXTRA_LANGS, NUSAWRITES_LANGS, PROCESSED, SPLITS, nusawrites_path

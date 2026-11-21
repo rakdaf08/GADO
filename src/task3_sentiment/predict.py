@@ -1,5 +1,3 @@
-"""Task 3 - Sentiment Analysis. Owner: Orang C (13523018)."""
-
 import json
 import os
 from functools import lru_cache
@@ -12,7 +10,7 @@ LABELS = ["negative", "positive"]
 CANDIDATES = {
     "C-ind": ["cind-indobert", "cind-nusabert"],
     "C-local": ["multi5-nusabert"],
-    "3class": ["nx-indobert-ind", "nx-nusabert-ind",  # spec budget, 5 epochs
+    "3class": ["nx-indobert-ind", "nx-nusabert-ind",
                *(f"nx-{m}-ind-ep20-lr{lr}" for m in ("indobert", "nusabert") for lr in ("2e-05", "5e-05"))],
 }
 
@@ -62,7 +60,6 @@ def classify(text: str, lang: str = "ind", classes: int = 2) -> dict:
 
 
 def classify_batch(texts: list[str], lang: str = "ind", classes: int = 2) -> list[dict]:
-    """Same as classify() for many texts at once; used by the end-to-end evaluation."""
     role = "3class" if classes == 3 else ("C-ind" if lang == "ind" else "C-local")
     model, tok, labels, name = load(role)
     from src.task3_sentiment.train import predict_proba

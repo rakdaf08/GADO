@@ -1,5 +1,3 @@
-"""Task 1 sentence-level LID baselines (project-spec.md section 4.4, experiment A1)."""
-
 import time
 
 import pandas as pd

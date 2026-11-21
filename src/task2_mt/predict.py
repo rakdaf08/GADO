@@ -1,5 +1,3 @@
-"""Task 2 inference: translate(text, src_lang) -> translation/model."""
-
 import json
 import os
 from functools import lru_cache

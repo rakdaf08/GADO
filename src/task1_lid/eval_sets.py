@@ -1,5 +1,3 @@
-"""Evaluation sets shared by evaluate.py and nusabert.py."""
-
 import pandas as pd
 
 from src.data.clean import LEVELS, clean_text

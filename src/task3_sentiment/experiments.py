@@ -1,5 +1,3 @@
-"""Run the Task 3 transformer grid C1-C9 (project-spec.md section 6.5)."""
-
 import argparse
 import json
 import re
@@ -17,7 +15,7 @@ from src.task3_sentiment.train import LABELS, Config, evaluate, fine_tune, save
 RUNS = RESULTS / "task3_runs"
 PREDS = RESULTS / "task3_preds"
 MODELS_OUT = ROOT / "models" / "task3"
-CKPT = MODELS_OUT / "_ckpt"  # intermediate checkpoints for C9, not for distribution
+CKPT = MODELS_OUT / "_ckpt"  # Checkpoint sementara untuk eksperimen few-shot.
 ENCODERS = ["indobert", "nusabert"]
 FEW_SHOT_N = [50, 100, 250, 500]
 FEW_SHOT_SEEDS = [42, 43, 44]
@@ -28,17 +26,17 @@ SENSITIVITY_LRS = [2e-5, 5e-5]
 @dataclass
 class Run:
     name: str
-    model: str                         # MODELS key, used as the `model` column
+    model: str
     classes: int
     train: list[str]
     valid: list[str] | None
-    evals: list[tuple[str, str, str]]  # (dataset, exp_id, config)
+    evals: list[tuple[str, str, str]]
     phase: int = 1
     cfg: Config = field(default_factory=Config)
-    init: str | None = None            # run name whose checkpoint starts training (C9)
-    few_shot: int | None = None        # sample this many rows from `train`, stratified
+    init: str | None = None            # Nama run yang checkpoint-nya menjadi titik awal training.
+    few_shot: int | None = None        # Jumlah sampel train dengan proporsi label tetap.
     keep_ckpt: bool = False
-    export: bool = False               # copy to models/task3/{name} for predict.py
+    export: bool = False               # Simpan bobot ke models/task3 agar bisa dipakai untuk prediksi.
     save_preds: bool = True
 
     def cost(self) -> int:
@@ -80,13 +78,13 @@ def plan() -> list[Run]:
                 evals += [("cm-mix", "C6", f"3class-nusax-{lang}"), ("cm-ind", "C6", f"3class-nusax-{lang}")]
             runs.append(Run(f"nx-{m}-{lang}", m, 3, [f"nx-{lang}-train"], [f"nx-{lang}-valid"], evals,
                             export=(lang == "ind")))
-    # C-local model used by the pipeline for every local language, including those MT does not support
+    # Model sentimen langsung untuk bahasa yang tidak diterjemahkan.
     runs.append(Run("multi5-nusabert", "nusabert", 2, [f"nw-{l}-train" for l in NW_LANGS],
                     [f"nw-{l}-valid" for l in NW_LANGS],
                     [(f"nw-{l}-test", "C8", "multi-5") for l in NW_LANGS]
                     + [("cm-mix", "C6", "2class-C-local-multi5-noneutral")], export=True))
 
-    # C9 starts from phase 1 checkpoints; no validation set, fixed 10 epochs
+    # Few-shot dimulai dari checkpoint fase pertama dan dilatih tetap 10 epoch.
     few = Config(epochs=10, batch_size=16)
     for tgt in CORE_LANGS:
         for src in [s for s in CORE_LANGS if s != tgt] + [None]:
@@ -99,7 +97,7 @@ def plan() -> list[Run]:
                                     init=f"clocal-nusabert-{src}" if src else None, few_shot=n,
                                     save_preds=False))
 
-    # C2 sensitivity: NusaBERT does not converge in 5 epochs on 500 rows, so both encoders get 20
+    # Bandingkan 20 epoch karena NusaBERT belum konvergen pada lima epoch.
     for m in ENCODERS:
         for lang in NX_LANGS:
             for lr in SENSITIVITY_LRS:
@@ -114,7 +112,7 @@ def plan() -> list[Run]:
 
 
 def shard(runs: list[Run], i: int, n: int) -> list[Run]:
-    """Longest-job-first assignment, so shards finish at about the same time."""
+    """Membagi run terberat lebih dulu agar beban tiap shard seimbang."""
     loads, owner = [0] * n, {}
     for r in sorted(runs, key=lambda r: (-r.cost(), r.name)):
         k = loads.index(min(loads))
@@ -156,7 +154,7 @@ def execute(run: Run, limit: int | None = None) -> None:
     info = {"run": {**asdict(run), "cfg": asdict(run.cfg)}, "train_rows": len(train),
             "lowercase": bool(getattr(tok, "do_lower_case", False)), "history": history, "results": rows,
             "seconds": time.perf_counter() - start}
-    if run.keep_ckpt:  # also in smoke mode, so a phase 2 smoke test has something to start from
+    if run.keep_ckpt:  # Simpan juga saat smoke test agar fase kedua punya checkpoint awal.
         save(model, tok, CKPT / run.name, info)
     if limit:
         print(f"   smoke ok in {info['seconds']:.0f}s (results not written)")
@@ -174,7 +172,6 @@ def execute(run: Run, limit: int | None = None) -> None:
 
 
 def collect() -> int:
-    """Log every finished run into results/task3_results.csv."""
     n = 0
     for f in sorted(RUNS.glob("*.json")):
         for r in json.loads(f.read_text(encoding="utf-8"))["results"]:
@@ -217,7 +214,7 @@ def main() -> None:
     for r in runs:
         try:
             execute(r, args.limit)
-        except Exception as e:  # keep going; the run stays undone and is retried next time
+        except Exception as e:  # Lanjutkan run lain; run yang gagal bisa diulang kemudian.
             print(f"{r.name} failed: {type(e).__name__}: {e}", flush=True)
             failed.append(r.name)
     print(f"done; {len(failed)} failed: {failed}")

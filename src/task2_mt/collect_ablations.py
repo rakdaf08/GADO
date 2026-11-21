@@ -1,4 +1,4 @@
-"""Verify and merge downloaded ablations, then build source-backed comparison tables."""
+"""Menggabungkan hasil eksperimen MT yang sudah diverifikasi."""
 import argparse
 import json
 from pathlib import Path

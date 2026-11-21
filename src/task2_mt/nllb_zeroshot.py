@@ -1,5 +1,3 @@
-"""NLLB-200-distilled-600M zero-shot baseline (project-spec.md section 5.4, experiment B1)."""
-
 import argparse
 import time
 
@@ -16,7 +14,7 @@ TGT = "ind_Latn"
 def translate(texts: list[str], lang: str, tok, model, device: str, beam: int, batch_size: int) -> list[str]:
     tok.src_lang = NLLB_CODES[lang]
     bos = tok.convert_tokens_to_ids(TGT)
-    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths per batch, less padding
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # Kelompokkan panjang yang mirip untuk mengurangi padding.
     out = [None] * len(texts)
     for start in range(0, len(order), batch_size):
         idx = order[start:start + batch_size]

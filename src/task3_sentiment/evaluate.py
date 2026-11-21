@@ -1,5 +1,3 @@
-"""Task 3 analysis artefacts (project-spec.md sections 6.6 and 6.8)."""
-
 import json
 import re
 
@@ -20,7 +18,6 @@ from src.task3_sentiment.datasets import NW_LANGS, get
 from src.task3_sentiment.experiments import PREDS, RUNS
 from src.task3_sentiment.predict import CANDIDATES
 
-# reference palette (dataviz skill): blue sequential ramp, categorical slots in fixed order
 RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 SEQ = LinearSegmentedColormap.from_list("seq_blue", RAMP)
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]
@@ -38,7 +35,7 @@ def results() -> pd.DataFrame:
 
 
 def best_run(names: list[str]) -> str:
-    """Name of the run with the highest validation macro-F1 (same rule as predict.pick)."""
+    """Memilih run berdasarkan macro-F1 validasi, sesuai pemilihan model saat prediksi."""
     def f1(n):
         hist = json.loads((RUNS / f"{n}.json").read_text(encoding="utf-8"))["history"]
         return max(h.get("valid_macro_f1", -1) for h in hist)
@@ -167,7 +164,7 @@ def fewshot_curve(res: pd.DataFrame) -> pd.DataFrame:
             ax.errorbar(g.n, g["mean"], yerr=g["std"].fillna(0), color=SERIES[k], marker=MARKERS[k], ms=6,
                         lw=2, capsize=3, label=label)
             ends.append([g["mean"].iloc[-1], label])
-        # direct labels at the line ends, pushed apart so converging lines stay readable
+        # Pisahkan label ujung garis yang berdekatan agar tetap terbaca.
         ends.sort()
         for i in range(1, len(ends)):
             ends[i][0] = max(ends[i][0], ends[i - 1][0] + 0.022)

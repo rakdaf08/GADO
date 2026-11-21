@@ -1,4 +1,4 @@
-"""Fine-tune IndoBART on the leak-free NusaWrites splits (B1/B2/B3)."""
+"""Melatih IndoBART dengan split NusaWrites yang bersih."""
 
 import argparse
 import json
@@ -49,7 +49,6 @@ def parse_args(argv=None):
 
 
 def check_output_directory(path: Path, resume: bool = False):
-    """A preceding smoke subfolder may coexist with the later production run."""
     if path.exists() and not resume:
         existing = [p for p in path.iterdir() if not (p.is_dir() and p.name in {"smoke", "tiny-smoke"})]
         if existing:
@@ -57,7 +56,7 @@ def check_output_directory(path: Path, resume: bool = False):
 
 
 def main(argv=None):
-    # Flush loss/config lines into Kaggle CLI logs instead of waiting for a full buffer.
+    # Tampilkan log langsung agar progres terbaca lewat Kaggle CLI.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     args = parse_args(argv)
@@ -109,7 +108,7 @@ def main(argv=None):
                               MBartForConditionalGeneration, Seq2SeqTrainer, Seq2SeqTrainingArguments)
 
     seed_everything(SEED)
-    # Tiny CPU tests should not spawn a thread per core on small matrix products.
+    # Batasi thread pada uji CPU kecil agar overhead tidak mendominasi.
     if args.tiny_model:
         torch.set_num_threads(2)
     precision = ("fp16" if torch.cuda.is_available() else "fp32") if args.precision == "auto" else args.precision
@@ -175,7 +174,7 @@ def main(argv=None):
                             data_collator=MTCollator(tokenizer), train_dataset=train_data, eval_dataset=valid_data,
                             compute_metrics=metrics, callbacks=[EarlyStoppingCallback(early_stopping_patience=args.patience)])
     trainer.train(resume_from_checkpoint=str(args.resume_from_checkpoint) if args.resume_from_checkpoint else None)
-    # Final directory is the validation-selected model; checkpoint-* also keep optimizer/RNG for resume.
+    # Folder best berisi model terpilih; checkpoint menyimpan optimizer dan RNG untuk resume.
     best = args.output_dir / "best"
     model.config.use_cache = True
     trainer.save_model(str(best))

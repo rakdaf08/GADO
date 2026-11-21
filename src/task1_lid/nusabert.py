@@ -1,5 +1,3 @@
-"""Fine-tune NusaBERT-base for 12-class sentence LID (project-spec.md section 4.4, A1)."""
-
 import argparse
 import json
 import time

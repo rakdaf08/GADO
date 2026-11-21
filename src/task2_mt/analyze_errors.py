@@ -1,5 +1,3 @@
-"""Offline B1 error analysis and human-review material; never assigns human scores."""
-
 from collections import Counter
 import hashlib
 import json
@@ -33,7 +31,7 @@ def sha256(path):
 
 
 def b1_log_digest(log=None):
-    # New B2/B3/B5 rows must not invalidate an analysis of unchanged B1 rows.
+    # Tambahan hasil eksperimen lain tidak mengubah populasi analisis B1.
     from src.common.results import KEY
     if log is None:
         log = pd.read_csv(RESULTS / "task2_results.csv")
@@ -43,7 +41,7 @@ def b1_log_digest(log=None):
 
 
 def editable_csv(frame, path, keys, editable):
-    """Preserve existing review work; refuse to silently change its population."""
+    """Mempertahankan anotasi yang ada dan menolak perubahan populasi penilaian."""
     if path.exists():
         old = read(path)
         if old.duplicated(keys).any() or set(map(tuple, old[keys].values)) != set(map(tuple, frame[keys].astype(str).values)):
@@ -51,7 +49,7 @@ def editable_csv(frame, path, keys, editable):
         for column in editable:
             if column not in old:
                 raise ValueError(f"Missing review field {column} in {path}")
-        # Join by identity rather than spreadsheet row order.
+        # Gabungkan berdasarkan ID, bukan urutan baris.
         saved = old[keys + editable]
         base = frame.drop(columns=editable).copy()
         for key in keys:
@@ -76,7 +74,7 @@ def load_language(lang):
     if detail.copy_prediction.tolist() != detail.tgt_text.map(lambda s: s.replace("\n", " ")).tolist():
         raise ValueError(f"Copy baseline order mismatch for {lang}")
     detail["copy_prediction"] = detail.tgt_text
-    # NLLB predictions have no saved ids, so check their scores against the B1 log instead
+    # Prediksi NLLB tidak menyimpan ID; cocokkan skornya dengan log B1.
     from src.task2_mt.evaluate import score
     log = pd.read_csv(RESULTS / "task2_results.csv")
     metrics, _ = score(detail.nllb_prediction.tolist(), detail.ind_text.tolist())
@@ -228,7 +226,7 @@ def main():
         ["lang", "copy_advantage_lowercase"], ascending=[True, False]).to_csv(
             RESULTS / "task2_copy_damage_candidates.csv", index=False)
 
-    # Paired sample: the same 50 content IDs across all three languages.
+    # Gunakan 50 ID yang sama untuk ketiga bahasa.
     pools = [set(detail.loc[detail.lang == lang, "id"]) for lang in CORE_LANGS]
     if not all(p == pools[0] for p in pools):
         raise ValueError("Paired human-evaluation sampling requires identical language ID pools")

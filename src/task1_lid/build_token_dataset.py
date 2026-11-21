@@ -1,5 +1,3 @@
-"""Token-level LID data (project-spec.md section 4.3b, experiment A7)."""
-
 import argparse
 import random
 import sys
@@ -57,7 +55,7 @@ def synthetic() -> None:
         rows = []
         for r in mt.itertuples():
             ind, jav = tokenize(r.ind_text), tokenize(r.tgt_text)
-            # capitalised on both sides of the pair: a name
+            # Huruf kapital di kedua versi kalimat menandakan nama diri.
             names = {t for t in set(ind) & set(jav) if t[:1].isupper()}
             toks, labs = _splice(ind, jav, rng)
             for k, (t, l) in enumerate(zip(toks, labs)):
@@ -85,7 +83,6 @@ def _sheet_problems(name: str, df: pd.DataFrame) -> list[str]:
 
 
 def _flags(pre: pd.DataFrame) -> np.ndarray:
-    """Tokens a reviewer should look at twice."""
     from src.task1_lid.tokens import TOKEN_MODELS_DIR, Lexicon
     lex = Lexicon.load(TOKEN_MODELS_DIR / "lexicon-nusax+corpus")
     guess = []
@@ -114,12 +111,11 @@ def review() -> None:
             print(f"skip {path.name}: already exists, delete it first to regenerate")
             continue
         d = sheet[sheet.sent_id.map(who) == a]
-        d.to_csv(path, index=False, encoding="utf-8-sig")  # utf-8-sig: Excel on Windows
+        d.to_csv(path, index=False, encoding="utf-8-sig")  # BOM agar teks terbaca dengan benar di Excel.
         print(f"{path.name}: {d.sent_id.nunique()} sentences, {len(d)} tokens, {(d.cek == '?').sum()} marked")
 
 
 def _reviewed(pre: pd.DataFrame) -> pd.DataFrame:
-    """Per token: final label and who checked it (`prelabel` while unchecked)."""
     out = pre[["sent_id", "tok_idx", "token", "label"]].assign(source="prelabel")
     key = ["sent_id", "tok_idx"]
     changed, todo = {}, 0

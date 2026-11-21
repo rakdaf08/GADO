@@ -1,4 +1,4 @@
-"""Run B2/B3/B5 jobs in fresh processes; preserve validation-selected artifacts."""
+"""Menjalankan eksperimen MT B2, B3, dan B5."""
 import argparse
 import hashlib
 import json
@@ -59,7 +59,7 @@ def verify_one(run_id, root=ROOT):
     counts = {split: frame.groupby('lang').size().to_dict() for split,frame in frames.items()}
     if settings['rows'] != counts:
         raise ValueError('Training population counts differ from verified data')
-    # File content hashes must match the actual data used for training.
+    # Hash harus sesuai dengan data yang benar-benar dipakai untuk training.
     if [x['text_sha256'] for x in report['files']] != [x['text_sha256'] for x in settings['data']['files']]:
         raise ValueError('Clean source data hashes differ')
     if report['holdout_text_sha256'] != settings['data']['holdout_text_sha256']:
@@ -113,7 +113,7 @@ def archive_group(group, destination):
         for parent in [ROOT/'results',ROOT/'logs']:
             for file in sorted(parent.rglob('*')):
                 if file.is_file(): archive.write(file,file.relative_to(ROOT))
-        # Small training metadata is in the results ZIP; weights are separate.
+        # Metadata masuk ZIP hasil; bobot disimpan terpisah.
         for run_id in GROUPS[group]:
             folder=ROOT/'models/task2'/run_id
             for name in ['run_config.json','training_history.json','selection.json']:

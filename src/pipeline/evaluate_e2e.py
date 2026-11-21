@@ -1,5 +1,3 @@
-"""End-to-end experiments E1-E4 and the joint analysis (project-spec.md section 7)."""
-
 import argparse
 import os
 import re
@@ -48,7 +46,7 @@ def identify(df: pd.DataFrame) -> None:
 
 
 def translations(pairs: pd.DataFrame) -> pd.DataFrame:
-    """Translate (src, local) pairs missing from the cache; the cache is appended chunk by chunk."""
+    """Menerjemahkan pasangan yang belum ada di cache dan menyimpan hasil per batch."""
     done = pd.read_csv(CACHE, keep_default_na=False) if CACHE.exists() else pd.DataFrame(columns=["src", "local", "translation"])
     todo = pairs.drop_duplicates().merge(done[["src", "local"]], how="left", indicator=True)
     todo = todo[todo._merge == "left_only"]
@@ -73,7 +71,6 @@ def translations(pairs: pd.DataFrame) -> pd.DataFrame:
 
 
 def route(df: pd.DataFrame, lang_col: str, mt: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    """Input text and sentiment model for each row, following run_pipeline.run()."""
     m = df[[lang_col, "local"]].rename(columns={lang_col: "src"}).merge(mt, how="left", on=["src", "local"])
     lang = df[lang_col].values
     text = np.where(np.isin(lang, list(SUPPORTED_LANGS)), m.translation.values, df.local.values)
@@ -139,7 +136,7 @@ def words(text: str) -> set[str]:
 
 
 def error_cases(df: pd.DataFrame) -> pd.DataFrame:
-    """Sentences right in E1 but wrong in E2 (MT languages only), most confident errors first."""
+    """Kasus benar pada acuan manusia tetapi salah setelah MT, diurutkan dari skor tertinggi."""
     d = df[df.lang.isin(SUPPORTED_LANGS) & (df.pred_E1 == df.label) & (df.pred_E2 != df.label)].copy()
     neg_ref = d.ind.str.contains(NEGATION)
     neg_mt = d.text_E2.str.contains(NEGATION)
@@ -152,7 +149,7 @@ def error_cases(df: pd.DataFrame) -> pd.DataFrame:
     path = RESULTS / "e2e_error_cases.csv"
     d["category"], d["note"] = "", ""
     if path.exists():
-        # keep manual labels from earlier runs
+        # Simpan anotasi manual dari evaluasi sebelumnya.
         old = pd.read_csv(path, keep_default_na=False).reindex(columns=["id", "lang", "category", "note"], fill_value="")
         old = old.set_index(["id", "lang"])
         key = pd.MultiIndex.from_arrays([d.id, d.lang])

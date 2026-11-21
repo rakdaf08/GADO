@@ -1,4 +1,3 @@
-"""Verify analysis populations, provenance, metric spot checks, and review state."""
 import json
 import math
 

@@ -1,5 +1,3 @@
-"""Recompute and summarize all B4/B6 scores from saved predictions."""
-
 import json
 import math
 from pathlib import Path

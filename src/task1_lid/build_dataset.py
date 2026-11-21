@@ -1,5 +1,3 @@
-"""Build the 12-class sentence-level LID dataset (project-spec.md section 4.3)."""
-
 import pandas as pd
 
 from src.data.config import NUSAWRITES_LANGS, PROCESSED, SPLITS

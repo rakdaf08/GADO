@@ -1,5 +1,3 @@
-"""Token-level LID models, experiment A7 (project-spec.md sections 4.4 and 4.5)."""
-
 import argparse
 import json
 import time
@@ -23,7 +21,7 @@ def as_sents(df: pd.DataFrame) -> tuple[list, list, list]:
 
 
 def load_data(smoke: bool = False) -> tuple[dict, dict]:
-    """(train sets by regime, eval sets by name); each value is (ids, tokens, labels)."""
+    """Dataset latih dan evaluasi berisi tuple (ids, tokens, labels)."""
     syn = {s: pd.read_csv(SYN / f"synthetic-{s}.csv", keep_default_na=False) for s in ("train", "valid", "test")}
     if smoke:
         syn = {s: d[d.sent_id.isin(d.sent_id.unique()[:60])] for s, d in syn.items()}
@@ -156,7 +154,7 @@ def run_nusabert(train, evals, smoke, epochs=10, lr=3e-5, batch_size=16, base="L
                       padding=True, return_tensors="pt")
             logits = model(**{k: v.to(device) for k, v in enc.items()}).logits.argmax(-1).cpu().numpy()
             for b, s in enumerate(chunk):
-                labs, seen = ["jav"] * len(s), set()  # words past max_length
+                labs, seen = ["jav"] * len(s), set()  # Token di luar batas panjang masukan.
                 for pos, w in enumerate(enc.word_ids(b)):
                     if w is not None and w not in seen:
                         seen.add(w)
@@ -197,7 +195,7 @@ def run_nusabert(train, evals, smoke, epochs=10, lr=3e-5, batch_size=16, base="L
             history.append({"epoch": epoch, f"{sel_key}_switch_f1": round(sc["switch_f1"], 4),
                             f"{sel_key}_macro_f1": round(sc["macro_f1"], 4)})
             print(f"{name} {history[-1]}", flush=True)
-            # macro-F1 only breaks ties
+            # Gunakan macro-F1 jika skor utama sama.
             score = sc["switch_f1"] + 1e-3 * sc["macro_f1"]
             if score > best:
                 best = score

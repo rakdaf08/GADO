@@ -1,5 +1,3 @@
-"""MT scoring shared by every Task 2 model (project-spec.md section 5.5)."""
-
 from pathlib import Path
 import re
 
@@ -30,7 +28,7 @@ def score(hyps: list[str], refs: list[str]) -> tuple[dict, dict]:
 def evaluate_and_log(exp_id: str, model: str, lang: str, config: str, hyps: list[str], refs: list[str], *, qualified_path: bool = False) -> dict:
     metrics, sigs = score(hyps, refs)
     log_results(TASK, exp_id, model, lang, config, metrics)
-    # experiment/config in the file name keeps B2-B4 from overwriting B1
+    # Nama eksperimen membedakan file agar hasil lama tidak tertimpa.
     out = PREDS / re.sub(r"[^A-Za-z0-9_.-]", "_", f"{exp_id}-{model}-{config}") if qualified_path else PREDS
     out.mkdir(parents=True, exist_ok=True)
     Path(out / f"{model}-{lang}.txt").write_text("\n".join(h.replace("\n", " ") for h in hyps) + "\n", encoding="utf-8")
@@ -40,7 +38,6 @@ def evaluate_and_log(exp_id: str, model: str, lang: str, config: str, hyps: list
 
 
 def main(argv=None):
-    """Score a locally saved model after training, with predictions per language."""
     import argparse
     import json
     import time

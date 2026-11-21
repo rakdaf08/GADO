@@ -1,5 +1,3 @@
-"""Token-level LID helpers (project-spec.md sections 4.3b and 4.4)."""
-
 import json
 import re
 import unicodedata
@@ -17,7 +15,7 @@ TOKEN_MODELS_DIR = ROOT / "models" / "task1" / "token"
 _TOKEN = re.compile(r"https?://\S+|www\.\S+|\[USERNAME\]|@\w+|#\w+|[:;=]['-]?[()DPpOo3/\\|\]\[]+|<3"
                     r"|\w+(?:[-'’]\w+)*|[^\w\s]")
 _RULE = re.compile(r"https?://\S+|www\.\S+|\[USERNAME\]|@\w+|#\w+|[:;=]['-]?[()DPpOo3/\\|\]\[]+|<3|\d[\d.,:/-]*")
-# applied to 3+ chars only: `kw`, `ak`, `ah` are usually words
+# Terapkan mulai tiga karakter agar kata pendek seperti kw dan ak tetap dikenali.
 _LAUGH = re.compile(r"^(wk|kw|ha|he|hi|xi|ah|ak)+[wkahi]*$", re.I)
 
 
@@ -31,14 +29,13 @@ def tokenize(text: str) -> list[str]:
 
 
 def rule_other(tok: str) -> bool:
-    """Numbers, URLs, mentions, hashtags, emoticons, emoji and laughter are never jav or ind."""
     if _RULE.fullmatch(tok) or (len(tok) >= 3 and _LAUGH.match(tok)):
         return True
     return all(not ch.isalnum() for ch in tok)
 
 
 def switch_points(labels: list[str]) -> list[bool]:
-    """True where a jav/ind token differs from the previous jav/ind token (other is skipped)."""
+    """Menandai perpindahan jav-ind sambil melewati token other."""
     out, prev = [], None
     for l in labels:
         if l == "other":
@@ -68,7 +65,7 @@ def _words(texts) -> Counter:
 
 
 class Lexicon:
-    """Dictionary lookup. A word found in only one list gets that language; a word in"""
+    """Lookup kamus; kata ambigu mengikuti bahasa dominan kalimat atau nilai default."""
 
     def __init__(self, jav: set, ind: set, default: str = "jav", name: str = "lexicon"):
         self.jav, self.ind, self.default, self.name = jav, ind, default, name

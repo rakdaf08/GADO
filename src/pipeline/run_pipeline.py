@@ -1,5 +1,3 @@
-"""GADO end-to-end pipeline: LID -> MT -> Sentiment. Owner: Orang C (13523018)."""
-
 import json
 import time
 
@@ -9,12 +7,14 @@ from src.task2_mt.predict import SUPPORTED_LANGS, translate
 from src.task3_sentiment.predict import classify
 
 _THRESHOLDS = ROOT / "results" / "task1_thresholds.json"
-# calibrated in experiment A8
+# Ambang confidence dari hasil kalibrasi.
 LID_CONF_THRESHOLD = json.loads(_THRESHOLDS.read_text(encoding="utf-8"))["confidence"] if _THRESHOLDS.exists() else 0.65
 
 
-def run(text: str, lang: str | None = None) -> dict:
-    """Run the full pipeline. Pass `lang` to skip LID (configuration E2)."""
+def run(text: str, lang: str | None = None, *, sentiment_classes: int = 2) -> dict:
+    """Sentimen tiga kelas memakai teks Indonesia atau hasil MT; bahasa lain memakai dua kelas."""
+    if sentiment_classes not in (2, 3):
+        raise ValueError("sentiment_classes must be 2 or 3")
     start = time.perf_counter()
     warnings = []
 
@@ -27,14 +27,17 @@ def run(text: str, lang: str | None = None) -> dict:
 
     mt = None
     if lang == "ind":
-        sent = classify(text, lang="ind")
+        sent = classify(text, lang="ind", classes=sentiment_classes)
         route = "ind -> sentiment"
     elif lang in SUPPORTED_LANGS:
         mt = translate(text, lang)
-        sent = classify(mt["translation"], lang="ind")
+        sent = classify(mt["translation"], lang="ind", classes=sentiment_classes)
         route = f"{lang} -> MT -> sentiment"
     else:
         warnings.append(f"'{lang}' not supported by MT, classifying local text directly (C-local)")
+        if sentiment_classes == 3:
+            warnings.append(f"Model sentimen langsung untuk bahasa '{lang}' hanya memiliki 2 kelas "
+                            "(negatif dan positif); netral belum tersedia.")
         sent = classify(text, lang=lang)
         route = f"{lang} -> sentiment (direct)"
 
@@ -51,5 +54,4 @@ def run(text: str, lang: str | None = None) -> dict:
 
 
 def run_direct(text: str, lang: str) -> dict:
-    """Classify local-language text without translation (configuration E3)."""
     return classify(text, lang=lang)

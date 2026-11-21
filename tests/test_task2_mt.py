@@ -1,5 +1,3 @@
-"""Leakage guards and offline train/inference compatibility checks."""
-
 import json
 import os
 from pathlib import Path

@@ -1,5 +1,3 @@
-"""Text cleaning and cleaned copies of the non-NusaWrites datasets (project-spec.md section 3)."""
-
 import html
 import re
 
@@ -9,7 +7,7 @@ from src.data.config import PROCESSED, RAW, SPLITS
 
 LEVELS = ("raw", "encoding", "full")
 
-# runs of characters that UTF-8 bytes turn into when decoded as cp1252/latin-1
+# Pola teks UTF-8 yang salah dibaca sebagai cp1252 atau latin-1.
 _MOJIBAKE_RUN = re.compile("[\u0080-ÿŒœŠšŸŽžƒ"
                            "ˆ˜–—‘-„†-•…‰"
                            "‹›€™]{2,}")
@@ -26,7 +24,7 @@ def _to_bytes(run: str) -> bytes:
         try:
             out += ch.encode("cp1252")
         except UnicodeEncodeError:
-            out.append(ord(ch))  # bytes cp1252 leaves undefined (0x81, 0x8d, ...) survive as U+0080-U+009F
+            out.append(ord(ch))  # Pertahankan byte yang tidak punya padanan di cp1252.
     return bytes(out)
 
 
@@ -40,7 +38,7 @@ def _fix_run(m: re.Match) -> str:
 
 def fix_encoding(text: str) -> str:
     text = _MOJIBAKE_RUN.sub(_fix_run, text)
-    # an unrecoverable character between letters was almost always an apostrophe (de'e, ning'e)
+    # Karakter rusak di tengah kata biasanya apostrof, misalnya de'e.
     text = re.sub(rf"(?<=\w){_REPLACEMENT}(?=\w)", "'", text)
     text = text.replace(_REPLACEMENT, " ")
     text = html.unescape(text).replace("­", "")
@@ -76,7 +74,7 @@ def _codemix(report: list) -> None:
 def _identifikasi(report: list) -> None:
     df = pd.read_excel(RAW / "identifikasi_bahasa.xlsx")
     n = len(df)
-    # Ambon is Ambonese Malay, the same language NusaWrites calls abs
+    # Ambon dipetakan ke kode abs milik NusaWrites.
     df["label"] = df["label"].map({"Jawa": "jav", "Indo": "ind", "Ambon": "abs"})
     df["text"] = df["cleanText"].map(clean_text)
     df = df[df["text"].fillna("").str.len() > 0]
@@ -92,7 +90,7 @@ def _nusax_mt(report: list) -> None:
     for s in SPLITS:
         df = pd.read_csv(RAW / f"nusax-mt-{s}.csv").drop(columns="Unnamed: 0")
         errors = int((df == "#ERROR!").sum().sum())
-        # mark, don't drop: the other 11 columns of the row are still valid
+        # Kosongkan sel yang rusak; kolom lain pada baris ini masih bisa dipakai.
         df = df.mask(df == "#ERROR!")
         df.insert(0, "id", range(len(df)))
         df.to_csv(PROCESSED / f"nusax-mt-{s}.csv", index=False)

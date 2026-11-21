@@ -1,4 +1,4 @@
-"""Audit a downloaded NusaWrites MT run without rerunning GPU training or inference."""
+"""Memeriksa bobot, prediksi, dan skor hasil training MT."""
 
 import argparse
 import json

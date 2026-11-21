@@ -1,4 +1,4 @@
-"""Read and audit the shared MT splits. Never rebuild another member's splits."""
+"""Memeriksa split MT dan memuat pasangan sumber-target."""
 
 import argparse
 import hashlib
@@ -27,7 +27,7 @@ def read_pairs(path: Path) -> pd.DataFrame:
 def load_splits(langs=CORE_LANGS, data_dir: Path = PROCESSED / "mt",
                 holdout_path: Path = PROCESSED / "holdout_ids.txt",
                 train_fraction: float = 1.0, seed: int = SEED):
-    """Return split frames with id/lang/source/target; audit BEFORE subsampling."""
+    """Memeriksa seluruh split sebelum sampling; sampel kecil menjadi subset sampel besar."""
     if not 0 < train_fraction <= 1:
         raise ValueError("train_fraction must be in (0, 1]")
     if not langs or len(set(langs)) != len(langs) or set(langs) - set(CORE_LANGS):
@@ -55,7 +55,7 @@ def load_splits(langs=CORE_LANGS, data_dir: Path = PROCESSED / "mt",
                                     "rows_available": original_count, "rows_used": len(df),
                                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                                     "text_sha256": hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()})
-    # Check full files as well: a sampled-out contaminated row must still fail.
+    # Periksa seluruh data sebelum sampling agar kebocoran tetap terdeteksi.
     ids = {s: set().union(*(set(read_pairs(data_dir / f"{l}-{s}.csv").id) for l in langs)) for s in SPLITS}
     for a, b in (("train", "valid"), ("train", "test"), ("valid", "test")):
         if ids[a] & ids[b]:

@@ -1,4 +1,4 @@
-# Install on top of the platform's PyTorch build (keep Kaggle's CUDA torch).
+# Gunakan PyTorch CUDA bawaan Kaggle.
 torch>=2.6
 pandas>=2.0
 numpy>=1.24,<3

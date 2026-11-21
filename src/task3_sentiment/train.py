@@ -1,4 +1,4 @@
-"""Fine-tune an encoder for sentiment classification (project-spec.md section 6.4)."""
+"""Melatih model klasifikasi sentimen."""
 
 import json
 import math
@@ -25,7 +25,7 @@ class Config:
     max_len: int = 128
     warmup: float = 0.1
     weight_decay: float = 0.01
-    imbalance: str = "none"  # none | weight | oversample
+    imbalance: str = "none"
     seed: int = 42
     extra: dict = field(default_factory=dict)
 
@@ -36,7 +36,6 @@ def metrics(y_true, y_pred, labels) -> dict:
 
 
 def oversample(df: pd.DataFrame, seed: int) -> pd.DataFrame:
-    """Resample every class up to the size of the largest one."""
     top = df.label.value_counts().max()
     parts = [g.sample(top, replace=len(g) < top, random_state=seed) for _, g in df.groupby("label")]
     return pd.concat(parts).sample(frac=1, random_state=seed).reset_index(drop=True)
@@ -58,7 +57,7 @@ def load(name_or_path: str, labels: list[str]):
 
 
 def predict_proba(model, tok, texts: list[str], max_len: int = 128, batch_size: int = 64) -> np.ndarray:
-    """Class probabilities; batches are length-sorted for speed, output keeps input order."""
+    """Batch diurutkan menurut panjang teks; probabilitas dikembalikan sesuai urutan masukan."""
     import torch
     device = next(model.parameters()).device
     order = np.argsort([len(t) for t in texts])
@@ -76,7 +75,7 @@ def predict_proba(model, tok, texts: list[str], max_len: int = 128, batch_size: 
 
 
 def evaluate(model, tok, df: pd.DataFrame, labels: list[str], max_len: int = 128) -> tuple[dict, pd.DataFrame]:
-    """Score a frame with id/text/label. Rows whose label the model cannot output are dropped."""
+    """Evaluasi hanya pada baris dengan label yang didukung model."""
     df = df[df.label.isin(labels)].reset_index(drop=True)
     probs = predict_proba(model, tok, df.text.tolist(), max_len)
     pred = [labels[i] for i in probs.argmax(1)]
@@ -85,7 +84,7 @@ def evaluate(model, tok, df: pd.DataFrame, labels: list[str], max_len: int = 128
 
 
 def fine_tune(init: str, labels: list[str], train: pd.DataFrame, valid: pd.DataFrame | None, cfg: Config):
-    """Return (model, tokenizer, history). `init` is a MODELS key or a checkpoint directory."""
+    """Mengembalikan (model, tokenizer, history); init berupa nama model atau folder checkpoint."""
     import torch
     from transformers import get_linear_schedule_with_warmup
 
@@ -151,7 +150,6 @@ def fine_tune(init: str, labels: list[str], train: pd.DataFrame, valid: pd.DataF
 
 
 def save(model, tok, out: Path, info: dict, half: bool = False) -> None:
-    """Write weights, tokenizer and run_config.json. half=True stores fp16 to halve the download."""
     out.mkdir(parents=True, exist_ok=True)
     (model.half() if half else model).save_pretrained(out)
     model.float()

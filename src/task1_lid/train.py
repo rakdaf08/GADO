@@ -1,5 +1,3 @@
-"""Train the sentence-level LID models (project-spec.md section 4.4, experiment A1)."""
-
 import argparse
 import json
 import time
@@ -18,8 +16,8 @@ from src.task1_lid.sentence import LABELS, MODELS_DIR, FastTextLID, SklearnLID
 
 TASK = "task1"
 FASTTEXT = {"dim": 100, "epoch": 25, "wordNgrams": 2, "minn": 2, "maxn": 5, "lr": 0.5,
-            "bucket": 200_000,  # default 2M gives an 800 MB model.bin
-            "thread": 8, "seed": SEED}  # 1 thread: valid macro-F1 0.870, 8 threads: ~0.95 (+-0.005)
+            "bucket": 200_000,  # Ukuran bucket bawaan menghasilkan model sekitar 800 MB.
+            "thread": 8, "seed": SEED}  # Pada eksperimen ini, delapan thread memberi F1 validasi lebih tinggi daripada satu thread.
 MODEL_NAMES = {"svm": "char-tfidf-linearsvc", "nb": "char-tfidf-nb", "fasttext": "fasttext"}
 
 

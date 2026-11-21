@@ -1,5 +1,3 @@
-"""Build the Task 3 datasets (project-spec.md section 6.3)."""
-
 import pandas as pd
 
 from src.data.config import CORE_LANGS, EXTRA_LANGS, NUSAX_NAMES, PROCESSED, RAW, SPLITS, nusawrites_path
@@ -14,7 +12,6 @@ def load(lang: str, split: str, dataset: str = "nusawrites") -> pd.DataFrame:
 
 
 def variant_frame(df: pd.DataFrame, variant: str) -> pd.DataFrame:
-    """Return id, text, label for one training variant of a triplet frame."""
     ind = df[["id", "ind_text", "label"]].rename(columns={"ind_text": "text"})
     loc = df[["id", "tgt_text", "label"]].rename(columns={"tgt_text": "text"})
     if variant == "C-ind":

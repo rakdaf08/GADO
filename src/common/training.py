@@ -1,5 +1,3 @@
-"""Small reusable training helpers; no dependency on a particular NLP task."""
-
 import importlib.metadata
 import json
 import random

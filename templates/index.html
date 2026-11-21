@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#216342">
+  <title>GADO — Bahasa dan sentimen</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f7f5; --paper: #fff; --ink: #20352c; --green: #216342; --muted: #65736b; --line: #dce4de; --soft: #edf4ef; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.6; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; }
+    button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #75a68a; outline-offset: 4px; }
+    .shell { max-width: 1160px; margin: auto; padding: 0 44px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .brand { color: var(--green); font-family: Georgia, "Times New Roman", serif; font-weight: bold; font-size: 32px; letter-spacing: -1.6px; line-height: 1; }
+    .brand-note { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .identity { display: flex; align-items: center; }
+    .intro { padding: 38px 0 28px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.18; font-weight: normal; letter-spacing: -1.2px; margin: 0; }
+    .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; padding-bottom: 36px; }
+    .input-panel, .result-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+    .input-panel { padding: 26px; }
+    .field-title, h2 { display: block; font-size: 17px; font-weight: 600; margin: 0; }
+    .field-hint { color: var(--muted); font-size: 13px; margin: 3px 0 18px; }
+    textarea { display: block; width: 100%; min-height: 202px; max-height: 480px; resize: vertical; border: 1px solid #c4d2c8; border-radius: 8px; padding: 16px; background: #fcfdfc; color: var(--ink); font-size: 17px; line-height: 1.7; }
+    textarea::placeholder { color: #79867e; }
+    textarea:disabled { opacity: .75; }
+    .input-meta { display: flex; justify-content: space-between; gap: 10px; margin: 9px 0 22px; font-size: 12px; color: var(--muted); }
+    .examples-label { margin: 0 0 9px; color: var(--muted); font-size: 13px; }
+    .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .example { color: var(--green); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 6px 12px; font-size: 13px; }
+    .example:hover:not(:disabled) { background: var(--soft); border-color: #93b19e; }
+    .submit { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 12px 18px; min-height: 48px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: white; font-weight: 600; }
+    .submit:hover:not(:disabled) { background: #194e34; }
+    .submit:disabled { opacity: .75; }
+    .spinner { width: 16px; height: 16px; border: 2px solid #ffffff60; border-top-color: white; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .result-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 22px 26px 18px; border-bottom: 1px solid var(--line); }
+    .result-status { color: var(--muted); font-size: 12px; text-align: right; }
+    .steps { padding: 0 26px; }
+    .step { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 21px 0; }
+    .step + .step { border-top: 1px solid var(--line); }
+    .step-number { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--green); font-size: 12px; font-weight: 600; }
+    h3 { font-size: 13px; color: var(--muted); font-weight: 500; margin: 1px 0 7px; }
+    .value { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .placeholder { font-size: 15px; color: var(--muted); font-weight: 400; }
+    .translation { font-size: 17px; font-weight: 400; line-height: 1.65; }
+    .detail { margin: 7px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .sentiment { color: var(--green); }
+    .sentiment[data-label="negative"] { color: #913f36; }
+    .sentiment[data-label="neutral"] { color: var(--ink); }
+    .result-footer { margin: 0; padding: 13px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .notice { border: 1px solid #d5c39d; background: #fbf7ed; border-radius: 8px; padding: 14px 16px; margin-top: 16px; color: #66501f; font-size: 13px; overflow-wrap: anywhere; }
+    .notice p { margin: 0; }
+    .notice p + p { margin-top: 8px; }
+    .error { background: #fff5f3; border-color: #e0bab4; color: #873c33; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .shell { padding: 0 20px; }
+      header { padding: 22px 0; }
+      .brand-note { display: none; }
+      .intro { padding: 30px 0 24px; }
+      .workspace { grid-template-columns: 1fr; gap: 22px; }
+      .input-panel { padding: 20px; }
+      .steps { padding: 0 20px; }
+      .result-top { padding: 20px; }
+      .result-footer { padding: 13px 20px; }
+      textarea { min-height: 170px; }
+      footer { flex-direction: column; gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="identity"><span class="brand">GADO</span><span class="brand-note">Bahasa daerah &amp; teks campuran</span></div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Analisis bahasa dan sentimen</h1>
+      </section>
+      <div class="workspace">
+        <div>
+          <form class="input-panel" id="analyze-form">
+            <label for="text" class="field-title">Teks masukan</label>
+            <p class="field-hint" id="input-hint">Terjemahan tersedia untuk bahasa Jawa, Sunda, dan Minangkabau.</p>
+            <textarea id="text" name="text" required maxlength="{{ max_length }}" aria-describedby="input-hint input-limit" placeholder="Contoh: Aku seneng banget karo asil iki."></textarea>
+            <div class="input-meta"><span id="input-limit">Maks. 2.000 karakter</span><span id="char-count">0 karakter</span></div>
+            <p class="examples-label">Contoh kalimat</p>
+            <div class="examples">
+              <button type="button" class="example" data-text="Saya senang sekali dengan hasilnya.">Indonesia</button>
+              <button type="button" class="example" data-text="Aku seneng banget karo asil iki.">Jawa</button>
+              <button type="button" class="example" data-text="Abdi resep pisan kana hasilna.">Sunda</button>
+            </div>
+            <button class="submit" type="submit" id="submit"><span class="spinner" id="spinner" hidden aria-hidden="true"></span><span id="submit-label">Proses teks</span></button>
+            <div class="notice error" id="error" role="alert" hidden></div>
+          </form>
+        </div>
+        <section aria-labelledby="result-title" aria-busy="false" id="results">
+          <div class="result-panel">
+            <div class="result-top"><h2 id="result-title">Hasil analisis</h2><span class="result-status" id="result-status" role="status">Menunggu kalimat</span></div>
+            <div class="steps">
+              <div class="step">
+                <span class="step-number" aria-hidden="true">1</span>
+                <div><h3>Bahasa</h3><p class="value placeholder" id="language">—</p><p class="detail" id="language-detail" hidden></p><p class="detail" id="top-languages" hidden></p><p class="detail" id="mixed" hidden></p></div>
+              </div>
+              <div class="step">
+                <span class="step-number" aria-hidden="true">2</span>
+                <div><h3>Terjemahan ke Indonesia</h3><p class="value placeholder" id="translation">—</p><p class="detail" id="translation-detail" hidden></p></div>
+              </div>
+              <div class="step">
+                <span class="step-number" aria-hidden="true">3</span>
+                <div><h3 id="sentiment-title">Sentimen</h3><p class="value placeholder" id="sentiment">—</p><p class="detail" id="sentiment-detail" hidden></p></div>
+              </div>
+            </div>
+            <p class="result-footer" id="result-footer" hidden></p>
+          </div>
+          <div class="notice" id="warnings" hidden></div>
+        </section>
+      </div>
+    </main>
+    <footer><span>GADO · Guess language, translate, detect opinion</span><span>Kelompok 10 · IF5153 Advanced NLP</span></footer>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const names = {ind: 'Indonesia', jav: 'Jawa', sun: 'Sunda', min: 'Minangkabau', mad: 'Madura', btk: 'Batak', bew: 'Betawi', mak: 'Makassar', abs: 'Ambon', bhp: 'Bima', mui: 'Musi', rej: 'Rejang'};
+    const labels = {positive: 'Positif', negative: 'Negatif', neutral: 'Netral'};
+    const examples = document.querySelectorAll('.example');
+    const percent = (value) => new Intl.NumberFormat('id-ID', {style: 'percent', maximumFractionDigits: 1}).format(value);
+    const languageName = (code) => names[code] || code;
+
+    function setDetail(id, text) {
+      $(id).textContent = text;
+      $(id).hidden = !text;
+    }
+
+    function resetResults() {
+      for (const id of ['language', 'translation', 'sentiment']) {
+        $(id).textContent = '—';
+        $(id).className = 'value placeholder';
+      }
+      $('sentiment').removeAttribute('data-label');
+      $('sentiment-title').textContent = 'Sentimen';
+      for (const id of ['language-detail', 'top-languages', 'mixed', 'translation-detail', 'sentiment-detail']) setDetail(id, '');
+      $('warnings').replaceChildren();
+      $('warnings').hidden = true;
+      setDetail('result-footer', '');
+      $('error').hidden = true;
+      $('error').textContent = '';
+    }
+
+    function setBusy(busy) {
+      $('submit').disabled = busy;
+      $('text').disabled = busy;
+      examples.forEach((button) => { button.disabled = busy; });
+      $('spinner').hidden = !busy;
+      $('submit-label').textContent = busy ? 'Memproses…' : 'Proses teks';
+      $('results').setAttribute('aria-busy', String(busy));
+    }
+
+    function renderResult(result) {
+      $('language').textContent = languageName(result.lang);
+      $('language').className = 'value';
+      if (result.lid) {
+        setDetail('language-detail', `Confidence ${percent(result.lid.confidence)}`);
+        setDetail('top-languages', result.lid.top3.map(([lang, probability]) => `${languageName(lang)} ${percent(probability)}`).join(' · '));
+        setDetail('mixed', result.lid.is_mixed ? 'Campuran Jawa–Indonesia terdeteksi.' : '');
+      }
+      $('translation').className = 'value translation';
+      if (result.mt) {
+        $('translation').textContent = result.mt.translation;
+      } else {
+        $('translation').textContent = 'Terjemahan dilewati';
+        setDetail('translation-detail', result.lang === 'ind' ? 'Teks sudah dalam bahasa Indonesia.' : 'Bahasa ini belum didukung terjemahan. Sentimen dianalisis tanpa terjemahan.');
+      }
+      $('sentiment').textContent = labels[result.sentiment.label] || result.sentiment.label;
+      $('sentiment').className = 'value sentiment';
+      $('sentiment').dataset.label = result.sentiment.label;
+      const probabilities = result.sentiment.probs;
+      $('sentiment-title').textContent = `Sentimen (${Object.keys(probabilities).length} kelas)`;
+      setDetail('sentiment-detail', ['negative', 'neutral', 'positive'].filter((label) => label in probabilities).map((label) => `${labels[label]} ${percent(probabilities[label])}`).join(' · '));
+      for (const warning of result.warnings || []) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = warning;
+        $('warnings').append(paragraph);
+      }
+      $('warnings').hidden = !$('warnings').childElementCount;
+      const seconds = new Intl.NumberFormat('id-ID', {maximumFractionDigits: 2}).format(result.elapsed_s);
+      setDetail('result-footer', `Waktu proses ${seconds} detik`);
+      $('result-status').textContent = 'Analisis selesai';
+    }
+
+    $('text').addEventListener('input', () => { $('char-count').textContent = `${$('text').value.length.toLocaleString('id-ID')} karakter`; });
+    examples.forEach((button) => button.addEventListener('click', () => {
+      $('text').value = button.dataset.text;
+      $('text').dispatchEvent(new Event('input'));
+      $('text').focus();
+    }));
+    $('analyze-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if ($('submit').disabled) return;
+      const text = $('text').value.trim();
+      resetResults();
+      if (!text) {
+        $('error').textContent = 'Masukkan kalimat yang ingin dianalisis.';
+        $('error').hidden = false;
+        $('result-status').textContent = 'Menunggu kalimat';
+        $('text').focus();
+        return;
+      }
+      setBusy(true);
+      $('result-status').textContent = 'Memproses…';
+      setDetail('result-footer', 'Proses pertama bisa lebih lama karena model sedang dimuat.');
+      try {
+        const response = await fetch('/api/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Analisis gagal. Periksa log di terminal.');
+        renderResult(result);
+      } catch (error) {
+        $('error').textContent = error instanceof TypeError ? 'Tidak dapat terhubung ke GADO. Pastikan server lokal masih berjalan, lalu coba lagi.' : error.message;
+        $('error').hidden = false;
+        $('result-status').textContent = 'Analisis gagal';
+        setDetail('result-footer', '');
+      } finally {
+        setBusy(false);
+      }
+    });
+  </script>
+</body>
+</html>

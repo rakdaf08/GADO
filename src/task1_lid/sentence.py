@@ -1,5 +1,3 @@
-"""Sentence-level LID models behind one interface (project-spec.md section 4.4)."""
-
 import json
 import os
 import tempfile
@@ -21,7 +19,7 @@ def softmax(z: np.ndarray, t: float = 1.0) -> np.ndarray:
 
 
 def fit_temperature(scores: np.ndarray, y: np.ndarray) -> float:
-    """T that minimises NLL of softmax(scores / T) on held-out data."""
+    """Mencari suhu T yang meminimalkan NLL softmax(scores / T) pada data kalibrasi."""
     from scipy.optimize import minimize_scalar
 
     def nll(log_t):
@@ -60,7 +58,7 @@ class LIDModel:
         self._save_weights(out)
         cfg = {"name": self.name, "backend": self.backend, "labels": LABELS,
                "temperature": round(self.temperature, 4), "params": self.params, "seed": 42, **extra}
-        # HF checkpoints already use config.json
+        # Gunakan nama lain agar tidak menimpa config.json milik model.
         fname = "lid_config.json" if self.backend == "nusabert" else "config.json"
         (out / fname).write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 
@@ -118,7 +116,7 @@ class FastTextLID(LIDModel):
         return self
 
     def scores(self, texts):
-        # model.predict() breaks on numpy 2
+        # Hindari predict() fastText yang bermasalah pada NumPy 2.
         col = {f"__label__{l}": i for i, l in enumerate(LABELS)}
         out = np.full((len(texts), len(LABELS)), 1e-9)
         for r, t in enumerate(texts):

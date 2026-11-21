@@ -1,4 +1,3 @@
-"""Explicit B5-only data regime. The normal clean-split guard is unchanged."""
 import hashlib
 from pathlib import Path
 

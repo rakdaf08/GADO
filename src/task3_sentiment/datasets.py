@@ -1,5 +1,3 @@
-"""Named Task 3 datasets, each an id/text/label frame."""
-
 from functools import lru_cache
 
 import pandas as pd
@@ -35,5 +33,4 @@ def get(name: str) -> pd.DataFrame:
 
 
 def lang_of(name: str) -> str:
-    """Language tag used in results rows; code-mixed text is tagged 'mix'."""
     return name.split("-")[1]

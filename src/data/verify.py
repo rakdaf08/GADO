@@ -1,5 +1,3 @@
-"""Re-check every dataset number quoted in project-spec.md (section 2.2, 3 and Lampiran A)."""
-
 import collections
 
 import pandas as pd
@@ -24,13 +22,12 @@ def nusawrites() -> None:
     senti_total = sum(len(pd.read_csv(nusawrites_path("senti", l, s))) for l in NUSAWRITES_LANGS for s in SPLITS)
     check("NusaWrites senti: total rows", 38713, senti_total)
 
-    # Lampiran A.1
     for lang in ["jav", "sun", "min", "mad"]:
         df = pd.concat(pd.read_csv(nusawrites_path("senti", lang, s)) for s in SPLITS)
         check(f"senti {lang}: rows, labels", (5048, {"negative": 3562, "positive": 1486}),
               (len(df), df["label"].value_counts().to_dict()))
 
-    # Lampiran A.2 / A.3 and the 100% id join claim of section 6.3
+    # Periksa pasangan sentimen-MT dan ID holdout.
     for lang in ["jav", "sun", "min", "mad"]:
         mt = {i: s for s in SPLITS for i in pd.read_csv(nusawrites_path("mt", lang, s))["id"]}
         se = {i: s for s in SPLITS for i in pd.read_csv(nusawrites_path("senti", lang, s))["id"]}
@@ -51,7 +48,7 @@ def nusax() -> None:
     check("NusaX mt train/valid/test",
           (500, 100, 400), tuple(len(pd.read_csv(RAW / f"nusax-mt-{s}.csv")) for s in SPLITS))
 
-    # Lampiran A.4: senti rows line up with mt rows, and labels agree across languages
+    # Periksa keselarasan baris MT dan label sentimen antarbahasa.
     misaligned, label_mismatch = 0, 0
     for s in SPLITS:
         mt = pd.read_csv(RAW / f"nusax-mt-{s}.csv")
@@ -63,7 +60,6 @@ def nusax() -> None:
     check("NusaX senti vs mt: misaligned rows (ind text)", 0, misaligned)
     check("NusaX senti: label mismatches across languages", 0, label_mismatch)
 
-    # Lampiran A.5
     errors = []
     for s in SPLITS:
         mt = pd.read_csv(RAW / f"nusax-mt-{s}.csv")

@@ -1,5 +1,3 @@
-"""Task 2 CPU baselines (project-spec.md section 5.4, experiment B1)."""
-
 import re
 
 import pandas as pd
@@ -17,13 +15,13 @@ def load_lexicon(lang: str) -> dict[tuple[str, ...], str]:
     lex = {}
     for local, ind in zip(df[name], df["indonesian"]):
         key = tuple(local.lower().split())
-        lex.setdefault(key, ind.lower())  # keep the first sense of ambiguous entries
+        lex.setdefault(key, ind.lower())  # Ambil arti pertama jika satu entri punya beberapa padanan.
     return lex
 
 
 def translate_lexicon(text: str, lex: dict) -> str:
     words = text.split()
-    parts = [_TOKEN.match(w).groups() for w in words]  # (leading punct, core, trailing punct)
+    parts = [_TOKEN.match(w).groups() for w in words]  # Tanda baca awal, kata, tanda baca akhir.
     out, i = [], 0
     while i < len(words):
         for n in range(min(MAX_NGRAM, len(words) - i), 0, -1):

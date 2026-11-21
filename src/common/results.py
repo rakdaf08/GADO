@@ -1,5 +1,3 @@
-"""Shared experiment log (project-spec.md section 9)."""
-
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +24,6 @@ def log_results(task: str, exp_id: str, model: str, lang: str, config: str, metr
 
 
 def merge(task: str, other: Path) -> int:
-    """Upsert rows from another copy of a results file (e.g. one downloaded from Kaggle)."""
     path = RESULTS / f"{task}_results.csv"
     incoming = pd.read_csv(other)
     if path.exists():
@@ -38,7 +35,6 @@ def merge(task: str, other: Path) -> int:
 
 
 def table(task: str, exp_id: str | None = None, metric: str | None = None) -> pd.DataFrame:
-    """Pivot of results/{task}_results.csv ready to paste into a slide."""
     df = pd.read_csv(RESULTS / f"{task}_results.csv")
     if exp_id:
         df = df[df.exp_id == exp_id]

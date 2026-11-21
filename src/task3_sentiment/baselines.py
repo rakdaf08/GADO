@@ -1,5 +1,3 @@
-"""Task 3 baselines: majority class and TF-IDF + Logistic Regression (spec 6.4)."""
-
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -34,7 +32,7 @@ def score(model, train, test) -> dict:
 def main() -> None:
     lines = []
 
-    # ind_text is the same for every language, so C-ind runs once and is logged as lang=ind
+    # Teks Indonesia sama antarbahasa, jadi C-ind cukup dijalankan sekali.
     for lang in CORE_LANGS:
         tr, te = load(lang, "train"), load(lang, "test")
         for variant in VARIANTS:
@@ -49,7 +47,6 @@ def main() -> None:
                     log_results(TASK, "C1", name, row_lang, f"2class-{variant}", res)
                 lines.append(("2class", variant, row_lang, name, res))
 
-    # C2: NusaX 3 classes
     for lang in ["ind"] + CORE_LANGS:
         tr, te = load(lang, "train", "nusax"), load(lang, "test", "nusax")
         for name, m in models().items():
@@ -57,7 +54,6 @@ def main() -> None:
             log_results(TASK, "C2", name, lang, "3class-nusax", res)
             lines.append(("3class", "nusax", lang, name, res))
 
-    # C4: imbalance handling for TF-IDF on C-ind (the transformers are in experiments.py)
     tr, te = variant_frame(load("jav", "train"), "C-ind"), variant_frame(load("jav", "test"), "C-ind")
     for imb in ("none", "weight", "oversample"):
         fit = oversample(tr, SEED) if imb == "oversample" else tr
@@ -68,7 +64,7 @@ def main() -> None:
         log_results(TASK, "C4", "tfidf-logreg", "ind", f"C-ind-{imb}", res)
         lines.append(("2class", f"C4-{imb}", "ind", "tfidf-logreg", res))
 
-    # C7: C-local model of one language tested on every language
+    # Uji model satu bahasa pada bahasa lainnya.
     for src in NW_LANGS:
         m = models()["tfidf-logreg"].fit(variant_frame(load(src, "train"), "C-local").text, load(src, "train").label)
         for tgt in NW_LANGS:

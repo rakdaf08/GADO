@@ -1,5 +1,3 @@
-"""Shared IndoBART tokenization and generation for train/evaluate/predict."""
-
 import os
 import shutil
 from pathlib import Path
@@ -14,9 +12,8 @@ MODEL = "indobenchmark/indobart-v2"
 LANG_TOKENS = {"jav": "[javanese]", "sun": "[sundanese]", "min": "[minangkabau]"}
 
 
-# uses SentencePiece ids directly; do not swap in AutoTokenizer or MBartTokenizer
 class MTTokenizer(PreTrainedTokenizer):
-    """Modern HF adapter preserving IndoNLG's native SentencePiece ids."""
+    """Mempertahankan ID SentencePiece asli IndoBART; tag Minang ditambahkan pada ID 40004."""
 
     vocab_files_names = {"vocab_file": "sentencepiece.bpe.model"}
     model_input_names = ["input_ids", "attention_mask"]
@@ -28,7 +25,7 @@ class MTTokenizer(PreTrainedTokenizer):
                                      "[indonesian]": 40002, "<mask>": 40003, "[minangkabau]": 40004}
         self.special_ids_to_tokens = {v: k for k, v in self.special_tokens_to_ids.items()}
         self.indonesian_token_id = 40002
-        # Ignore obsolete toolkit constructor options in older saved tokenizers.
+        # Abaikan opsi toolkit lama saat memuat tokenizer tersimpan.
         kwargs.pop("decode_special_token", None)
         extra = kwargs.pop("additional_special_tokens", [])
         defaults = dict(bos_token="<s>", eos_token="</s>", unk_token="<unk>",
@@ -102,7 +99,7 @@ def configure_model(model, tokenizer, beam=5, max_length=128):
     start = tokenizer.indonesian_token_id
     model.config.decoder_start_token_id = start
     model.config.pad_token_id = tokenizer.pad_token_id
-    # decoding settings go in GenerationConfig so HF does not restore the summarization defaults on reload
+    # Simpan pengaturan decoding di GenerationConfig agar tidak kembali ke bawaan summarization.
     model.config.forced_bos_token_id = None
     model.config.forced_eos_token_id = None
     model.config.num_beams = 1
@@ -134,7 +131,7 @@ class PairDataset(torch.utils.data.Dataset):
 
 
 class MTCollator:
-    """Dynamic padding and explicit Indonesian decoder start (no mBART shift)."""
+    """Padding per batch dengan token awal decoder Indonesia yang eksplisit."""
     def __init__(self, tokenizer):
         self.tokenizer = tokenizer
 
@@ -156,7 +153,7 @@ class MTCollator:
 
 
 def decode_ids(tokenizer, sequences):
-    # Upstream .decode() doesn't accept modern batch_decode keyword arguments.
+    # decode() toolkit lama tidak menerima argumen batch_decode versi baru.
     return [tokenizer.decode([int(t) for t in row if int(t) >= 0], skip_special_tokens=True).strip()
             for row in sequences]
 
