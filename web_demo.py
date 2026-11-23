@@ -4,10 +4,10 @@ from threading import Lock
 from flask import Flask, jsonify, render_template, request
 
 
-def analyze_text(text):
+def analyze_text(text, classes=3):
     from src.pipeline.run_pipeline import run
 
-    return run(text, sentiment_classes=3)
+    return run(text, sentiment_classes=classes)
 
 
 def create_app():
@@ -28,9 +28,12 @@ def create_app():
         text = text.strip()
         if len(text) > app.config["MAX_TEXT_LENGTH"]:
             return jsonify(error="Teks terlalu panjang. Gunakan maksimal 2.000 karakter."), 400
+        classes = payload.get("classes", 3) if isinstance(payload, dict) else 3
+        if classes not in (2, 3):
+            return jsonify(error="Jumlah kelas sentimen harus 2 atau 3."), 400
         try:
             with inference_lock:
-                result = analyze_text(text)
+                result = analyze_text(text, classes)
             return jsonify(result)
         except (FileNotFoundError, OSError):
             app.logger.exception("Berkas model tidak dapat dimuat")

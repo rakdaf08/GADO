@@ -4,11 +4,16 @@ import time
 from src.data.config import ROOT
 from src.task1_lid.predict import predict as identify
 from src.task2_mt.predict import SUPPORTED_LANGS, translate
-from src.task3_sentiment.predict import classify
+from src.task3_sentiment.predict import classify, supports, trained_langs
 
 _THRESHOLDS = ROOT / "results" / "task1_thresholds.json"
 # Ambang confidence dari hasil kalibrasi.
 LID_CONF_THRESHOLD = json.loads(_THRESHOLDS.read_text(encoding="utf-8"))["confidence"] if _THRESHOLDS.exists() else 0.65
+
+
+def supported_langs() -> list[str]:
+    """Bahasa yang bisa dijawab sentimennya, diturunkan dari data latih model."""
+    return sorted({"ind"} | set(trained_langs("C-local")))
 
 
 def run(text: str, lang: str | None = None, *, sentiment_classes: int = 2) -> dict:
@@ -33,6 +38,12 @@ def run(text: str, lang: str | None = None, *, sentiment_classes: int = 2) -> di
         mt = translate(text, lang)
         sent = classify(mt["translation"], lang="ind", classes=sentiment_classes)
         route = f"{lang} -> MT -> sentiment"
+    elif not supports(lang):
+        # LID mengenali 12 bahasa, model sentimen hanya dilatih untuk sebagian.
+        warnings.append(f"Bahasa '{lang}' dikenali, tetapi belum ada model sentimen yang dilatih "
+                        f"untuknya. Bahasa yang didukung: {', '.join(supported_langs())}.")
+        sent = None
+        route = f"{lang} -> sentiment unsupported"
     else:
         warnings.append(f"'{lang}' not supported by MT, classifying local text directly (C-local)")
         if sentiment_classes == 3:

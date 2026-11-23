@@ -23,6 +23,8 @@ def _get(name: str) -> pd.DataFrame:
         return df[["id", col, "label"]].rename(columns={col: "text"})
     if src == "nx":
         return load(lang, split, "nusax")[["id", "text", "label"]]
+    if src == "mt":
+        return pd.read_csv(PROCESSED / "sentiment" / f"mt-{lang}-{split}.csv")[["id", "text", "label"]]
     raise KeyError(name)
 
 

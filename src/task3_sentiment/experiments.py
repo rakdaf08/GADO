@@ -21,6 +21,8 @@ FEW_SHOT_N = [50, 100, 250, 500]
 FEW_SHOT_SEEDS = [42, 43, 44]
 SENSITIVITY_EPOCHS = 20
 SENSITIVITY_LRS = [2e-5, 5e-5]
+# Bahasa tanpa MT yang model 3 kelasnya perlu diekspor agar demo bisa memberi netral.
+EXTRA_LANGS_3CLASS = ["mad", "btk"]
 
 
 @dataclass
@@ -40,7 +42,11 @@ class Run:
     save_preds: bool = True
 
     def cost(self) -> int:
-        rows = self.few_shot or sum(len(get(n)) for n in self.train)
+        """Nol kalau datanya belum dibuat, agar --list tetap jalan sebelum data siap."""
+        try:
+            rows = self.few_shot or sum(len(get(n)) for n in self.train)
+        except FileNotFoundError:
+            return 0
         return rows * self.cfg.epochs
 
 
@@ -108,6 +114,21 @@ def plan() -> list[Run]:
                 runs.append(Run(f"nx-{m}-{lang}-ep{SENSITIVITY_EPOCHS}-lr{lr:g}", m, 3, [f"nx-{lang}-train"],
                                 [f"nx-{lang}-valid"], evals, phase=3,
                                 cfg=Config(epochs=SENSITIVITY_EPOCHS, lr=lr), export=(lang == "ind")))
+    # Fase 4: C-ind dilatih lebih lama, dan model 3 kelas mad/btk diekspor agar punya netral.
+    runs.append(Run("cind-indobert-ep10", "indobert", 2, ["nw-ind-train"], ["nw-ind-valid"],
+                    [("nw-ind-test", "C1", "2class-C-ind-ep10"),
+                     ("nx-ind-test", "C5", "2class-C-ind-nusax-noneutral-ep10")],
+                    phase=4, cfg=Config(epochs=10), export=True))
+    for lang in EXTRA_LANGS_3CLASS:
+        runs.append(Run(f"nx-nusabert-{lang}-export", "nusabert", 3, [f"nx-{lang}-train"],
+                        [f"nx-{lang}-valid"], [(f"nx-{lang}-test", "C2", "3class-nusax-export")],
+                        phase=4, cfg=Config(epochs=SENSITIVITY_EPOCHS, lr=5e-5), export=True))
+    # Fase 5: C-ind dilatih pada terjemahan manusia dan keluaran MT sekaligus.
+    runs.append(Run("cind-indobert-mtmix", "indobert", 2, ["nw-ind-train", "mt-ind-train"],
+                    ["nw-ind-valid"],
+                    [("nw-ind-test", "C1", "2class-C-ind-mtmix"),
+                     ("nx-ind-test", "C5", "2class-C-ind-nusax-noneutral-mtmix")],
+                    phase=5, cfg=Config(epochs=5), export=True))
     return runs
 
 
@@ -183,7 +204,7 @@ def collect() -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Task 3 transformer experiments C1-C9")
-    ap.add_argument("--phase", type=int, choices=[1, 2, 3])
+    ap.add_argument("--phase", type=int, choices=[1, 2, 3, 4, 5])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--only", help="regex on run names")

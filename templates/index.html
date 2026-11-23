@@ -32,6 +32,16 @@
     .input-meta { display: flex; justify-content: space-between; gap: 10px; margin: 9px 0 22px; font-size: 12px; color: var(--muted); }
     .examples-label { margin: 0 0 9px; color: var(--muted); font-size: 13px; }
     .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .mode { flex: 1 1 150px; min-width: 0; display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 10px 12px; cursor: pointer; }
+    .mode:hover { border-color: #93b19e; }
+    .mode:has(input:checked) { border-color: var(--green); background: var(--soft); }
+    .mode:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+    .mode input { margin: 2px 0 0; accent-color: var(--green); }
+    .mode-text { display: block; font-size: 13px; }
+    .mode-text b { display: block; font-weight: 600; }
+    .mode-text span { color: var(--muted); font-size: 12px; }
+    .mode-note { margin: 0 0 24px; color: var(--muted); font-size: 12px; }
     .example { color: var(--green); border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 6px 12px; font-size: 13px; }
     .example:hover:not(:disabled) { background: var(--soft); border-color: #93b19e; }
     .submit { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 12px 18px; min-height: 48px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: white; font-weight: 600; }
@@ -91,6 +101,18 @@
             <p class="field-hint" id="input-hint">Terjemahan tersedia untuk bahasa Jawa, Sunda, dan Minangkabau.</p>
             <textarea id="text" name="text" required maxlength="{{ max_length }}" aria-describedby="input-hint input-limit" placeholder="Contoh: Aku seneng banget karo asil iki."></textarea>
             <div class="input-meta"><span id="input-limit">Maks. 2.000 karakter</span><span id="char-count">0 karakter</span></div>
+            <p class="examples-label" id="modes-label">Pilihan nada</p>
+            <div class="modes" role="radiogroup" aria-labelledby="modes-label">
+              <label class="mode">
+                <input type="radio" name="classes" value="3" checked>
+                <span class="mode-text"><b>Tiga kelas</b><span>negatif, netral, positif</span></span>
+              </label>
+              <label class="mode">
+                <input type="radio" name="classes" value="2">
+                <span class="mode-text"><b>Dua kelas</b><span>negatif, positif</span></span>
+              </label>
+            </div>
+            <p class="mode-note" id="mode-note">Tiga kelas memakai NusaBERT. Dua kelas memakai IndoBERT, dan sama dengan model yang dipakai pada evaluasi E1–E4.</p>
             <p class="examples-label">Contoh kalimat</p>
             <div class="examples">
               <button type="button" class="example" data-text="Saya senang sekali dengan hasilnya.">Indonesia</button>
@@ -169,21 +191,31 @@
       if (result.lid) {
         setDetail('language-detail', `Confidence ${percent(result.lid.confidence)}`);
         setDetail('top-languages', result.lid.top3.map(([lang, probability]) => `${languageName(lang)} ${percent(probability)}`).join(' · '));
-        setDetail('mixed', result.lid.is_mixed ? 'Campuran Jawa–Indonesia terdeteksi.' : '');
+        const ratio = result.lid.mix_ratio || {};
+        const parts = Object.entries(ratio).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${percent(v)}`);
+        setDetail('mixed', parts.length ? `Per kata: ${parts.join(' · ')}` : '');
       }
       $('translation').className = 'value translation';
       if (result.mt) {
         $('translation').textContent = result.mt.translation;
       } else {
         $('translation').textContent = 'Terjemahan dilewati';
-        setDetail('translation-detail', result.lang === 'ind' ? 'Teks sudah dalam bahasa Indonesia.' : 'Bahasa ini belum didukung terjemahan. Sentimen dianalisis tanpa terjemahan.');
+        setDetail('translation-detail', result.lang === 'ind' ? 'Teks sudah dalam bahasa Indonesia.' : 'Bahasa ini belum didukung terjemahan.');
       }
-      $('sentiment').textContent = labels[result.sentiment.label] || result.sentiment.label;
-      $('sentiment').className = 'value sentiment';
-      $('sentiment').dataset.label = result.sentiment.label;
-      const probabilities = result.sentiment.probs;
-      $('sentiment-title').textContent = `Sentimen (${Object.keys(probabilities).length} kelas)`;
-      setDetail('sentiment-detail', ['negative', 'neutral', 'positive'].filter((label) => label in probabilities).map((label) => `${labels[label]} ${percent(probabilities[label])}`).join(' · '));
+      if (result.sentiment) {
+        $('sentiment').textContent = labels[result.sentiment.label] || result.sentiment.label;
+        $('sentiment').className = 'value sentiment';
+        $('sentiment').dataset.label = result.sentiment.label;
+        const probabilities = result.sentiment.probs;
+        $('sentiment-title').textContent = `Sentimen (${Object.keys(probabilities).length} kelas)`;
+        const scores = ['negative', 'neutral', 'positive'].filter((label) => label in probabilities).map((label) => `${labels[label]} ${percent(probabilities[label])}`).join(' · ');
+        setDetail('sentiment-detail', result.sentiment.model ? `${scores} — model ${result.sentiment.model}` : scores);
+      } else {
+        $('sentiment').textContent = 'Tidak tersedia';
+        $('sentiment').className = 'value placeholder';
+        $('sentiment-title').textContent = 'Sentimen';
+        setDetail('sentiment-detail', 'Belum ada model sentimen yang dilatih untuk bahasa ini.');
+      }
       for (const warning of result.warnings || []) {
         const paragraph = document.createElement('p');
         paragraph.textContent = warning;
@@ -217,7 +249,8 @@
       $('result-status').textContent = 'Memproses…';
       setDetail('result-footer', 'Proses pertama bisa lebih lama karena model sedang dimuat.');
       try {
-        const response = await fetch('/api/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+        const classes = Number(document.querySelector('input[name="classes"]:checked').value);
+        const response = await fetch('/api/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, classes})});
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Analisis gagal. Periksa log di terminal.');
         renderResult(result);

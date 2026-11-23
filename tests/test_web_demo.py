@@ -32,7 +32,7 @@ def test_home(client):
 
 @pytest.mark.parametrize("payload", [None, [], True, {}, {"text": None}, {"text": 4}, {"text": ""}, {"text": "  \n"}, {"text": "a" * 2001}])
 def test_invalid_input_does_not_call_model(client, monkeypatch, payload):
-    def unexpected(text):
+    def unexpected(text, classes=3):
         pytest.fail("Invalid input reached the pipeline")
     monkeypatch.setattr(web_demo, "analyze_text", unexpected)
     response = client.post("/api/analyze", json=payload)
@@ -54,14 +54,14 @@ def test_request_limit(client):
 
 def test_pipeline_response_preserves_contract(client, monkeypatch, result):
     received = []
-    def fake_run(text):
-        received.append(text)
+    def fake_run(text, classes=3):
+        received.append((text, classes))
         return result
     monkeypatch.setattr(web_demo, "analyze_text", fake_run)
     response = client.post("/api/analyze", json={"text": "  Aku seneng banget.  "})
     assert response.status_code == 200
     assert response.get_json() == result
-    assert received == ["Aku seneng banget."]
+    assert received == [("Aku seneng banget.", 3)]
 
 
 @pytest.mark.parametrize("lang", ["ind", "mad"])
@@ -69,13 +69,14 @@ def test_skipped_translation_and_warnings(client, monkeypatch, result, lang):
     result.update(lang=lang, mt=None, route=f"{lang} -> sentiment", warnings=["Direct classification"])
     if lang == "mad":
         result["sentiment"] = {"label": "positive", "confidence": 0.8, "probs": {"negative": 0.2, "positive": 0.8}, "model": "multi5-nusabert"}
-    monkeypatch.setattr(web_demo, "analyze_text", lambda text: result)
+    monkeypatch.setattr(web_demo, "analyze_text", lambda text, classes=3: result)
     data = client.post("/api/analyze", json={"text": "Contoh"}).get_json()
     assert data["mt"] is None
     assert data["warnings"] == ["Direct classification"]
 
 
-def test_web_requests_three_class_sentiment(monkeypatch, result):
+@pytest.mark.parametrize("classes", [2, 3])
+def test_analyze_text_passes_the_class_count(monkeypatch, result, classes):
     from src.pipeline import run_pipeline
 
     received = []
@@ -83,8 +84,49 @@ def test_web_requests_three_class_sentiment(monkeypatch, result):
         received.append((text, kwargs))
         return result
     monkeypatch.setattr(run_pipeline, "run", fake_run)
-    assert web_demo.analyze_text("Contoh") == result
-    assert received == [("Contoh", {"sentiment_classes": 3})]
+    assert web_demo.analyze_text("Contoh", classes) == result
+    assert received == [("Contoh", {"sentiment_classes": classes})]
+
+
+def test_analyze_text_defaults_to_three_classes(monkeypatch, result):
+    from src.pipeline import run_pipeline
+
+    received = []
+    monkeypatch.setattr(run_pipeline, "run", lambda text, **kw: received.append(kw) or result)
+    web_demo.analyze_text("Contoh")
+    assert received == [{"sentiment_classes": 3}]
+
+
+@pytest.mark.parametrize("classes", [2, 3])
+def test_api_forwards_the_requested_class_count(client, monkeypatch, result, classes):
+    received = []
+    monkeypatch.setattr(web_demo, "analyze_text", lambda text, c=3: received.append(c) or result)
+    response = client.post("/api/analyze", json={"text": "Contoh", "classes": classes})
+    assert response.status_code == 200
+    assert received == [classes]
+
+
+def test_api_defaults_to_three_classes(client, monkeypatch, result):
+    received = []
+    monkeypatch.setattr(web_demo, "analyze_text", lambda text, c=3: received.append(c) or result)
+    client.post("/api/analyze", json={"text": "Contoh"})
+    assert received == [3]
+
+
+@pytest.mark.parametrize("classes", [1, 4, 0, -1, "3", 3.5, None, [3]])
+def test_api_rejects_an_invalid_class_count(client, monkeypatch, classes):
+    def unexpected(text, classes=3):
+        pytest.fail("Invalid class count reached the pipeline")
+    monkeypatch.setattr(web_demo, "analyze_text", unexpected)
+    response = client.post("/api/analyze", json={"text": "Contoh", "classes": classes})
+    assert response.status_code == 400
+    assert "2 atau 3" in response.get_json()["error"]
+
+
+def test_page_offers_both_class_modes(client):
+    html = client.get("/").data.decode("utf-8")
+    assert 'name="classes" value="3" checked' in html
+    assert 'name="classes" value="2"' in html
 
 
 @pytest.mark.parametrize("classes", [2, 3])
@@ -118,7 +160,7 @@ def test_pipeline_default_remains_binary(monkeypatch):
 
 @pytest.mark.parametrize("error", [FileNotFoundError("missing"), OSError("invalid model")])
 def test_unavailable_model(client, monkeypatch, error):
-    def fail(text):
+    def fail(text, classes=3):
         raise error
     monkeypatch.setattr(web_demo, "analyze_text", fail)
     response = client.post("/api/analyze", json={"text": "Contoh"})
@@ -128,7 +170,7 @@ def test_unavailable_model(client, monkeypatch, error):
 
 
 def test_unexpected_error_returns_json(client, monkeypatch):
-    def fail(text):
+    def fail(text, classes=3):
         raise RuntimeError("Internal failure details")
     monkeypatch.setattr(web_demo, "analyze_text", fail)
     response = client.post("/api/analyze", json={"text": "Contoh"})
@@ -145,7 +187,7 @@ def test_inference_is_serialized(monkeypatch, result):
     barrier, guard = Barrier(2), Lock()
     active = peak = 0
 
-    def fake_run(text):
+    def fake_run(text, classes=3):
         nonlocal active, peak
         with guard:
             active += 1

@@ -30,6 +30,20 @@ def load_translator(model_dir: Path, device: str = "auto"):
     return model, tokenizer, settings
 
 
+def beam_width(settings: dict) -> int:
+    """Lebar beam saat inferensi; GADO_MT_BEAM menimpa nilai dari run_config."""
+    raw = os.environ.get("GADO_MT_BEAM")
+    if raw is None:
+        return settings["beam"]
+    try:
+        beam = int(raw)
+    except ValueError:
+        raise ValueError(f"GADO_MT_BEAM must be a positive integer, got {raw!r}") from None
+    if beam < 1:
+        raise ValueError(f"GADO_MT_BEAM must be at least 1, got {beam}")
+    return beam
+
+
 def translate(text: str, src_lang: str) -> dict:
     if src_lang not in SUPPORTED_LANGS:
         raise ValueError(f"src_lang '{src_lang}' not supported by MT, expected one of {sorted(SUPPORTED_LANGS)}")
@@ -45,7 +59,7 @@ def translate(text: str, src_lang: str) -> dict:
         raise ValueError(f"This model was trained only for {settings['langs']}")
     from src.task2_mt.indobart import generate_texts
     result = generate_texts([text], src_lang, tokenizer, model, batch_size=1,
-                            beam=settings["beam"], max_length=settings["max_length"])[0]
+                            beam=beam_width(settings), max_length=settings["max_length"])[0]
     return {"translation": result, "model": f"indobart-v2-{model_dir.parent.name}"}
 
 
