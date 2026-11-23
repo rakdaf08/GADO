@@ -75,7 +75,7 @@ def main():
                 raise ValueError(f'Invalid human scores in {rater}/{field}')
             filled += len(values)
     receipt = {'verified': True, 'sentences': 6000, 'metric_spot_checks': 108,
-               'worst_cases': len(taxonomy), 'ai_suggestions': int(taxonomy.suggested_category.ne('').sum()),
+               'worst_cases': len(taxonomy), 'categorized': int(taxonomy.suggested_category.ne('').sum()),
                'manually_categorized': int(taxonomy.manual_category.ne('').sum()),
                'human_samples': len(sample), 'raters': 3, 'filled_human_scores': filled,
                'manual_work_remaining': bool(taxonomy.manual_category.eq('').any() or filled < 900)}

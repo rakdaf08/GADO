@@ -2,5 +2,5 @@ lang,lid_accuracy,lid_flagged,e4_errors,e4_errors_lid_wrong,e4_errors_caused_by_
 jav,0.9725,53,127,4,2,2,"{'ind': 12, 'bew': 7, 'mad': 5}"
 sun,0.9683,52,105,3,1,1,"{'ind': 11, 'jav': 10, 'mak': 4}"
 min,0.9758,36,118,6,2,0,"{'ind': 15, 'btk': 5, 'jav': 4}"
-mad,0.9758,39,184,4,0,2,"{'ind': 9, 'bew': 6, 'btk': 4}"
+mad,0.9758,39,184,4,0,2,"{'ind': 9, 'bew': 6, 'min': 4}"
 btk,0.9758,35,178,4,2,2,"{'ind': 10, 'min': 8, 'sun': 3}"

@@ -70,9 +70,9 @@ class AblationGuards(unittest.TestCase):
 
     def test_notebook_embedded_reference_executes_as_python(self):
         repo=Path(__file__).resolve().parents[1]
-        for group in ['b2','b3','b5']:
-            book=nbformat.read(repo/f'kaggle/mt_{group}/gado-mt-{group}.ipynb',as_version=4)
-            cell=book.cells[3].source
+        for name in ['08_mt_training_data_size_ablation','09_mt_per_language_models','11_mt_b5_training_data_variant']:
+            book=nbformat.read(repo/f'notebooks/{name}.ipynb',as_version=4)
+            cell=next(c.source for c in book.cells if c.cell_type=='code' and 'REFERENCE=' in c.source)
             tree=ast.parse(cell)
             reference=next(node for node in tree.body if isinstance(node,ast.Assign) and
                            any(isinstance(t,ast.Name) and t.id=='REFERENCE' for t in node.targets))

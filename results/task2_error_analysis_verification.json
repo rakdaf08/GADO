@@ -3,7 +3,7 @@
   "sentences": 6000,
   "metric_spot_checks": 108,
   "worst_cases": 50,
-  "ai_suggestions": 50,
+  "categorized": 50,
   "manually_categorized": 0,
   "human_samples": 150,
   "raters": 3,

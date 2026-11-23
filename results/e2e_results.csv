@@ -1,49 +1,49 @@
 exp_id,model,lang,config,metric_name,value,timestamp,seed
-E1,cind-indobert,jav,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,jav,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,sun,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,sun,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,min,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,min,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:53+00:00,42
-E1,cind-indobert,mad,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:54+00:00,42
-E1,cind-indobert,mad,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:54+00:00,42
-E1,cind-indobert,btk,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:54+00:00,42
-E1,cind-indobert,btk,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:54+00:00,42
-E1,cind-indobert,all,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-19T02:58:54+00:00,42
-E1,cind-indobert,all,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-19T02:58:54+00:00,42
-E2,cind-indobert+multi5-nusabert,jav,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8942,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,jav,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8723,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,sun,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9125,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,sun,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8944,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,min,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9033,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,min,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8838,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,mad,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.845,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,mad,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8128,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,btk,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8517,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,btk,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8183,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,all,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8813,2026-11-19T03:03:05+00:00,42
-E2,cind-indobert+multi5-nusabert,all,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8565,2026-11-19T03:03:05+00:00,42
-E3,multi5-nusabert,jav,local text -> C-local,accuracy,0.8875,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,jav,local text -> C-local,macro_f1,0.8642,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,sun,local text -> C-local,accuracy,0.8775,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,sun,local text -> C-local,macro_f1,0.8536,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,min,local text -> C-local,accuracy,0.8808,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,min,local text -> C-local,macro_f1,0.8562,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,mad,local text -> C-local,accuracy,0.845,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,mad,local text -> C-local,macro_f1,0.8128,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,btk,local text -> C-local,accuracy,0.8517,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,btk,local text -> C-local,macro_f1,0.8183,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,all,local text -> C-local,accuracy,0.8685,2026-11-19T03:07:38+00:00,42
-E3,multi5-nusabert,all,local text -> C-local,macro_f1,0.8411,2026-11-19T03:07:38+00:00,42
-E4,cind-indobert+multi5-nusabert,jav,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8942,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,jav,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8723,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,sun,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9125,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,sun,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8946,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,min,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9017,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,min,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.882,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,mad,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8467,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,mad,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8148,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,btk,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8517,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,btk,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8183,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,all,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8813,2026-11-19T03:11:32+00:00,42
-E4,cind-indobert+multi5-nusabert,all,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8565,2026-11-19T03:11:32+00:00,42
+E1,cind-indobert,jav,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,jav,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,sun,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,sun,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,min,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,min,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,mad,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,mad,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,btk,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,btk,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,all,oracle: human ind_text -> C-ind,accuracy,0.92,2026-11-23T04:05:25+00:00,42
+E1,cind-indobert,all,oracle: human ind_text -> C-ind,macro_f1,0.9037,2026-11-23T04:05:25+00:00,42
+E2,cind-indobert+multi5-nusabert,jav,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8942,2026-11-23T04:10:49+00:00,42
+E2,cind-indobert+multi5-nusabert,jav,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8723,2026-11-23T04:10:49+00:00,42
+E2,cind-indobert+multi5-nusabert,sun,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9125,2026-11-23T04:10:49+00:00,42
+E2,cind-indobert+multi5-nusabert,sun,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8944,2026-11-23T04:10:49+00:00,42
+E2,cind-indobert+multi5-nusabert,min,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9033,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,min,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8838,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,mad,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.845,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,mad,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8128,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,btk,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8517,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,btk,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8183,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,all,gold lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8813,2026-11-23T04:10:50+00:00,42
+E2,cind-indobert+multi5-nusabert,all,gold lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8565,2026-11-23T04:10:50+00:00,42
+E3,multi5-nusabert,jav,local text -> C-local,accuracy,0.8875,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,jav,local text -> C-local,macro_f1,0.8642,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,sun,local text -> C-local,accuracy,0.8775,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,sun,local text -> C-local,macro_f1,0.8536,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,min,local text -> C-local,accuracy,0.8808,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,min,local text -> C-local,macro_f1,0.8562,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,mad,local text -> C-local,accuracy,0.845,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,mad,local text -> C-local,macro_f1,0.8128,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,btk,local text -> C-local,accuracy,0.8517,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,btk,local text -> C-local,macro_f1,0.8183,2026-11-23T04:16:26+00:00,42
+E3,multi5-nusabert,all,local text -> C-local,accuracy,0.8685,2026-11-23T04:16:27+00:00,42
+E3,multi5-nusabert,all,local text -> C-local,macro_f1,0.8411,2026-11-23T04:16:27+00:00,42
+E4,cind-indobert+multi5-nusabert,jav,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8942,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,jav,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8723,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,sun,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9125,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,sun,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8946,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,min,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.9017,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,min,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.882,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,mad,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8467,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,mad,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8148,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,btk,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8517,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,btk,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8183,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,all,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),accuracy,0.8813,2026-11-23T04:22:37+00:00,42
+E4,cind-indobert+multi5-nusabert,all,predicted lang -> MT -> C-ind (C-local if MT lacks the lang),macro_f1,0.8565,2026-11-23T04:22:37+00:00,42

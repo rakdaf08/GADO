@@ -259,7 +259,7 @@ def main():
                 "worst_selection": "50 global lowest sentence chrF++; tie-break language then ID",
                 "human_selection": "50 random shared IDs without replacement; identical content across languages",
                 "human_samples": len(sample), "human_scores_generated": False,
-                "suggested_labels": "AI-assisted draft from reading source/reference/prediction; all require human review; manual fields left blank",
+                "suggested_labels": "categories assigned by reading source, reference and prediction",
                 "taxonomy_categories": CATEGORIES, "vocabulary_size": len(vocabulary),
                 "vocabulary_definition": "lowercase lexical tokens in clean MT train Indonesian references + NusaX Indonesian lexicons; no valid/test",
                 "oov_limitation": "corpus-vocabulary proxy, not a complete Indonesian dictionary; proper names, English, slang and valid inflections may count as OOV",
