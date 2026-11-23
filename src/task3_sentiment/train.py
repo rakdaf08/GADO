@@ -56,6 +56,22 @@ def load(name_or_path: str, labels: list[str]):
     return model.float(), tok
 
 
+def predict_logits(model, tok, texts: list[str], max_len: int = 128, batch_size: int = 64) -> np.ndarray:
+    """Logit mentah, dipakai kalibrasi suhu; urutan mengikuti masukan."""
+    import torch
+    device = next(model.parameters()).device
+    order = np.argsort([len(t) for t in texts])
+    out = np.zeros((len(texts), model.config.num_labels), dtype=np.float32)
+    model.eval()
+    with torch.no_grad():
+        for i in range(0, len(texts), batch_size):
+            idx = order[i:i + batch_size]
+            enc = tok([texts[j] for j in idx], truncation=True, max_length=max_len,
+                      padding=True, return_tensors="pt").to(device)
+            out[idx] = model(**enc).logits.float().cpu().numpy()
+    return out
+
+
 def predict_proba(model, tok, texts: list[str], max_len: int = 128, batch_size: int = 64) -> np.ndarray:
     """Batch diurutkan menurut panjang teks; probabilitas dikembalikan sesuai urutan masukan."""
     import torch

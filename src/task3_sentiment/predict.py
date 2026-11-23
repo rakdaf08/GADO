@@ -15,8 +15,38 @@ CANDIDATES = {
 }
 
 
+TEMPERATURES = ROOT / "results" / "task3_temperatures.json"
+
+
 def model_dir() -> Path:
     return Path(os.environ.get("GADO_SENTI_MODEL_DIR", ROOT / "models" / "task3"))
+
+
+def load_temperatures() -> dict:
+    """Suhu hasil kalibrasi per nama model; kosong berarti belum dikalibrasi."""
+    if not TEMPERATURES.is_file():
+        return {}
+    return json.loads(TEMPERATURES.read_text(encoding="utf-8")).get("models", {})
+
+
+def temperature_of(name: str) -> float:
+    return float(load_temperatures().get(name, {}).get("temperature", 1.0))
+
+
+@lru_cache(maxsize=4)
+def trained_langs(role: str) -> frozenset:
+    """Bahasa yang benar-benar ada di data latih model untuk peran ini."""
+    cfg = json.loads((pick(role) / "run_config.json").read_text(encoding="utf-8"))["run"]
+    return frozenset(name.split("-")[1] for name in cfg["train"])
+
+
+def supports(lang: str, classes: int = 2) -> bool:
+    """True kalau ada model sentimen yang memang dilatih untuk bahasa ini."""
+    if lang == "ind":
+        return True
+    if classes == 3:
+        return False
+    return lang in trained_langs("C-local")
 
 
 def _valid_f1(path: Path) -> float:
@@ -42,7 +72,7 @@ def load(role: str):
     if torch.cuda.is_available():
         model.to("cuda")
     labels = [model.config.id2label[i] for i in range(model.config.num_labels)]
-    return model, tok, labels, path.name
+    return model, tok, labels, path.name, temperature_of(path.name)
 
 
 def classify(text: str, lang: str = "ind", classes: int = 2) -> dict:
@@ -51,23 +81,27 @@ def classify(text: str, lang: str = "ind", classes: int = 2) -> dict:
     if classes == 3 and lang != "ind":
         raise ValueError("the 3-class model only reads Indonesian; translate first")
     role = "3class" if classes == 3 else ("C-ind" if lang == "ind" else "C-local")
-    model, tok, labels, name = load(role)
-    from src.task3_sentiment.train import predict_proba
-    p = predict_proba(model, tok, [text])[0]
+    model, tok, labels, name, t = load(role)
+    from src.common.calibration import softmax
+    from src.task3_sentiment.train import predict_logits
+    p = softmax(predict_logits(model, tok, [text]), t)[0]
     probs = {l: round(float(v), 4) for l, v in zip(labels, p)}
     label = max(probs, key=probs.get)
-    return {"label": label, "confidence": probs[label], "probs": probs, "model": name}
+    return {"label": label, "confidence": probs[label], "probs": probs, "model": name,
+            "temperature": round(t, 4)}
 
 
 def classify_batch(texts: list[str], lang: str = "ind", classes: int = 2) -> list[dict]:
     role = "3class" if classes == 3 else ("C-ind" if lang == "ind" else "C-local")
-    model, tok, labels, name = load(role)
-    from src.task3_sentiment.train import predict_proba
+    model, tok, labels, name, t = load(role)
+    from src.common.calibration import softmax
+    from src.task3_sentiment.train import predict_logits
     out = []
-    for p in predict_proba(model, tok, list(texts)):
+    for p in softmax(predict_logits(model, tok, list(texts)), t):
         probs = {l: round(float(v), 4) for l, v in zip(labels, p)}
         label = max(probs, key=probs.get)
-        out.append({"label": label, "confidence": probs[label], "probs": probs, "model": name})
+        out.append({"label": label, "confidence": probs[label], "probs": probs, "model": name,
+                    "temperature": round(t, 4)})
     return out
 
 

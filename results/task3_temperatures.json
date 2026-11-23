@@ -1,0 +1,622 @@
+{
+  "method": "temperature scaling, suhu dipasang pada split validasi tiap model; suhu dipakai hanya kalau ECE validasi turun",
+  "bounds": [
+    0.2,
+    20.0
+  ],
+  "seed": 42,
+  "models": {
+    "cind-indobert": {
+      "temperature": 2.1482,
+      "fitted_temperature": 2.1482,
+      "applied": true,
+      "labels": [
+        "negative",
+        "positive"
+      ],
+      "valid": [
+        "nw-ind-valid"
+      ],
+      "valid_rows": 448,
+      "valid_ece_raw": 0.0501,
+      "valid_ece_calibrated": 0.0192,
+      "valid_ece_fitted": 0.0192,
+      "valid_nll_raw": 0.2732,
+      "valid_nll_calibrated": 0.1823,
+      "test": {
+        "cm-ind": {
+          "rows": 281,
+          "accuracy": 0.7189,
+          "mean_confidence_raw": 0.9746,
+          "mean_confidence_calibrated": 0.9191,
+          "ece_raw": 0.2671,
+          "ece_calibrated": 0.219,
+          "nll_raw": 1.5792,
+          "nll_calibrated": 0.8128,
+          "brier_raw": 0.5375,
+          "brier_calibrated": 0.4793,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 281,
+          "accuracy": 0.6121,
+          "mean_confidence_raw": 0.972,
+          "mean_confidence_calibrated": 0.9184,
+          "ece_raw": 0.363,
+          "ece_calibrated": 0.3063,
+          "nll_raw": 2.3029,
+          "nll_calibrated": 1.1499,
+          "brier_raw": 0.7326,
+          "brier_calibrated": 0.6597,
+          "accuracy_unchanged": true
+        },
+        "nw-ind-test": {
+          "rows": 1200,
+          "accuracy": 0.92,
+          "mean_confidence_raw": 0.987,
+          "mean_confidence_calibrated": 0.9467,
+          "ece_raw": 0.067,
+          "ece_calibrated": 0.0267,
+          "nll_raw": 0.3734,
+          "nll_calibrated": 0.2255,
+          "brier_raw": 0.1419,
+          "brier_calibrated": 0.126,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 304,
+          "accuracy": 0.9638,
+          "mean_confidence_raw": 0.9883,
+          "mean_confidence_calibrated": 0.9441,
+          "ece_raw": 0.0402,
+          "ece_calibrated": 0.041,
+          "nll_raw": 0.1842,
+          "nll_calibrated": 0.1404,
+          "brier_raw": 0.0747,
+          "brier_calibrated": 0.0709,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "cind-nusabert": {
+      "temperature": 1.4058,
+      "fitted_temperature": 1.4058,
+      "applied": true,
+      "labels": [
+        "negative",
+        "positive"
+      ],
+      "valid": [
+        "nw-ind-valid"
+      ],
+      "valid_rows": 448,
+      "valid_ece_raw": 0.037,
+      "valid_ece_calibrated": 0.0175,
+      "valid_ece_fitted": 0.0175,
+      "valid_nll_raw": 0.2037,
+      "valid_nll_calibrated": 0.1882,
+      "test": {
+        "cm-ind": {
+          "rows": 281,
+          "accuracy": 0.6904,
+          "mean_confidence_raw": 0.9381,
+          "mean_confidence_calibrated": 0.9083,
+          "ece_raw": 0.2497,
+          "ece_calibrated": 0.2211,
+          "nll_raw": 1.3288,
+          "nll_calibrated": 1.001,
+          "brier_raw": 0.5356,
+          "brier_calibrated": 0.5096,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 281,
+          "accuracy": 0.6335,
+          "mean_confidence_raw": 0.9451,
+          "mean_confidence_calibrated": 0.918,
+          "ece_raw": 0.3231,
+          "ece_calibrated": 0.2918,
+          "nll_raw": 1.7967,
+          "nll_calibrated": 1.3282,
+          "brier_raw": 0.6817,
+          "brier_calibrated": 0.6545,
+          "accuracy_unchanged": true
+        },
+        "nw-ind-test": {
+          "rows": 1200,
+          "accuracy": 0.9183,
+          "mean_confidence_raw": 0.9601,
+          "mean_confidence_calibrated": 0.9348,
+          "ece_raw": 0.044,
+          "ece_calibrated": 0.0194,
+          "nll_raw": 0.2405,
+          "nll_calibrated": 0.2129,
+          "brier_raw": 0.1321,
+          "brier_calibrated": 0.1256,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 304,
+          "accuracy": 0.9605,
+          "mean_confidence_raw": 0.942,
+          "mean_confidence_calibrated": 0.9012,
+          "ece_raw": 0.0248,
+          "ece_calibrated": 0.064,
+          "nll_raw": 0.1322,
+          "nll_calibrated": 0.159,
+          "brier_raw": 0.0699,
+          "brier_calibrated": 0.0785,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "multi5-nusabert": {
+      "temperature": 3.2209,
+      "fitted_temperature": 3.2209,
+      "applied": true,
+      "labels": [
+        "negative",
+        "positive"
+      ],
+      "valid": [
+        "nw-jav-valid",
+        "nw-sun-valid",
+        "nw-min-valid",
+        "nw-mad-valid",
+        "nw-btk-valid"
+      ],
+      "valid_rows": 2240,
+      "valid_ece_raw": 0.1145,
+      "valid_ece_calibrated": 0.0415,
+      "valid_ece_fitted": 0.0415,
+      "valid_nll_raw": 0.6542,
+      "valid_nll_calibrated": 0.3402,
+      "test": {
+        "cm-mix": {
+          "rows": 281,
+          "accuracy": 0.6619,
+          "mean_confidence_raw": 0.9646,
+          "mean_confidence_calibrated": 0.8442,
+          "ece_raw": 0.305,
+          "ece_calibrated": 0.1897,
+          "nll_raw": 1.8723,
+          "nll_calibrated": 0.7485,
+          "brier_raw": 0.6275,
+          "brier_calibrated": 0.4991,
+          "accuracy_unchanged": true
+        },
+        "nw-btk-test": {
+          "rows": 1200,
+          "accuracy": 0.8517,
+          "mean_confidence_raw": 0.9726,
+          "mean_confidence_calibrated": 0.8632,
+          "ece_raw": 0.1258,
+          "ece_calibrated": 0.0377,
+          "nll_raw": 0.6877,
+          "nll_calibrated": 0.36,
+          "brier_raw": 0.2712,
+          "brier_calibrated": 0.2224,
+          "accuracy_unchanged": true
+        },
+        "nw-jav-test": {
+          "rows": 1200,
+          "accuracy": 0.8875,
+          "mean_confidence_raw": 0.9782,
+          "mean_confidence_calibrated": 0.8867,
+          "ece_raw": 0.0949,
+          "ece_calibrated": 0.0338,
+          "nll_raw": 0.543,
+          "nll_calibrated": 0.2888,
+          "brier_raw": 0.1987,
+          "brier_calibrated": 0.1695,
+          "accuracy_unchanged": true
+        },
+        "nw-mad-test": {
+          "rows": 1200,
+          "accuracy": 0.845,
+          "mean_confidence_raw": 0.9697,
+          "mean_confidence_calibrated": 0.8615,
+          "ece_raw": 0.1254,
+          "ece_calibrated": 0.0342,
+          "nll_raw": 0.667,
+          "nll_calibrated": 0.3551,
+          "brier_raw": 0.2649,
+          "brier_calibrated": 0.2181,
+          "accuracy_unchanged": true
+        },
+        "nw-min-test": {
+          "rows": 1200,
+          "accuracy": 0.8808,
+          "mean_confidence_raw": 0.9776,
+          "mean_confidence_calibrated": 0.8838,
+          "ece_raw": 0.0968,
+          "ece_calibrated": 0.0398,
+          "nll_raw": 0.5592,
+          "nll_calibrated": 0.2974,
+          "brier_raw": 0.2072,
+          "brier_calibrated": 0.1759,
+          "accuracy_unchanged": true
+        },
+        "nw-sun-test": {
+          "rows": 1200,
+          "accuracy": 0.8775,
+          "mean_confidence_raw": 0.9768,
+          "mean_confidence_calibrated": 0.8851,
+          "ece_raw": 0.1,
+          "ece_calibrated": 0.0472,
+          "nll_raw": 0.5619,
+          "nll_calibrated": 0.2963,
+          "brier_raw": 0.214,
+          "brier_calibrated": 0.1773,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-indobert-ind": {
+      "temperature": 1.0417,
+      "fitted_temperature": 1.0417,
+      "applied": true,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.0298,
+      "valid_ece_calibrated": 0.0157,
+      "valid_ece_fitted": 0.0157,
+      "valid_nll_raw": 0.2645,
+      "valid_nll_calibrated": 0.2641,
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.4381,
+          "mean_confidence_raw": 0.7639,
+          "mean_confidence_calibrated": 0.7546,
+          "ece_raw": 0.3329,
+          "ece_calibrated": 0.3229,
+          "nll_raw": 1.3201,
+          "nll_calibrated": 1.2914,
+          "brier_raw": 0.8014,
+          "brier_calibrated": 0.7912,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.3603,
+          "mean_confidence_raw": 0.7543,
+          "mean_confidence_calibrated": 0.7446,
+          "ece_raw": 0.3965,
+          "ece_calibrated": 0.386,
+          "nll_raw": 1.4439,
+          "nll_calibrated": 1.4111,
+          "brier_raw": 0.8895,
+          "brier_calibrated": 0.8767,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.915,
+          "mean_confidence_raw": 0.9278,
+          "mean_confidence_calibrated": 0.9222,
+          "ece_raw": 0.0165,
+          "ece_calibrated": 0.0312,
+          "nll_raw": 0.2453,
+          "nll_calibrated": 0.2453,
+          "brier_raw": 0.1283,
+          "brier_calibrated": 0.1279,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-nusabert-ind": {
+      "temperature": 0.7395,
+      "fitted_temperature": 0.7395,
+      "applied": true,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.102,
+      "valid_ece_calibrated": 0.0864,
+      "valid_ece_fitted": 0.0864,
+      "valid_nll_raw": 0.8395,
+      "valid_nll_calibrated": 0.8258,
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.5148,
+          "mean_confidence_raw": 0.4861,
+          "mean_confidence_calibrated": 0.53,
+          "ece_raw": 0.1529,
+          "ece_calibrated": 0.1455,
+          "nll_raw": 1.0139,
+          "nll_calibrated": 1.0303,
+          "brier_raw": 0.6168,
+          "brier_calibrated": 0.6236,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.5097,
+          "mean_confidence_raw": 0.4759,
+          "mean_confidence_calibrated": 0.5162,
+          "ece_raw": 0.1166,
+          "ece_calibrated": 0.1028,
+          "nll_raw": 1.0136,
+          "nll_calibrated": 1.0273,
+          "brier_raw": 0.6132,
+          "brier_calibrated": 0.6162,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.655,
+          "mean_confidence_raw": 0.56,
+          "mean_confidence_calibrated": 0.621,
+          "ece_raw": 0.1016,
+          "ece_calibrated": 0.0799,
+          "nll_raw": 0.8104,
+          "nll_calibrated": 0.7857,
+          "brier_raw": 0.4741,
+          "brier_calibrated": 0.4587,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-indobert-ind-ep20-lr2e-05": {
+      "temperature": 0.9226,
+      "fitted_temperature": 0.9226,
+      "applied": true,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.0465,
+      "valid_ece_calibrated": 0.0404,
+      "valid_ece_fitted": 0.0404,
+      "valid_nll_raw": 0.2731,
+      "valid_nll_calibrated": 0.2716,
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.4432,
+          "mean_confidence_raw": 0.7651,
+          "mean_confidence_calibrated": 0.7828,
+          "ece_raw": 0.323,
+          "ece_calibrated": 0.3427,
+          "nll_raw": 1.2981,
+          "nll_calibrated": 1.3594,
+          "brier_raw": 0.7844,
+          "brier_calibrated": 0.8045,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.4012,
+          "mean_confidence_raw": 0.7387,
+          "mean_confidence_calibrated": 0.7569,
+          "ece_raw": 0.3386,
+          "ece_calibrated": 0.3596,
+          "nll_raw": 1.3363,
+          "nll_calibrated": 1.3969,
+          "brier_raw": 0.8163,
+          "brier_calibrated": 0.8383,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.9075,
+          "mean_confidence_raw": 0.9091,
+          "mean_confidence_calibrated": 0.9213,
+          "ece_raw": 0.0252,
+          "ece_calibrated": 0.0138,
+          "nll_raw": 0.2724,
+          "nll_calibrated": 0.2727,
+          "brier_raw": 0.1406,
+          "brier_calibrated": 0.1411,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-indobert-ind-ep20-lr5e-05": {
+      "temperature": 1.9672,
+      "fitted_temperature": 1.9672,
+      "applied": true,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.0736,
+      "valid_ece_calibrated": 0.0576,
+      "valid_ece_fitted": 0.0576,
+      "valid_nll_raw": 0.4276,
+      "valid_nll_calibrated": 0.294,
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.5353,
+          "mean_confidence_raw": 0.9385,
+          "mean_confidence_calibrated": 0.8372,
+          "ece_raw": 0.4032,
+          "ece_calibrated": 0.3018,
+          "nll_raw": 2.2552,
+          "nll_calibrated": 1.3015,
+          "brier_raw": 0.8428,
+          "brier_calibrated": 0.7319,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.4135,
+          "mean_confidence_raw": 0.9386,
+          "mean_confidence_calibrated": 0.8423,
+          "ece_raw": 0.5251,
+          "ece_calibrated": 0.4287,
+          "nll_raw": 2.9981,
+          "nll_calibrated": 1.6726,
+          "brier_raw": 1.077,
+          "brier_calibrated": 0.9404,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.885,
+          "mean_confidence_raw": 0.9779,
+          "mean_confidence_calibrated": 0.9184,
+          "ece_raw": 0.0935,
+          "ece_calibrated": 0.0524,
+          "nll_raw": 0.5252,
+          "nll_calibrated": 0.3451,
+          "brier_raw": 0.1982,
+          "brier_calibrated": 0.1757,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-nusabert-ind-ep20-lr2e-05": {
+      "temperature": 1.6109,
+      "fitted_temperature": 1.6109,
+      "applied": true,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.0705,
+      "valid_ece_calibrated": 0.0504,
+      "valid_ece_fitted": 0.0504,
+      "valid_nll_raw": 0.3331,
+      "valid_nll_calibrated": 0.2813,
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.3726,
+          "mean_confidence_raw": 0.9199,
+          "mean_confidence_calibrated": 0.8559,
+          "ece_raw": 0.549,
+          "ece_calibrated": 0.4837,
+          "nll_raw": 3.0553,
+          "nll_calibrated": 2.0105,
+          "brier_raw": 1.1394,
+          "brier_calibrated": 1.0413,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.3224,
+          "mean_confidence_raw": 0.9218,
+          "mean_confidence_calibrated": 0.8619,
+          "ece_raw": 0.5999,
+          "ece_calibrated": 0.5394,
+          "nll_raw": 3.3885,
+          "nll_calibrated": 2.2114,
+          "brier_raw": 1.2433,
+          "brier_calibrated": 1.1421,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.895,
+          "mean_confidence_raw": 0.9559,
+          "mean_confidence_calibrated": 0.9141,
+          "ece_raw": 0.0637,
+          "ece_calibrated": 0.0587,
+          "nll_raw": 0.3157,
+          "nll_calibrated": 0.2645,
+          "brier_raw": 0.1592,
+          "brier_calibrated": 0.1458,
+          "accuracy_unchanged": true
+        }
+      }
+    },
+    "nx-nusabert-ind-ep20-lr5e-05": {
+      "temperature": 1.0,
+      "fitted_temperature": 1.0659,
+      "applied": false,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "valid": [
+        "nx-ind-valid"
+      ],
+      "valid_rows": 100,
+      "valid_ece_raw": 0.0523,
+      "valid_ece_calibrated": 0.0523,
+      "valid_ece_fitted": 0.0745,
+      "valid_nll_raw": 0.2299,
+      "valid_nll_calibrated": 0.2299,
+      "skipped_because": "ECE validasi tidak turun, suhu dibiarkan 1.0",
+      "test": {
+        "cm-ind": {
+          "rows": 977,
+          "accuracy": 0.5353,
+          "mean_confidence_raw": 0.8474,
+          "mean_confidence_calibrated": 0.8474,
+          "ece_raw": 0.3173,
+          "ece_calibrated": 0.3173,
+          "nll_raw": 1.4254,
+          "nll_calibrated": 1.4254,
+          "brier_raw": 0.7317,
+          "brier_calibrated": 0.7317,
+          "accuracy_unchanged": true
+        },
+        "cm-mix": {
+          "rows": 977,
+          "accuracy": 0.5814,
+          "mean_confidence_raw": 0.832,
+          "mean_confidence_calibrated": 0.832,
+          "ece_raw": 0.251,
+          "ece_calibrated": 0.251,
+          "nll_raw": 1.194,
+          "nll_calibrated": 1.194,
+          "brier_raw": 0.643,
+          "brier_calibrated": 0.643,
+          "accuracy_unchanged": true
+        },
+        "nx-ind-test": {
+          "rows": 400,
+          "accuracy": 0.9,
+          "mean_confidence_raw": 0.9274,
+          "mean_confidence_calibrated": 0.9274,
+          "ece_raw": 0.0308,
+          "ece_calibrated": 0.0308,
+          "nll_raw": 0.2385,
+          "nll_calibrated": 0.2385,
+          "brier_raw": 0.1349,
+          "brier_calibrated": 0.1349,
+          "accuracy_unchanged": true
+        }
+      }
+    }
+  },
+  "roles": {
+    "C-ind": "cind-indobert",
+    "C-local": "multi5-nusabert",
+    "3class": "nx-nusabert-ind-ep20-lr5e-05"
+  }
+}
