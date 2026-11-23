@@ -1,31 +1,53 @@
 # Notebook
 
-Dua jenis notebook ada di sini.
+| Berkas | Isinya | Keluaran tersimpan? |
+| --- | --- | --- |
+| `00_data_exploration.ipynb` | penelusuran awal keempat sumber data | ya |
+| `01_data_pipeline.ipynb` | unduh, verifikasi, bersihkan, bagi split | ya |
+| `02_baselines_all_tasks.ipynb` | baseline sederhana untuk ketiga task | ya |
+| `03_mt_nllb_zero_shot_baseline.ipynb` | NLLB-600M tanpa latihan tambahan, sebagai pembanding | tidak |
+| `04_mt_indobart_finetune_main_model.ipynb` | fine-tune IndoBART-v2, penerjemah yang dipakai sistem | tidak |
+| `05_mt_training_data_size_ablation.ipynb` | pengaruh memangkas data latih jadi 25% dan 50% | tidak |
+| `06_mt_per_language_models.ipynb` | model terpisah per bahasa, dibanding satu model gabungan | tidak |
+| `07_mt_beam_width_and_nusax_test.ipynb` | pengaruh lebar beam, dan pengujian di sumber kalimat lain | tidak |
+| `08_mt_b5_training_data_variant.ipynb` | varian data latih B5 | tidak |
+| `09_sentiment_145_runs_c1_c9.ipynb` | 145 run penilaian nada, eksperimen C1 sampai C9 | tidak |
+| `10_sentiment_cind_10_epochs_and_3class_export.ipynb` | C-ind 10 epoch, dan menyimpan model 3 kelas untuk Madura dan Batak | tidak |
+| `11_sentiment_cind_mt_mix.ipynb` | C-ind dilatih pada terjemahan manusia sekaligus keluaran mesin | tidak |
 
-**00–02 dijalankan lokal** dan keluarannya tersimpan di dalam berkas, jadi bisa
-dibaca langsung tanpa menjalankan ulang.
+## Kenapa sebagian tidak menyimpan keluaran
 
-**03–11 dijalankan di Kaggle** karena butuh GPU. Notebook ini mandiri: modul yang
-diperlukan ditulis ulang ke dalam sel memakai `%%writefile`, sebab repositori
-GitHub proyek ini privat sehingga `git clone` tidak bisa dipakai dari Kaggle.
-Keluarannya tidak disimpan di dalam berkas; hasilnya diunduh terpisah dan sudah
+Notebook 00-02 dijalankan di komputer lokal, jadi hasilnya tersimpan di dalam
+berkas dan bisa dibaca langsung.
+
+Notebook 03-11 butuh GPU sehingga dijalankan di Kaggle. Berkas di folder ini
+adalah **versi yang dikirim ke Kaggle**, bukan versi yang sudah dijalankan, jadi
+sel keluarannya kosong. Angka hasilnya tidak hilang: semuanya sudah diunduh dan
 digabungkan ke `results/`.
 
-| Berkas | Isinya |
-| --- | --- |
-| `00_eksplorasi_data.ipynb` | penelusuran awal keempat sumber data |
-| `01_pipeline_penyiapan_data.ipynb` | unduh, verifikasi, bersihkan, bagi split |
-| `02_baseline_ketiga_task.ipynb` | baseline sederhana untuk ketiga task |
-| `03_mt_baseline_nllb_tanpa_latihan.ipynb` | NLLB-600M tanpa latihan tambahan, sebagai pembanding |
-| `04_mt_latih_indobart_model_utama.ipynb` | fine-tune IndoBART-v2, penerjemah yang dipakai sistem |
-| `05_mt_ablasi_ukuran_data_latih.ipynb` | pengaruh memangkas data latih jadi 25% dan 50% |
-| `06_mt_satu_model_per_bahasa.ipynb` | model terpisah per bahasa, dibanding satu model gabungan |
-| `07_mt_ablasi_lebar_beam_dan_uji_nusax.ipynb` | pengaruh lebar beam, dan pengujian di sumber kalimat lain |
-| `08_mt_varian_data_latih_b5.ipynb` | varian data latih B5 |
-| `09_sentimen_145_run_c1_c9.ipynb` | 145 run penilaian nada, eksperimen C1 sampai C9 |
-| `10_sentimen_cind_10_epoch_dan_ekspor_3kelas.ipynb` | melatih C-ind lebih lama, dan menyimpan model 3 kelas untuk Madura dan Batak |
-| `11_sentimen_cind_campur_terjemahan_mesin.ipynb` | melatih C-ind pada terjemahan manusia sekaligus keluaran mesin |
+Notebook ini mandiri. Modul yang diperlukan ditulis ulang ke dalam sel memakai
+`%%writefile`, karena repositori GitHub proyek ini privat sehingga `git clone`
+tidak bisa dipakai dari Kaggle.
 
-Berkas yang sama juga tersimpan di `kaggle/<nama>/` bersama
-`kernel-metadata.json`, yaitu bentuk yang dipakai `kaggle kernels push`. Salinan
-di folder ini untuk dibaca; salinan di `kaggle/` untuk dijalankan.
+## Versi yang sudah dijalankan
+
+Untuk mendapatkan notebook lengkap dengan keluaran, unduh dari Kaggle lewat
+tombol **Download code** di halaman kernel:
+
+| Notebook | Kernel |
+| --- | --- |
+| 03 | <https://www.kaggle.com/code/rakadaffa/gado-nllb-zero-shot> |
+| 04 | <https://www.kaggle.com/code/tkanigara/gado-indobart-timur> |
+| 05 | <https://www.kaggle.com/code/tkanigara/gado-mt-b2> |
+| 06 | <https://www.kaggle.com/code/tkanigara/gado-mt-b3> |
+| 07 | <https://www.kaggle.com/code/tkanigara/gado-mt-b4-b6> |
+| 08 | <https://www.kaggle.com/code/tkanigara/gado-mt-b5> |
+| 09 | <https://www.kaggle.com/code/rakadaffa/gado-sentiment> |
+| 10 | <https://www.kaggle.com/code/rakadaffa/gado-sentiment-phase4> |
+| 11 | <https://www.kaggle.com/code/rakadaffa/gado-sentiment-phase5> |
+
+Kernel `tkanigara/*` milik Muhammad Timur Kanigara, sisanya milik Raka Daffa
+Iftikhaar. Kernel privat hanya bisa diunduh oleh pemiliknya.
+
+Salinan yang sama juga tersimpan di `kaggle/<nama>/` bersama
+`kernel-metadata.json`, yaitu bentuk yang dipakai `kaggle kernels push`.
