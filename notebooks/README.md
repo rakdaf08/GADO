@@ -5,14 +5,14 @@
 | `00_data_exploration.ipynb` | penelusuran awal keempat sumber data | ya |
 | `01_data_pipeline.ipynb` | unduh, verifikasi, bersihkan, bagi split | ya |
 | `02_baselines_all_tasks.ipynb` | baseline sederhana untuk ketiga task | ya |
-| `03_mt_nllb_zero_shot_baseline.ipynb` | NLLB-600M tanpa latihan tambahan, sebagai pembanding | tidak |
+| `03_mt_nllb_zero_shot_baseline.ipynb` | NLLB-600M tanpa latihan tambahan, sebagai pembanding | ya |
 | `04_mt_indobart_finetune_main_model.ipynb` | fine-tune IndoBART-v2, penerjemah yang dipakai sistem | tidak |
 | `05_mt_training_data_size_ablation.ipynb` | pengaruh memangkas data latih jadi 25% dan 50% | tidak |
 | `06_mt_per_language_models.ipynb` | model terpisah per bahasa, dibanding satu model gabungan | tidak |
 | `07_mt_beam_width_and_nusax_test.ipynb` | pengaruh lebar beam, dan pengujian di sumber kalimat lain | tidak |
 | `08_mt_b5_training_data_variant.ipynb` | varian data latih B5 | tidak |
-| `09_sentiment_145_runs_c1_c9.ipynb` | 145 run penilaian nada, eksperimen C1 sampai C9 | tidak |
-| `10_sentiment_cind_10_epochs_and_3class_export.ipynb` | C-ind 10 epoch, dan menyimpan model 3 kelas untuk Madura dan Batak | tidak |
+| `09_sentiment_145_runs_c1_c9.ipynb` | 145 run penilaian nada, eksperimen C1 sampai C9 | ya |
+| `10_sentiment_cind_10_epochs_and_3class_export.ipynb` | C-ind 10 epoch, dan menyimpan model 3 kelas untuk Madura dan Batak | ya |
 | `11_sentiment_cind_mt_mix.ipynb` | C-ind dilatih pada terjemahan manusia sekaligus keluaran mesin | tidak |
 
 ## Kenapa sebagian tidak menyimpan keluaran
@@ -20,10 +20,11 @@
 Notebook 00-02 dijalankan di komputer lokal, jadi hasilnya tersimpan di dalam
 berkas dan bisa dibaca langsung.
 
-Notebook 03-11 butuh GPU sehingga dijalankan di Kaggle. Berkas di folder ini
-adalah **versi yang dikirim ke Kaggle**, bukan versi yang sudah dijalankan, jadi
-sel keluarannya kosong. Angka hasilnya tidak hilang: semuanya sudah diunduh dan
-digabungkan ke `results/`.
+Notebook 03-11 butuh GPU sehingga dijalankan di Kaggle. Sebagiannya sudah
+diunduh kembali dari Kaggle sehingga keluarannya ikut tersimpan; sisanya masih
+berupa versi yang dikirim ke Kaggle, jadi sel keluarannya kosong. Kolom ketiga
+pada tabel di atas menandai yang mana. Angka hasilnya tidak hilang: semuanya
+sudah digabungkan ke `results/`.
 
 Notebook ini mandiri. Modul yang diperlukan ditulis ulang ke dalam sel memakai
 `%%writefile`, karena repositori GitHub proyek ini privat sehingga `git clone`
