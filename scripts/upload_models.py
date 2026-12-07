@@ -137,12 +137,36 @@ def main() -> int:
             repo_id=repo_id,
             commit_message="add model card",
         )
-        api.upload_folder(
-            folder_path=str(src),
-            repo_id=repo_id,
-            ignore_patterns=ignore or None,
-            commit_message=f"add GADO {name} weights",
-        )
+        # One commit per model directory rather than one for the whole tree.
+        # upload_folder commits atomically at the end, so a 2.7 GB tree that
+        # stalls near the finish leaves the repo empty and the whole transfer
+        # has to start over. Per-directory commits land as they go, and the
+        # already-on-hub check below makes a retry skip what arrived.
+        done = set(api.list_repo_files(repo_id, repo_type="model"))
+        skip = {i.rstrip("/*") for i in ignore}
+        units = sorted(d for d in src.iterdir() if d.is_dir() and d.name not in skip)
+        loose = sorted(f for f in src.iterdir() if f.is_file())
+
+        for i, d in enumerate(units, 1):
+            want = {f"{d.name}/{f.relative_to(d).as_posix()}"
+                    for f in d.rglob("*") if f.is_file()}
+            if want <= done:
+                print(f"  [{i}/{len(units)}] {d.name}: already on the hub, skipped")
+                continue
+            print(f"  [{i}/{len(units)}] {d.name}: {human(folder_size(d, []))}", flush=True)
+            api.upload_folder(
+                folder_path=str(d),
+                path_in_repo=d.name,
+                repo_id=repo_id,
+                commit_message=f"add {name} {d.name}",
+            )
+
+        for f in loose:
+            if f.name in done:
+                continue
+            api.upload_file(path_or_fileobj=str(f), path_in_repo=f.name,
+                            repo_id=repo_id, commit_message=f"add {f.name}")
+
         print(f"done: https://huggingface.co/{repo_id}")
 
     return 0
