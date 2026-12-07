@@ -2,200 +2,232 @@
 
 **G**uess language, tr**A**nslate, **D**etect **O**pinion.
 
-GADO membaca satu kalimat berbahasa daerah Indonesia — atau kalimat campuran
-"bahasa gado-gado" — lalu menebak bahasanya, menerjemahkannya ke bahasa
-Indonesia bila perlu, dan menyimpulkan apakah isinya bernada negatif, netral,
-atau positif.
+*English · [Bahasa Indonesia](README.id.md)*
+
+GADO reads a single sentence written in an Indonesian regional language — or a
+code-mixed "bahasa gado-gado" sentence — then guesses the language, translates
+it into Indonesian when needed, and decides whether it reads negative, neutral,
+or positive.
 
 ```text
 "tapi ujunge ngilang yo podo wae min"
         |
         v
-  [1] bahasa apa?        -> jawa (yakin 97%)
-  [2] terjemahkan        -> "tapi ujungnya hilang ya sama saja min"
-  [3] nada kalimatnya    -> negatif (yakin 91%)
+  [1] which language?    -> Javanese (97% confident)
+  [2] translate          -> "tapi ujungnya hilang ya sama saja min"
+  [3] sentiment          -> negative (91% confident)
 ```
 
-## Masalah yang ingin dijawab
+## The problem
 
-Indonesia punya lebih dari 700 bahasa daerah, tetapi hampir semua alat analisis
-teks hanya bekerja untuk bahasa Indonesia baku. Akibatnya opini yang ditulis
-dalam bahasa Jawa, Sunda, Minangkabau, atau campuran keduanya dengan bahasa
-Indonesia tidak terbaca oleh alat apa pun.
+Indonesia has more than 700 regional languages, but almost every text analysis
+tool only works on standard Indonesian. Opinions written in Javanese, Sundanese,
+Minangkabau, or a mix of those with Indonesian are invisible to all of them.
 
-GADO mencoba satu pendekatan sederhana untuk itu: daripada melatih satu model
-analisis sentimen baru untuk setiap bahasa daerah — yang butuh data berlabel
-dalam jumlah besar untuk tiap bahasa — terjemahkan dulu ke bahasa Indonesia,
-lalu pakai model sentimen bahasa Indonesia yang sudah jauh lebih baik.
+GADO takes one simple approach to that: rather than training a new sentiment
+model for every regional language — which needs a large labelled corpus per
+language — translate into Indonesian first, then use the much stronger
+Indonesian sentiment models that already exist.
 
-## Apa yang bisa dilakukan
+## What it does
 
-| Kemampuan | Cakupan |
+| Capability | Coverage |
 | --- | --- |
-| Mengenali bahasa satu kalimat | 12 bahasa daerah Indonesia |
-| Mengenali bahasa tiap kata | menandai kalimat campuran, misalnya Jawa-Indonesia |
-| Menerjemahkan ke bahasa Indonesia | Jawa, Sunda, Minangkabau |
-| Menilai nada kalimat | 6 bahasa: Indonesia, Jawa, Sunda, Minangkabau, Madura, Batak Toba |
+| Sentence-level language ID | 12 Indonesian regional languages |
+| Token-level language ID | flags code-mixed sentences, e.g. Javanese–Indonesian |
+| Translation into Indonesian | Javanese, Sundanese, Minangkabau |
+| Sentiment | 6 languages: Indonesian, Javanese, Sundanese, Minangkabau, Madurese, Toba Batak |
 
-Tiga tingkat cakupan, dan GADO menyatakannya terus terang untuk tiap kalimat:
+Coverage comes in three tiers, and GADO states which one applies to every
+sentence rather than guessing past its limits:
 
-| Bahasa | Yang didapat |
+| Language | What you get |
 | --- | --- |
-| Indonesia, Jawa, Sunda, Minangkabau | nada **negatif, netral, atau positif** |
-| Madura, Batak Toba | nada **negatif atau positif** saja, dengan peringatan bahwa netral belum tersedia |
-| Betawi, Makassar, Melayu Ambon, Bima, Musi, Rejang | bahasanya dikenali, tetapi **nadanya tidak dinilai** |
+| Indonesian, Javanese, Sundanese, Minangkabau | **negative, neutral, or positive** |
+| Madurese, Toba Batak | **negative or positive** only, with a warning that neutral is unavailable |
+| Betawi, Makassarese, Ambonese Malay, Bima, Musi, Rejang | language is recognised, but **sentiment is not scored** |
 
-Enam bahasa terakhir memang dikenali dengan baik, tetapi belum ada model nada
-yang dilatih untuk bahasa tersebut. Daripada menjawab dengan yakin memakai model
-yang tidak mengenalnya, GADO memilih mengatakan bahwa jawabannya belum tersedia.
+Those last six are recognised reliably, but no sentiment model has been trained
+for them. Rather than answering confidently with a model that has never seen the
+language, GADO says the answer is not available.
 
-## Mencobanya
+## Results
 
-Butuh Python 3.10 atau lebih baru.
+Every number below is measured on held-out test data never seen during training.
+
+| Stage | Metric | Result |
+| --- | --- | --- |
+| Language ID | accuracy | 97% |
+| Translation | BLEU / chrF++ | 34.3 / 56.6 |
+| Sentiment (3-class) | macro-F1 | 0.91 |
+| **Full pipeline, five languages** | macro-F1 | **0.86** |
+
+Translation figures are the mean over Javanese, Sundanese, and Minangkabau; for
+comparison, copying the source sentence through untranslated scores BLEU 25.5.
+The last row is measured on 1,200 sentences for each of Javanese, Sundanese,
+Minangkabau, Madurese, and Toba Batak.
+
+Three findings from that evaluation:
+
+**Guessing the language costs almost nothing.** Telling GADO the language up
+front is no better than letting it infer one — the difference is zero. The
+language ID stage is already accurate enough not to be the bottleneck.
+
+**Translating first does help, but only for supported languages.** For
+Sundanese, routing through translation gains 4 points over scoring the original
+text directly. Javanese and Minangkabau also improve. Madurese and Toba Batak
+are unchanged, because neither has a translation model and both are scored
+directly.
+
+**Translation is the weak link.** From a ceiling of 0.90 — what the pipeline
+scores given human translations — the system drops to 0.86. Almost all of that
+gap comes from translation errors rather than language ID errors. That is where
+the next improvement would pay off most.
+
+## Try it
+
+Needs Python 3.10 or newer.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Bobot model tidak disertakan di repositori ini karena ukurannya besar. Unduh
-sekali dari [Google Drive](https://drive.google.com/drive/folders/1fN1boffX6DQuFTEHwVy3G59y7jRx-HiJ?usp=sharing),
-lalu susun di dalam folder `models/` seperti ini:
+Model weights are not stored in this repository because of their size. Download
+them from the Hugging Face Hub into `models/`:
+
+```bash
+pip install -U huggingface_hub
+
+hf download rakdaf08/gado-lid           --local-dir models/task1
+hf download rakdaf08/gado-mt-indobart   --local-dir models/task2
+hf download rakdaf08/gado-sentiment     --local-dir models/task3
+```
+
+That produces the layout the code expects:
 
 ```text
 models/
-  task1/sentence/      pengenal bahasa per kalimat
-  task1/token/         pengenal bahasa per kata
-  task2/indobart-multi/best/   penerjemah ke bahasa Indonesia
-  task3/               tiga model sentimen
+  task1/sentence/              sentence-level language ID
+  task1/token/                 token-level language ID
+  task2/indobart-multi/best/   translator into Indonesian
+  task3/                       sentiment models
 ```
 
-Setelah bobot lengkap, GADO berjalan sepenuhnya di komputer sendiri tanpa
-koneksi internet dan tanpa mengirim teks ke mana pun.
+Once the weights are in place GADO runs entirely on your own machine, with no
+network access and without sending text anywhere.
 
-### Lewat terminal
+### From the terminal
 
 ```bash
 python demo.py
 ```
 
-Ketik kalimat pada prompt `Teks>`, tekan Enter, lanjutkan dengan kalimat
-berikutnya. Ketik `:q` untuk selesai. Setiap kalimat menghasilkan tebakan
-bahasa, terjemahan bila tersedia, nada kalimat, skor tiap label, dan waktu
-proses. Model dimuat saat kalimat pertama, jadi hasil pertama paling lambat.
+Type a sentence at the `Teks>` prompt and press Enter, then continue with the
+next one. Type `:q` to finish. Each sentence returns the language guess, the
+translation when available, the sentiment, the score for each label, and the
+processing time. Models load on the first sentence, so the first result is the
+slowest.
 
-Satu kalimat saja, tanpa masuk ke mode interaktif:
+A single sentence, without entering interactive mode:
 
 ```bash
 python demo.py --text "tapi ujunge ngilang yo podo wae min"
 ```
 
-Sekumpulan kalimat dari berkas, hasilnya disimpan sebagai CSV:
+A batch of sentences from a file, saved as CSV:
 
 ```bash
 python demo.py --file demo_examples.txt --out hasil.csv
 ```
 
-Baik lewat terminal maupun peramban, nada bisa dinilai dengan **tiga pilihan**
-(negatif, netral, positif) atau **dua pilihan** (negatif, positif). Di terminal
-gunakan `--classes 2`; di peramban pilih modenya di atas kotak teks. Keduanya
-memakai model yang berbeda, dan hasilnya menyebutkan model mana yang dipakai.
+In both the terminal and the browser, sentiment can be scored with **three
+labels** (negative, neutral, positive) or **two** (negative, positive). In the
+terminal use `--classes 2`; in the browser pick the mode above the text box.
+The two modes use different models, and the output names which one was used.
 
-`demo_examples.txt` berisi sepuluh contoh bawaan: kalimat netral, positif,
-negatif, beberapa bahasa daerah, satu kalimat campuran, dan kalimat pendek.
+`demo_examples.txt` holds ten built-in examples: neutral, positive, and negative
+sentences, several regional languages, one code-mixed sentence, and a short one.
 
-### Lewat halaman web
+### In the browser
 
 ```bash
 python web_demo.py
 ```
 
-Buka <http://127.0.0.1:5000>, masukkan kalimat atau pilih salah satu contoh,
-pilih tiga atau dua pilihan nada, lalu tekan **Proses teks**. Halaman menampilkan bahasa, terjemahan bila
-diperlukan, nada kalimat, tingkat keyakinan, dan peringatan bila ada. Server
-berjalan lokal; tekan `Ctrl+C` di terminal untuk menghentikannya.
+Open <http://127.0.0.1:5000>, enter a sentence or pick one of the examples,
+choose two- or three-label sentiment, then press **Proses teks**. The page shows
+the language, the translation when needed, the sentiment, the confidence, and
+any warnings. The server runs locally; press `Ctrl+C` in the terminal to stop it.
 
-Kalau bobot disimpan di tempat lain, arahkan lewat variabel lingkungan
-`GADO_LID_MODEL_DIR`, `GADO_LID_TOKEN_DIR`, `GADO_MT_MODEL_DIR`, dan
-`GADO_SENTI_MODEL_DIR`. Contoh:
+If the weights live somewhere else, point at them with the `GADO_LID_MODEL_DIR`,
+`GADO_LID_TOKEN_DIR`, `GADO_MT_MODEL_DIR`, and `GADO_SENTI_MODEL_DIR`
+environment variables:
 
 ```powershell
-$env:GADO_MT_MODEL_DIR = "D:/bobot/indobart-multi/best"
+$env:GADO_MT_MODEL_DIR = "D:/weights/indobart-multi/best"
 python web_demo.py
 ```
 
-## Seberapa baik hasilnya
+## How it is built
 
-Semua angka di bawah diukur pada data uji yang tidak pernah dilihat saat
-pelatihan.
+```text
+src/
+  data/            download, cleaning, splits, verification
+  task1_lid/       language ID: baselines, sentence and token models, evaluation
+  task2_mt/        translation: IndoBART fine-tuning, NLLB zero-shot baseline, ablations
+  task3_sentiment/ sentiment: training, calibration, evaluation
+  pipeline/        end-to-end runner and evaluation
+  common/          shared training, calibration, and results helpers
+notebooks/         one per pipeline stage, in order
+results/           every metric, prediction dump, and ablation in this README
+tests/             pytest suite over the pipeline, ablations, and demos
+```
 
-| Tahap | Ukuran | Hasil |
+Run the tests with `pytest`. The suite skips any test whose weights are not
+present locally, so it passes on a fresh clone.
+
+## Known limitations
+
+- Trained and tested on short single sentences. Long paragraphs are untested.
+- The language ID model is accurate on text resembling its training data.
+  Tested against a different text source, accuracy drops considerably.
+- Sentiment confidence is temperature-calibrated for the two-label model, so the
+  numbers approximate true probabilities. The three-label model used by the demo
+  still reports raw scores, because its tuning split was too small to calibrate
+  safely; for that model the numbers rank confidence rather than measure it.
+- Only three languages can be translated, and only six can be scored for
+  sentiment. The remaining six are recognised but not scored.
+- Not a production tool for consequential decisions. This is coursework research.
+
+## Data and references
+
+Built on four open datasets:
+
+| Dataset | Role in GADO | License |
 | --- | --- | --- |
-| Mengenali bahasa | akurasi | 97% |
-| Menerjemahkan | BLEU / chrF++ | 34,3 / 56,6 |
-| Menilai nada kalimat (tiga pilihan) | macro-F1 | 0,91 |
-| **Seluruh rangkaian, lima bahasa** | macro-F1 | **0,86** |
+| **NusaWrites** (Cahyawijaya et al., 2023) | main training data for all three stages | Apache-2.0 |
+| **NusaX** (Winata et al., 2022) | three-label sentiment, cross-source testing, lexicon | CC BY-SA 4.0 |
+| **code_mixed_jv_id** | testing on Javanese–Indonesian code-mixed sentences | CC BY 3.0 |
+| **identifikasi_bahasa** | out-of-domain language ID testing | Apache-2.0 |
 
-Angka penerjemahan adalah rerata Jawa, Sunda, dan Minangkabau; sebagai
-pembanding, menyalin kalimat asli tanpa menerjemahkan memberi BLEU 25,5. Baris
-terakhir diukur pada 1.200 kalimat untuk tiap bahasa: Jawa, Sunda, Minangkabau,
-Madura, dan Batak Toba.
+Token-level language ID is trained on 150 sentences annotated by the team,
+available in `data/annotation/`.
 
-Tiga temuan dari pengujian itu:
+Translation uses IndoBART; sentiment uses IndoBERT and NusaBERT.
 
-**Menebak bahasa hampir tidak merugikan.** Memberi tahu GADO bahasa kalimatnya
-tidak lebih baik daripada membiarkannya menebak sendiri — selisihnya nol. Tahap
-pengenalan bahasa sudah cukup akurat untuk tidak menjadi sumber masalah.
+## License
 
-**Menerjemahkan dulu memang membantu, tetapi hanya untuk bahasa yang didukung.**
-Untuk bahasa Sunda, jalur terjemahan menaikkan hasil 4 poin dibanding menilai
-teks aslinya langsung. Jawa dan Minangkabau juga naik. Madura dan Batak Toba
-tidak berubah sama sekali, karena keduanya belum punya mesin penerjemah dan
-tetap dinilai langsung.
+Code in this repository is released under the [Apache License 2.0](LICENSE).
+The datasets above keep their own licenses, listed in the table — note that
+NusaX is CC BY-SA 4.0, which carries a share-alike condition on the data itself.
 
-**Terjemahan adalah titik lemahnya.** Dari batas atas 0,90 — hasil bila
-terjemahannya dikerjakan manusia — sistem turun ke 0,86. Hampir seluruh
-selisih itu berasal dari kesalahan terjemahan, bukan dari kesalahan menebak
-bahasa. Di situlah perbaikan berikutnya paling berdampak.
+## About this project
 
-## Batasan yang perlu diketahui
+Final project for IF5153 Advanced Natural Language Processing, Institut
+Teknologi Bandung — Group 10.
 
-- Dilatih dan diuji pada teks pendek satu kalimat. Paragraf panjang belum diuji.
-- Model pengenal bahasa akurat pada jenis teks yang serupa dengan data
-  latihnya. Diuji pada sumber teks yang berbeda, akurasinya turun cukup jauh.
-- Skor keyakinan sentimen sudah dikalibrasi untuk model dua pilihan, jadi
-  angkanya mendekati peluang benar yang sesungguhnya. Model tiga pilihan yang
-  dipakai demo masih memakai skor aslinya, karena data penyetelannya terlalu
-  sedikit untuk dikalibrasi dengan aman; untuk model itu angkanya menunjukkan
-  urutan keyakinan, bukan peluang sebenarnya.
-- Hanya tiga bahasa yang bisa diterjemahkan, dan hanya enam bahasa yang bisa
-  dinilai nadanya. Enam bahasa sisanya dikenali tetapi tidak dinilai.
-- Bukan alat siap pakai untuk keputusan penting. Ini hasil penelitian tugas
-  kuliah.
-
-## Data dan rujukan
-
-Dibangun di atas empat himpunan data terbuka:
-
-| Data | Perannya di GADO | Lisensi |
-| --- | --- | --- |
-| **NusaWrites** (Cahyawijaya dkk., 2023) | data latih utama ketiga tahap | Apache-2.0 |
-| **NusaX** (Winata dkk., 2022) | penilaian nada tiga pilihan, pengujian lintas sumber, kamus | CC BY-SA 4.0 |
-| **code_mixed_jv_id** | pengujian pada kalimat campuran Jawa-Indonesia | CC BY 3.0 |
-| **identifikasi_bahasa** | pengujian pengenalan bahasa di luar domain latih | Apache-2.0 |
-
-Pengenalan bahasa per kata dilatih pada 150 kalimat yang dianotasi sendiri oleh
-tim, tersedia di `data/annotation/`.
-
-Penerjemahan memakai IndoBART, penilaian nada kalimat memakai IndoBERT dan
-NusaBERT.
-
-## Tentang proyek ini
-
-Tugas besar mata kuliah IF5153 Advanced Natural Language Processing, Institut
-Teknologi Bandung — Kelompok 10.
-
-| Bagian | Pengembang |
+| Part | Developer |
 | --- | --- |
-| Pengenalan bahasa | Kefas Kurnia Jonathan (13523113) |
-| Penerjemahan | Muhammad Timur Kanigara (13523055) |
-| Analisis sentimen dan integrasi | Raka Daffa Iftikhaar (13523018) |
+| Language identification | Kefas Kurnia Jonathan (13523113) |
+| Translation | Muhammad Timur Kanigara (13523055) |
+| Sentiment analysis and integration | Raka Daffa Iftikhaar (13523018) |
