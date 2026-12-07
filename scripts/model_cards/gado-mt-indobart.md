@@ -10,6 +10,10 @@ library_name: transformers
 
 # GADO — Translation into Indonesian
 
+GADO — **G**uess language, tr**A**nslate, **D**etect **O**pinion — is a three-stage
+pipeline for Indonesian regional languages. The name is also a pun on *gado-gado*,
+an Indonesian mixed salad, for the code-mixed sentences it is built to read.
+
 Stage 2 of [GADO](https://github.com/rakdaf08/GADO): translate Javanese,
 Sundanese, or Minangkabau into Indonesian. A single multilingual IndoBART-v2
 model fine-tuned on all three directions at once.

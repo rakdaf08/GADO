@@ -9,6 +9,10 @@ library_name: transformers
 
 # GADO — Sentiment
 
+GADO — **G**uess language, tr**A**nslate, **D**etect **O**pinion — is a three-stage
+pipeline for Indonesian regional languages. The name is also a pun on *gado-gado*,
+an Indonesian mixed salad, for the code-mixed sentences it is built to read.
+
 Stage 3 of [GADO](https://github.com/rakdaf08/GADO): score a sentence as
 negative, neutral, or positive. IndoBERT and NusaBERT models fine-tuned on
 NusaWrites and NusaX.

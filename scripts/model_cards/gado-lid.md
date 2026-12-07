@@ -9,6 +9,10 @@ library_name: scikit-learn
 
 # GADO — Language Identification
 
+GADO — **G**uess language, tr**A**nslate, **D**etect **O**pinion — is a three-stage
+pipeline for Indonesian regional languages. The name is also a pun on *gado-gado*,
+an Indonesian mixed salad, for the code-mixed sentences it is built to read.
+
 Stage 1 of [GADO](https://github.com/rakdaf08/GADO): identify which Indonesian
 regional language a sentence is written in, and tag code-mixed sentences
 word by word.
