@@ -25,11 +25,10 @@ import argparse
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = Path(__file__).resolve().parent / "model_cards"
-
-# Incomplete export: 4 KB, no run_config.json, unreachable from predict.py.
-SKIP = {"task3/nx-nusabert-mad-export"}
 
 REPOS = [
     ("gado-lid", "models/task1", "gado-lid.md"),
@@ -46,12 +45,37 @@ def human(n: int) -> str:
     return f"{n:.1f}GB"
 
 
+def incomplete(root: Path) -> list[str]:
+    """Model directories under root that check_weights rejects.
+
+    Never publish a half-copied checkpoint: that is exactly how
+    nx-nusabert-mad-export ended up as a 0-byte file nobody noticed.
+    """
+    import json
+
+    from check_weights import check
+
+    bad = []
+    for cfg_path in sorted(root.rglob("config.json")):
+        d = cfg_path.parent
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            bad.append(d.relative_to(root).as_posix())
+            continue
+        if check(d, cfg)[1]:
+            bad.append(d.relative_to(root).as_posix())
+    return bad
+
+
 def folder_size(path: Path, ignore: list[str]) -> int:
-    skip_parts = {Path(p).name for p in ignore}
+    skip = {i.rstrip("/*") for i in ignore}
     return sum(
         f.stat().st_size
         for f in path.rglob("*")
-        if f.is_file() and not set(f.relative_to(path).parts) & skip_parts
+        if f.is_file() and not any(
+            f.relative_to(path).as_posix().startswith(s + "/") for s in skip
+        )
     )
 
 
@@ -79,11 +103,11 @@ def main() -> int:
         if not (CARDS / card).is_file():
             print(f"missing model card {card}", file=sys.stderr)
             return 1
-        ignore = [p.split("/", 1)[1] for p in SKIP if p.startswith(Path(rel).name + "/")]
+        ignore = incomplete(src)
         size = folder_size(src, ignore)
         total += size
         print(f"{args.user}/{name:18s} <- {rel:14s} {human(size):>8s}"
-              + (f"   skipping {', '.join(ignore)}" if ignore else ""))
+              + (f"   skipping incomplete: {', '.join(ignore)}" if ignore else ""))
     print(f"{'total':18s}    {'':14s} {human(total):>8s}")
 
     if args.dry_run:
@@ -99,8 +123,7 @@ def main() -> int:
     for name, rel, card in plan:
         repo_id = f"{args.user}/{name}"
         src = ROOT / rel
-        ignore = [f"{p.split('/', 1)[1]}/*" for p in SKIP
-                  if p.startswith(Path(rel).name + "/")]
+        ignore = [f"{i}/*" for i in incomplete(src)]
 
         print(f"\n--- {repo_id} ---")
         api.create_repo(repo_id, repo_type="model", private=args.private, exist_ok=True)
