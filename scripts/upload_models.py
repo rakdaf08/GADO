@@ -83,7 +83,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--user", default="rakdaf08", help="Hugging Face username or org")
-    ap.add_argument("--private", action="store_true", help="create the repos private")
+    # Default to private: the hub's own default is public, and a repo published
+    # early cannot be un-published from anyone who already fetched it.
+    ap.add_argument("--public", action="store_true",
+                    help="create the repos public (default: private)")
     ap.add_argument("--dry-run", action="store_true", help="show the plan, upload nothing")
     ap.add_argument("--only", action="append", default=[],
                     help="repo suffix to limit to, e.g. --only gado-sentiment")
@@ -109,6 +112,7 @@ def main() -> int:
         print(f"{args.user}/{name:18s} <- {rel:14s} {human(size):>8s}"
               + (f"   skipping incomplete: {', '.join(ignore)}" if ignore else ""))
     print(f"{'total':18s}    {'':14s} {human(total):>8s}")
+    print(f"visibility: {'public' if args.public else 'private'}")
 
     if args.dry_run:
         print("\ndry run, nothing uploaded")
@@ -126,7 +130,7 @@ def main() -> int:
         ignore = [f"{i}/*" for i in incomplete(src)]
 
         print(f"\n--- {repo_id} ---")
-        api.create_repo(repo_id, repo_type="model", private=args.private, exist_ok=True)
+        api.create_repo(repo_id, repo_type="model", private=not args.public, exist_ok=True)
         api.upload_file(
             path_or_fileobj=str(CARDS / card),
             path_in_repo="README.md",
